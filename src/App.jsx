@@ -955,20 +955,16 @@ function PantryView({merger,owned,onToggle,onSetAll,ownedQty,onQtyChange,bank,on
           <h2 className="pg" style={{fontFamily:"'Manrope',sans-serif",fontSize:26,fontWeight:800,color:"var(--text-primary)"}}>My Pantry <Help>Mark what you already have. Recipe and shopping costs update instantly.</Help></h2>
           <p style={{fontSize:13.5,color:"var(--text-secondary)",marginTop:3}}>
             <strong style={{color:"var(--acc)"}}>{ownedCount} of {allItems.length}</strong> items stocked.
+            <span className="pg-help"><Help>Mark what you already have. Recipe and shopping costs update instantly.</Help></span>
             {lowStockItems.length>0 && <>&nbsp;·&nbsp;<strong style={{color:"#DC2626"}}>{lowStockItems.length} running low</strong></>}
           </p>
         </div>
-        <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
-        {merger}
-        <button className="abtn" onClick={()=>onSetAll(!allChecked)} style={{fontSize:12.5}}>
-          {allChecked?"Uncheck All":"Check All"}
-        </button>
-        </div>
       </div>
-      <div style={{display:"flex",gap:10,marginBottom:16,flexWrap:"wrap",alignItems:"center"}}>
-        <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search ingredients…" className="search"
-          style={{flex:1,minWidth:200,maxWidth:380,padding:"9px 13px",border:"1.5px solid var(--border-strong)",borderRadius:8,fontSize:14,color:"var(--text-primary)"}}/>
+      <div className="ptools">
+        <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search ingredients…" className="search"/>
         <button className="abtn" aria-pressed={mine} onClick={()=>setMine(!mine)}>Only what I have</button>
+        {merger}
+        <button className="abtn" onClick={()=>onSetAll(!allChecked)}>{allChecked?"Uncheck All":"Check All"}</button>
         {lowStockItems.length>0 && (
           <button onClick={()=>setLowOnly(v=>!v)}
             style={{border:`1.5px solid ${lowOnly?"#DC2626":"var(--border-strong)"}`,
@@ -1153,6 +1149,7 @@ function ShoppingList({meals,owned,onClearList,checked,setChecked,hideOwned,setH
           <h2 className="pg" style={{fontFamily:"'Manrope',sans-serif",fontSize:26,fontWeight:800,color:"var(--text-primary)"}}>Shopping List <Help>Tap Used in on any item to see which meals need it.</Help></h2>
           <p style={{fontSize:13.5,color:"var(--text-secondary)",marginTop:3}}>
             {hasMeals ? `${meals.length} added meals · ${chkN}/${showing.length} items checked off` : "Add extra items below, or head to Plan to add meals"}
+            <span className="pg-help"><Help>Tap Used in on any item to see which meals need it.</Help></span>
           </p>
         </div>
       </div>

@@ -16,7 +16,7 @@ export default function MergeIngredients({ names, merges, onMerge, onUnmerge }) 
   const pick = (label, value, set, skip) => <select className="search" aria-label={label} value={value} onChange={e => set(e.target.value)}>
     <option value="">{label}</option>{names.filter(n => n !== skip).map(n => <option key={n}>{n}</option>)}</select>;
   return <>
-    <button className="abtn" onClick={() => setOpen(true)}>Merge duplicates{dupes.length ? ` (${dupes.length})` : ""}</button>
+    <button className="abtn" onClick={() => setOpen(true)}>Merge items{dupes.length ? ` (${dupes.length})` : ""}</button>
     {open && createPortal(<div className="stat-bg" onClick={() => setOpen(false)}>
       <div className="merge-box" role="dialog" aria-label="Merge ingredients" onClick={e => e.stopPropagation()}>
         <header><h3>Merge ingredients</h3><button className="abtn dlg-x" aria-label="Close" onClick={() => setOpen(false)}><Icon n="x" /></button></header>
