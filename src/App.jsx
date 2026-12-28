@@ -1308,7 +1308,7 @@ function MealCard({meal,type,dayIdx,weekOff,swapFirst,onView,onPick,onSwap,onTog
   return (
     <div className={`meal-card${left?" card-leftover":""}${isSel?" swap-sel":""}`} data-type={type} onClick={moving?onSwap:undefined}>
       <div className="mc-top">
-        <MTag type={type}/><small><Icon n="clock"/> {meal.prepTime}</small><span className="mc-tools">{btn(isFav?"heartfill":"heart",isFav?"Liked":"Like",onToggleFav,!!isFav)}{locked
+        <MTag type={type}/><small><Icon n="clock"/> {meal.prepTime}</small>{meal.why&&<small style={{color:"var(--acc)",fontWeight:800}}>{meal.why==="new"?"New to try":"Wildcard"}</small>}<span className="mc-tools">{btn(isFav?"heartfill":"heart",isFav?"Liked":"Like",onToggleFav,!!isFav)}{locked
           ? <button className="abtn lock-icon-only" aria-label="Unlock meal" title="Unlock meal" aria-pressed={true} onClick={e=>{e.stopPropagation();onToggleLock();}}><Icon n="lock"/></button>
           : btn("unlock","Lock",onToggleLock,false)}</span>
       </div>
@@ -2432,10 +2432,10 @@ export default function App({ session }) {
   // `off` here is always a live "weeks from today" navigation value —
   // converted to the fixed storage key before touching allPlans, so the
   // data itself never drifts even though `off` does.
-  const taste = () => learn({allPlans,eaten,mealStatus,favorites,weekStart:prefs.weekStart,dateOf:getWeekDatesForAbsKey,exclude:prefs.tasteExclude});
-  function smartWeek(np, locked) {
+  const taste = () => learn({allPlans,eaten,mealStatus,favorites,dislikes,lockedMeals,swaps:prefs.swaps,catalog:[...R,...customMeals],weekStart:prefs.weekStart,dateOf:getWeekDatesForAbsKey,exclude:prefs.tasteExclude});
+  function smartWeek(np, locked, key=weekAbsKey(weekOff,prefs.weekStart)) {
     const all=[...R,...customMeals];
-    return predictWeek({model:taste(),owned,pantry:np.pantryPriority,weekStart:np.weekStart,locked,pool:mt=>{
+    return predictWeek({model:taste(),owned,pantry:np.pantryPriority,weekStart:np.weekStart,locked,history:allPlans,weekKey:key,pool:mt=>{
       const p=matchRecipes(mt,np,dislikes,customMeals);
       return p.length?p:all.filter(r=>r.type===mt&&!dislikes[r.id]);
     }});
@@ -2444,9 +2444,10 @@ export default function App({ session }) {
   const toggleExclude = id => setPrefs(p=>{ const x={...p.tasteExclude}; if(x[id]) delete x[id]; else x[id]=true; return {...p,tasteExclude:x}; });
 
   function getPlan(off) {
+    // smartWeek is told which week it is building, so variety is judged against that week's neighbours
     const key = weekAbsKey(off, prefs.weekStart);
     if (!allPlans[key]) {
-      const p = smartWeek(prefs);
+      const p = smartWeek(prefs, undefined, key);
       setAllPlans(prev=>({...prev,[key]:p}));
       return p;
     }
@@ -2957,6 +2958,17 @@ export default function App({ session }) {
               u[curAbsKey][picker.dayIdx][picker.type]=r;
               return u;
             });
+            // Remember the replacement so the planner can learn from it.
+            if (picker.curId && picker.curId!==r.id) {
+              const slot=`${curAbsKey}|${picker.dayIdx}|${picker.type}`;
+              setPrefs(p=>{
+                const log=p.swaps||[];
+                const prior=log.find(x=>x.slot===slot&&x.to===picker.curId); // changed your mind again
+                const from=prior?prior.from:picker.curId;
+                const rest=log.filter(x=>x!==prior);
+                return {...p,swaps:(from===r.id?rest:[...rest,{slot,from,to:r.id,t:Date.now()}]).slice(-500)};
+              });
+            }
             setPicker(null);
           }}
           onClose={()=>setPicker(null)}/>
