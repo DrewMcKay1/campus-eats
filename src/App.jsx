@@ -1090,6 +1090,7 @@ function ShoppingList({meals,owned,onClearList,checked,setChecked,hideOwned,setH
   const showing = hideOwned ? allItems.filter(i=>!owned[i.item.toLowerCase()]) : allItems;
   const qty = k => qtyMap[k]||1;
   const total = showing.filter(i=>!checked[i.item.toLowerCase()]).reduce((s,i)=>s+i.pkgCost*qty(i.item.toLowerCase()),0);
+  const pantryCount = allItems.filter(i=>owned[i.item.toLowerCase()]).length;
   const chkN = showing.filter(i=>checked[i.item.toLowerCase()]).length;
   const checkedItems = allItems.filter(i=>checked[i.item.toLowerCase()]);
 
@@ -1144,14 +1145,6 @@ function ShoppingList({meals,owned,onClearList,checked,setChecked,hideOwned,setH
           <p style={{fontSize:13.5,color:"var(--text-secondary)",marginTop:3}}>
             {hasMeals ? `${meals.length} added meals · ${chkN}/${showing.length} items checked off` : "Add extra items below, or head to Plan to add meals"}
           </p>
-        </div>
-        <div className="no-print" style={{display:"flex",alignItems:"center",gap:14,flexWrap:"wrap"}}>
-          <button className="abtn" onClick={copyList} style={{fontSize:12}}>{copied?"Copied":"Copy"}</button>
-          <button className="abtn" onClick={()=>window.print()} style={{fontSize:12}}><Icon n="print"/> Print</button>
-          <div style={{display:"flex",alignItems:"center",gap:8}}>
-            <CBox on={!hideOwned} toggle={()=>setHideOwned(p=>!p)} size={17}/>
-            <span style={{fontSize:13,color:"var(--text-secondary)",cursor:"pointer"}} onClick={()=>setHideOwned(p=>!p)}>Show pantry items</span>
-          </div>
         </div>
       </div>
 
@@ -1233,6 +1226,14 @@ function ShoppingList({meals,owned,onClearList,checked,setChecked,hideOwned,setH
         );
       })}
 
+      {pantryCount>0 && (
+        <div className="no-print" style={{display:"flex",justifyContent:"center",marginBottom:10}}>
+          <button className="abtn" onClick={()=>setHideOwned(p=>!p)} style={{fontSize:12}}>
+            {hideOwned?"Show":"Hide"} {pantryCount} pantry item{pantryCount!==1?"s":""}
+          </button>
+        </div>
+      )}
+
       {hasMeals && (
         <p style={{fontSize:12.5,color:"var(--text-muted)",lineHeight:1.65,marginTop:6}}>
           <Icon n="bulb"/> Tap <strong>Used in</strong> on any item to see which meals use it.
@@ -1283,7 +1284,9 @@ function ShoppingList({meals,owned,onClearList,checked,setChecked,hideOwned,setH
             </button>
           </div>
         )}
-        <div style={{display:"flex",justifyContent:"center"}}>
+        <div style={{display:"flex",justifyContent:"center",gap:10,flexWrap:"wrap"}}>
+          <button className="abtn" onClick={copyList} style={{fontSize:12.5}}><Icon n="copy"/> {copied?"Copied":"Copy"}</button>
+          <button className="abtn" onClick={()=>window.print()} style={{fontSize:12.5}}><Icon n="print"/> Print</button>
           <button className="abtn" onClick={onClearList}
             style={{fontSize:12.5,color:"#DC2626",borderColor:"#FCA5A5",background:"#FFF1F1"}}>
             <Icon n="trash"/> Empty List
