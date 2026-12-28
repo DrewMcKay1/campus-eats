@@ -1452,8 +1452,9 @@ function CustomMealForm({onSave,onClose,existing=null,bank}) {
   return(
     <Modal onClose={onClose} width={640}>
       <MHead title={existing?"Edit Custom Meal":"Create Custom Meal"} sub="Build your own recipe and add it to the planner" onClose={onClose}/>
-      <div style={{overflow:"auto",flex:1,padding:"16px 22px 20px",display:"flex",flexDirection:"column",gap:14}}>
+      <div style={{overflow:"auto",flex:1,padding:"16px 22px 20px",display:"flex",flexDirection:"column",gap:14}} className="mform">
 
+<section className="st-card mf-card"><h3>Basics</h3>
         {/* Name + Type */}
         <div style={{display:"grid",gridTemplateColumns:"1fr 140px",gap:10}}>
           <div>
@@ -1490,39 +1491,27 @@ function CustomMealForm({onSave,onClose,existing=null,bank}) {
           </div>
         </div>
 
+        </section>
+<section className="st-card mf-card"><h3>Effort and tags</h3>
         {/* Effort */}
         <div style={{display:"grid",gridTemplateColumns:"1fr",gap:10}}>
           <div>
             <label style={LS}>Effort level</label>
-            <div style={{display:"flex",gap:6}}>
-              {EFFORTS.map(e=>(
-                <button key={e.v} type="button" onClick={()=>setEffort(e.v)}
-                  style={{flex:1,padding:"8px 4px",borderRadius:6,border:`2px solid ${effort===e.v?"var(--acc)":"var(--line)"}`,
-                    background:effort===e.v?"var(--tint)":"var(--surface)",cursor:"pointer",
-                    fontFamily:"'Manrope',sans-serif",fontSize:12,fontWeight:700,
-                    color:effort===e.v?"var(--acc)":"var(--text-secondary)"}}>
-                  {e.l}
-                </button>
-              ))}
-            </div>
+            <div className="seg">{EFFORTS.map(e=><button key={e.v} type="button" aria-pressed={effort===e.v} onClick={()=>setEffort(e.v)}>{e.l}</button>)}</div>
           </div>
         </div>
 
         {/* Tags */}
         <div>
           <label style={LS}>Dietary &amp; cuisine tags</label>
-          <div style={{display:"flex",flexWrap:"wrap",gap:5}}>
-            {ALL_TAGS.map(t=><Pill key={t} label={t} active={custTags.includes(t)} color="var(--acc)" onClick={()=>toggleTag(t)}/>)}
-          </div>
+          <div className="seg">{ALL_TAGS.map(t=><button key={t} type="button" aria-pressed={custTags.includes(t)} onClick={()=>toggleTag(t)}>{t}</button>)}</div>
         </div>
 
+        </section>
+<section className="st-card mf-card"><h3>Ingredients</h3>
         {/* Ingredients */}
         <div>
-          <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:8}}>
-            <label style={{...LS,marginBottom:0}}>Ingredients</label>
-            <button className="abtn" onClick={addIng} style={{fontSize:12,padding:"5px 11px"}}>+ Add Ingredient</button>
-          </div>
-          <div style={{display:"flex",flexDirection:"column",gap:8}}>
+                    <div style={{display:"flex",flexDirection:"column",gap:8}}>
             {ings.map((ing,idx)=>(
               <div key={idx} style={{background:"var(--surface-alt)",border:"1.5px solid var(--border)",borderRadius:8,padding:"10px 12px",position:"relative"}}>
                 <div className="ing-grid">
@@ -1571,10 +1560,7 @@ function CustomMealForm({onSave,onClose,existing=null,bank}) {
                   </div>
                 </div>
                 {ings.length>1&&(
-                  <button onClick={()=>delIng(idx)}
-                    style={{position:"absolute",top:8,right:8,width:22,height:22,border:"none",
-                      background:"#FEE2E2",color:"#DC2626",borderRadius:4,cursor:"pointer",
-                      fontSize:14,display:"flex",alignItems:"center",justifyContent:"center"}}><Icon n="x"/></button>
+                  <button onClick={()=>delIng(idx)} className="mf-x" aria-label="Remove"><Icon n="x"/></button>
                 )}
               </div>
             ))}
@@ -1584,13 +1570,12 @@ function CustomMealForm({onSave,onClose,existing=null,bank}) {
           </div>
         </div>
 
+        <button type="button" className="abtn mf-add" onClick={addIng}>+ Add ingredient</button>
+        </section>
+<section className="st-card mf-card"><h3>Instructions</h3>
         {/* Steps */}
         <div>
-          <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:8}}>
-            <label style={{...LS,marginBottom:0}}>Instructions</label>
-            <button className="abtn" onClick={addStep} style={{fontSize:12,padding:"5px 11px"}}>+ Step</button>
-          </div>
-          <div style={{display:"flex",flexDirection:"column",gap:7}}>
+                    <div style={{display:"flex",flexDirection:"column",gap:7}}>
             {steps.map((step,idx)=>(
               <div key={idx} style={{display:"flex",gap:8,alignItems:"center"}}>
                 <div style={{width:24,height:24,borderRadius:5,background:"var(--acc)",color:"var(--on)",
@@ -1599,15 +1584,14 @@ function CustomMealForm({onSave,onClose,existing=null,bank}) {
                 <input value={step} onChange={e=>upStep(idx,e.target.value)}
                   placeholder={`Step ${idx+1}…`} style={{...IS,flex:1}}/>
                 {steps.length>1&&(
-                  <button onClick={()=>delStep(idx)}
-                    style={{width:24,height:24,border:"none",background:"#FEE2E2",color:"#DC2626",
-                      borderRadius:4,cursor:"pointer",fontSize:14,display:"flex",
-                      alignItems:"center",justifyContent:"center",flexShrink:0}}><Icon n="x"/></button>
+                  <button onClick={()=>delStep(idx)} className="mf-x" aria-label="Remove"><Icon n="x"/></button>
                 )}
               </div>
             ))}
           </div>
         </div>
+        <button type="button" className="abtn mf-add" onClick={addStep}>+ Add step</button>
+        </section>
       </div>
       <div style={{padding:"14px 22px",borderTop:"1px solid var(--line)",flexShrink:0,display:"flex",gap:8}}>
         <button className="abtn" onClick={onClose} style={{flex:1,justifyContent:"center",padding:"11px 0"}}>Cancel</button>
@@ -1674,7 +1658,7 @@ function FavoritesView({favorites,dislikes,owned,customMeals,ingOverrides,onTogg
 
   return (
     <div className="fade-up">
-      <h2 style={{fontFamily:"'Manrope',sans-serif",fontSize:26,fontWeight:800,color:"var(--text-primary)",marginBottom:4}}>Your meals <Help>Save favorites, create your own meals, and manage dislikes all in one place.</Help></h2>
+      <h2 className="pg" style={{fontFamily:"'Manrope',sans-serif",fontSize:26,fontWeight:800,color:"var(--text-primary)",marginBottom:4}}>Recipes <Help>Save favorites, create your own meals, and manage dislikes all in one place.</Help></h2>
 
       {/* My Custom Meals */}
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:8}}>
@@ -1718,7 +1702,6 @@ function CalendarView({allPlans,eatenMeals,currentWeekOff,weekStart,onNav}) {
   const move = n => setV(d=>new Date(d.getFullYear(),d.getMonth()+n,1));
   return (
     <div className="fade-up cal">
-      <h2>Meal Calendar</h2>
       <div className="cal-card">
       <div className="cal-head">
         <button aria-label="Previous month" onClick={()=>move(-1)}><Icon n="left"/></button>
@@ -2887,7 +2870,7 @@ export default function App({ session }) {
     {v:"favs",   icon:<Icon n="star"/>, label:"Recipes"},
     {v:"insights",icon:<Icon n="chart"/>,label:"Insights"},
   ];
-  const PAGE_TITLE = {plan:"Meal Plan",shopping:"Shopping List",calendar:"Calendar",settings:"Settings", pantry:"My Pantry",favs:"Favorites",insights:"Insights"};
+  const PAGE_TITLE = {plan:"Meal Plan",shopping:"Shopping List",calendar:"Calendar",settings:"Settings", pantry:"My Pantry",favs:"Recipes",insights:"Insights"};
 
   // Shared view content (used by both mobile and desktop)
   const viewContent = (

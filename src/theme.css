@@ -352,3 +352,12 @@ html{-webkit-tap-highlight-color:transparent}
 @media print{h2.pg{display:block}.pg-help{display:none}}
 @media(min-width:768px){.ptools .search{max-width:380px}}
 @media(max-width:767px){.ptools .abtn{flex:1 1 0;padding-inline:4px;font-size:12px}}
+.mform>.mf-card{flex:none;display:flex;flex-direction:column;gap:12px;padding:0 14px 14px;overflow:visible}
+.mf-card>h3{margin:0 -14px;padding:12px 14px;border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.mform input:not([type=checkbox]),.mform select,.mform textarea{border-radius:12px!important;min-height:42px}
+.mf-add{min-height:42px}
+.mf-x{width:30px;height:30px;flex:none;border:1px solid var(--line);border-radius:10px;background:var(--card);color:#dc2626;cursor:pointer}
+.aisle{position:relative;isolation:isolate;padding-bottom:8px}
+.aisle-tab{height:34px;margin-bottom:0;border-radius:14px 22px 0 0}
+.aisle::before{content:"";position:absolute;inset:33px 0 0;z-index:-1;border:1.5px solid color-mix(in srgb,var(--acc) 35%,transparent);border-radius:0 16px 16px 16px;background:color-mix(in srgb,var(--acc) 6%,transparent)}
+.aisle>:not(.aisle-tab){margin:8px 8px 0!important}
