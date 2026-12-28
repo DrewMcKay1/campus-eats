@@ -42,9 +42,9 @@ input:focus,select:focus,textarea:focus{outline:none;}
 .abtn:hover{background:var(--surface-alt);border-color:#CBD5E1;}
 .abtn:active{transform:scale(.97);}
 .abtn.pri{background:var(--acc);border-color:var(--acc);color:#fff;}
-.abtn.pri:hover{background:#17603C;}
+.abtn.pri:hover{background:color-mix(in srgb,var(--acc) 84%,#000);}
 .abtn.shop-on{background:var(--tint);border-color:var(--acc);color:var(--acc);}
-.abtn.shop-on:hover{background:#DCFCE7;}
+.abtn.shop-on:hover{background:color-mix(in srgb,var(--acc) 14%,var(--surface));}
 .icon-btn{border:none;background:transparent;padding:3px 5px;border-radius:5px;font-size:14px;cursor:pointer;transition:background .12s;line-height:1;}
 .icon-btn:hover{background:var(--page-bg);}
 .icon-btn.fav-on{color:#EF4444;}
@@ -53,36 +53,36 @@ input:focus,select:focus,textarea:focus{outline:none;}
 .check-box.on{background:var(--acc);border-color:var(--acc);}
 .meal-card{background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:18px 18px 16px 22px;display:flex;flex-direction:column;transition:box-shadow .16s,border-color .16s;position:relative;}
 .meal-card:hover{box-shadow:0 6px 20px rgba(0,0,0,.07);border-color:#CBD5E1;}
-.meal-card.swap-pick{border-color:#16A34A;box-shadow:0 0 0 3px rgba(22,163,74,.15);cursor:pointer;}
-.meal-card.swap-sel{border-color:#16A34A;background:#F0FDF4;box-shadow:0 0 0 3px rgba(22,163,74,.25);}
+.meal-card.swap-pick{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent);cursor:pointer;}
+.meal-card.swap-sel{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--surface));box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 24%,transparent);}
 .meal-card.card-skip{background:var(--surface-alt);border-style:dashed;}
 .meal-card.card-leftover{border-color:#D97706;background:#FFFBEB;}
 [data-theme="dark"] .meal-card.card-leftover{background:rgba(217,119,6,.08);}
 .rec-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:6px;cursor:pointer;transition:background .1s;}
 .rec-row:hover{background:var(--surface-alt);}
-.rec-row.sel{background:#F0FDF4;}
+.rec-row.sel{background:color-mix(in srgb,var(--acc) 10%,var(--surface));}
 
 /* ── MOBILE ── */
-.m-header{position:fixed;top:0;left:0;right:0;height:56px;background:#13261E;display:flex;align-items:center;justify-content:space-between;padding:0 16px;z-index:100;border-bottom:1px solid #24493F;transition:top .26s cubic-bezier(.4,0,.2,1);}
-.m-bottom-nav{position:fixed;bottom:0;left:0;right:0;height:68px;background:#13261E;display:flex;align-items:center;border-top:1px solid #24493F;z-index:100;padding-bottom:env(safe-area-inset-bottom,0);}
+.m-header{position:fixed;top:0;left:0;right:0;height:56px;background:var(--acc-panel);display:flex;align-items:center;justify-content:space-between;padding:0 16px;z-index:100;border-bottom:1px solid var(--acc-panel-border);transition:top .26s cubic-bezier(.4,0,.2,1);}
+.m-bottom-nav{position:fixed;bottom:0;left:0;right:0;height:68px;background:var(--acc-panel);display:flex;align-items:center;border-top:1px solid var(--acc-panel-border);z-index:100;padding-bottom:env(safe-area-inset-bottom,0);}
 .m-tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:none;background:transparent;color:rgba(255,255,255,.4);font-family:'Manrope',sans-serif;cursor:pointer;padding:6px 0;transition:color .12s,background .12s;-webkit-tap-highlight-color:transparent;border-radius:8px;}
 .m-tab.active{color:var(--acc);background:rgba(255,255,255,.06);}
 .m-tab-icon{font-size:20px;line-height:1;}
 .m-tab-label{font-size:10px;font-weight:700;letter-spacing:.03em;}
 .m-tab-plan{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:0;border:none;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent;padding:0;margin:0;}
-.m-tab-plan-circle{width:76px;height:76px;border-radius:50%;background:#24493F;border:2px solid #0F251F;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:28px;margin-top:-34px;margin-bottom:-8px;transition:transform .12s,border-color .12s,background .12s;filter:none;}
-.m-tab-plan-circle.active{border-color:#2F6354;background:#2F6354;}
+.m-tab-plan-circle{width:76px;height:76px;border-radius:50%;background:color-mix(in srgb,var(--acc) 48%,var(--acc-panel));border:2px solid var(--acc-panel-border);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:28px;margin-top:-34px;margin-bottom:-8px;transition:transform .12s,border-color .12s,background .12s;filter:none;}
+.m-tab-plan-circle.active{border-color:var(--acc);background:var(--acc);}
 .m-tab-plan:active .m-tab-plan-circle{transform:scale(.93);}
 .m-tab-plan-emoji{font-size:28px;line-height:1;filter:brightness(0) invert(1);}
 .m-tab-plan-label{font-size:9.5px;font-weight:700;letter-spacing:.04em;font-family:'Manrope',sans-serif;color:rgba(255,255,255,.45);line-height:1;margin-top:1px;}
 .m-tab-plan-label.active{color:var(--acc);}
 .m-content{position:fixed;top:56px;bottom:68px;left:0;right:0;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--page-bg);transition:top .26s cubic-bezier(.4,0,.2,1);}
 .m-page{padding:16px 14px 20px;min-height:100%;}
-.m-day-strip{background:#13261E;padding:10px 16px 12px;position:sticky;top:0;z-index:10;}
+.m-day-strip{background:var(--acc-panel);padding:10px 16px 12px;position:sticky;top:0;z-index:10;}
 .m-day-strip-sub{overflow:hidden;transition:max-height .25s ease,opacity .25s ease,padding .25s ease;}
 .m-day-strip-sub.visible{max-height:80px;opacity:1;}
 .m-day-strip-sub.hidden{max-height:0;opacity:0;padding-top:0;padding-bottom:0;}
-.slide-panel{position:fixed;top:0;bottom:0;width:min(82vw,300px);background:#13261E;z-index:200;transition:transform .28s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;overflow:hidden;}
+.slide-panel{position:fixed;top:0;bottom:0;width:min(82vw,300px);background:var(--acc-panel);z-index:200;transition:transform .28s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;overflow:hidden;}
 .slide-panel.left{left:0;transform:translateX(-100%);}
 .slide-panel.left.open{transform:translateX(0);}
 .slide-panel.right{right:0;transform:translateX(100%);}
@@ -91,7 +91,7 @@ input:focus,select:focus,textarea:focus{outline:none;}
 .slide-overlay.open{opacity:1;pointer-events:all;}
 .m-day-arrow{width:34px;height:34px;border:1.5px solid rgba(255,255,255,.22);background:transparent;border-radius:50%;color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;transition:background .12s;flex-shrink:0;}
 .m-day-arrow:active{background:rgba(255,255,255,.15);}
-.m-swap-banner{position:fixed;bottom:76px;left:12px;right:12px;background:#13261E;border:1.5px solid rgba(234,179,8,.4);border-radius:10px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:90;box-shadow:0 4px 20px rgba(0,0,0,.25);}
+.m-swap-banner{position:fixed;bottom:76px;left:12px;right:12px;background:var(--acc-panel);border:1.5px solid rgba(234,179,8,.4);border-radius:10px;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:90;box-shadow:0 4px 20px rgba(0,0,0,.25);}
 @keyframes slideInLeft{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
 @keyframes slideInRight{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
 .slide-left{animation:slideInLeft .2s ease both}
@@ -444,10 +444,10 @@ function CBox({on,toggle,size=17}) {
   );
 }
 
-function Pill({label,active,color="#1F7A4D",onClick}) {
+function Pill({label,active,color="var(--acc)",onClick}) {
   return (
     <span onClick={onClick} className={`pill${active?"":" off"}`}
-      style={active?{background:color+"22",color,borderColor:color+"66"}:{}}>
+      style={active?{background:`color-mix(in srgb,${color} 13%,var(--surface))`,color,borderColor:`color-mix(in srgb,${color} 45%,transparent)`}:{}}>
       {label}
     </span>
   );
@@ -751,7 +751,7 @@ function PrefsPanel({inline,prefs,onSave,onRebuild,onClose,isFirstTime=false,onS
         <div style={{marginBottom:18}}>
           <div style={{fontSize:11,fontWeight:700,letterSpacing:".08em",color:"var(--text-muted)",marginBottom:8}}>DIETARY RESTRICTIONS</div>
           <div style={{display:"flex",flexWrap:"wrap",gap:7}}>
-            {DIETARY.map(d=><Pill key={d} label={d} active={p.dietary.includes(d)} color="#1F7A4D" onClick={()=>togD(d)}/>)}
+            {DIETARY.map(d=><Pill key={d} label={d} active={p.dietary.includes(d)} color="var(--acc)" onClick={()=>togD(d)}/>)}
           </div>
         </div>
 
@@ -977,7 +977,7 @@ function PantryView({owned,onToggle,onSetAll,ownedQty,onQtyChange,bank,onAddToSh
                   {isLow && <span style={{fontSize:10,fontWeight:800,background:"#FEE2E2",color:"#DC2626",padding:"2px 7px",borderRadius:20}}>LOW</span>}
                   {have && (
                     <div onClick={e=>e.stopPropagation()}
-                      style={{display:"flex",alignItems:"center",gap:2,background:"var(--surface)",border:"1px solid #A7F3D0",borderRadius:20,padding:"2px 5px"}}>
+                      style={{display:"flex",alignItems:"center",gap:2,background:"var(--surface)",border:"1px solid color-mix(in srgb,var(--acc) 45%,transparent)",borderRadius:20,padding:"2px 5px"}}>
                       <button onClick={e=>{e.stopPropagation();onQtyChange(ing.item,-1);}} title="I have one fewer"
                         style={{border:"none",background:"transparent",color:"var(--acc)",width:18,height:18,borderRadius:"50%",
                           fontSize:13,fontWeight:800,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center",lineHeight:1}}>−</button>
@@ -1238,7 +1238,7 @@ function ShoppingList({meals,owned,onClearList,checked,setChecked,hideOwned,setH
                   padding:"9px 14px",borderBottom:i<removedItems.length-1?"1px solid #F5F7FA":"none"}}>
                   <span style={{fontSize:13,color:"var(--text-muted)",textDecoration:"line-through"}}>{ing.item}</span>
                   <button onClick={()=>onRestoreItem(ing.item.toLowerCase())}
-                    style={{border:"1px solid #A7F3D0",background:"var(--tint)",color:"var(--acc)",borderRadius:6,
+                    style={{border:"1px solid color-mix(in srgb,var(--acc) 45%,transparent)",background:"var(--tint)",color:"var(--acc)",borderRadius:6,
                       padding:"4px 10px",fontSize:11.5,fontWeight:700,cursor:"pointer",fontFamily:"'Manrope',sans-serif"}}>
                     <Icon n="undo"/> Add Back
                   </button>
@@ -1255,7 +1255,7 @@ function ShoppingList({meals,owned,onClearList,checked,setChecked,hideOwned,setH
 
       <div className="no-print" style={{marginTop:20,paddingTop:16,borderTop:"1px solid #E8EBF0"}}>
         {checkedItems.length>0 && (
-          <div style={{background:"var(--tint)",border:"1.5px solid #6EE7B7",borderRadius:8,padding:"12px 16px",marginBottom:14,
+          <div style={{background:"var(--tint)",border:"1.5px solid color-mix(in srgb,var(--acc) 45%,transparent)",borderRadius:8,padding:"12px 16px",marginBottom:14,
             display:"flex",alignItems:"center",justifyContent:"space-between",gap:12,flexWrap:"wrap"}}>
             <div>
               <div style={{fontSize:13.5,fontWeight:700,color:"var(--acc)"}}>Done shopping? Add {checkedItems.length} item{checkedItems.length!==1?"s":""} to pantry</div>
@@ -1338,9 +1338,14 @@ function RecipeBrowser({meals,favorites,onFav,onView}) {
       <h2>All recipes <button className="fold" onClick={()=>setOpen(!open)}>{open?"Hide":"Show"}</button></h2>
       {open&&<><div className="pick-bar"><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search recipes"/>
         <div className="seg">{MT.map(t=><button key={t} aria-pressed={t===type} onClick={()=>setType(t)}>{t}</button>)}</div></div>
-      <div className="picks">{list.map(r=><div key={r.id} className="sum">
-        <button onClick={()=>onView(r)}><b>{r.name}</b><small>{r.prepTime}</small></button>
-        <button aria-label="Like" aria-pressed={!!favorites[r.id]} onClick={()=>onFav(r.id)}><Icon n={favorites[r.id]?"heartfill":"heart"}/></button>
+      <div className="picks">{list.map(r=><div key={r.id} className="recipe-item">
+        <button className="recipe-item-main" onClick={()=>onView(r)}>
+          <strong>{r.name}</strong>
+          <small>{r.prepTime}</small>
+        </button>
+        <button className="recipe-item-fav" aria-label={favorites[r.id]?"Remove from favorites":"Add to favorites"} title={favorites[r.id]?"Remove from favorites":"Add to favorites"} aria-pressed={!!favorites[r.id]} onClick={()=>onFav(r.id)}>
+          <Icon n={favorites[r.id]?"heartfill":"heart"}/>
+        </button>
       </div>)}</div></>}
     </section>
   );
@@ -1474,7 +1479,7 @@ function CustomMealForm({onSave,onClose,existing=null,bank}) {
         <div>
           <label style={LS}>DIETARY &amp; CUISINE TAGS</label>
           <div style={{display:"flex",flexWrap:"wrap",gap:5}}>
-            {ALL_TAGS.map(t=><Pill key={t} label={t} active={custTags.includes(t)} color="#1F7A4D" onClick={()=>toggleTag(t)}/>)}
+            {ALL_TAGS.map(t=><Pill key={t} label={t} active={custTags.includes(t)} color="var(--acc)" onClick={()=>toggleTag(t)}/>)}
           </div>
         </div>
 
@@ -1555,7 +1560,7 @@ function CustomMealForm({onSave,onClose,existing=null,bank}) {
           <div style={{display:"flex",flexDirection:"column",gap:7}}>
             {steps.map((step,idx)=>(
               <div key={idx} style={{display:"flex",gap:8,alignItems:"center"}}>
-                <div style={{width:24,height:24,borderRadius:5,background:"#13261E",color:"#fff",
+                <div style={{width:24,height:24,borderRadius:5,background:"var(--acc)",color:"var(--on)",
                   display:"flex",alignItems:"center",justifyContent:"center",
                   fontSize:11,fontWeight:800,flexShrink:0}}>{idx+1}</div>
                 <input value={step} onChange={e=>upStep(idx,e.target.value)}
@@ -1618,7 +1623,7 @@ function FavoritesView({favorites,dislikes,owned,customMeals,ingOverrides,onTogg
             ?<button className="abtn" onClick={()=>onToggleFav(r.id)} style={{fontSize:11.5,padding:"5px 10px",color:"#EF4444",borderColor:"#FCA5A5"}}><Icon n="heartfill"/> Remove</button>
             :isCustomSection
               ?<button className="abtn" onClick={()=>onDeleteCustom(r.id)} style={{fontSize:11.5,padding:"5px 10px",color:"#DC2626",borderColor:"#FCA5A5"}}><Icon n="trash"/></button>
-              :<button className="abtn" onClick={()=>onToggleDislike(r.id)} style={{fontSize:11.5,padding:"5px 10px",color:"var(--acc)",borderColor:"#6EE7B7"}}><Icon n="undo"/> Un-dislike</button>
+              :<button className="abtn" onClick={()=>onToggleDislike(r.id)} style={{fontSize:11.5,padding:"5px 10px",color:"var(--acc)",borderColor:"color-mix(in srgb,var(--acc) 45%,transparent)"}}><Icon n="undo"/> Un-dislike</button>
           }
         </div>
       </div>
@@ -2148,7 +2153,7 @@ export default function App({ session }) {
   if (!dataLoaded) {
     return (
       <div style={{display:"flex",alignItems:"center",justifyContent:"center",
-        height:"100dvh",background:"#13261E",
+        height:"100dvh",background:"var(--acc-panel)",
         fontFamily:"'Manrope',sans-serif",color:"rgba(255,255,255,.5)",fontSize:15,gap:12}}>
         <div style={{width:22,height:22,border:"3px solid rgba(255,255,255,.15)",
           borderTopColor:"var(--acc)",borderRadius:"50%",animation:"spin 0.7s linear infinite"}}/>
@@ -2971,14 +2976,14 @@ export default function App({ session }) {
         {/* Slide-out panel: Day/Week list (Calendar page) */}
         <div className={`slide-overlay${mDayPanel?" open":""}`} onClick={()=>setMDayPanel(false)}/>
         <div className={`slide-panel left${mDayPanel?" open":""}`}>
-          <div style={{padding:"16px 14px 10px",borderBottom:"1px solid #24493F",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+          <div style={{padding:"16px 14px 10px",borderBottom:"1px solid var(--acc-panel-border)",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
             <div style={{fontFamily:"'Manrope',sans-serif",fontWeight:800,color:"#fff",fontSize:16}}>Weeks &amp; Days</div>
             <button onClick={()=>setMDayPanel(false)}
               style={{border:"none",background:"rgba(255,255,255,.08)",color:"rgba(255,255,255,.6)",
                 borderRadius:6,width:30,height:30,fontSize:18,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center"}}>×</button>
           </div>
           {/* Week switcher */}
-          <div style={{padding:"10px 12px 8px",borderBottom:"1px solid #24493F"}}>
+          <div style={{padding:"10px 12px 8px",borderBottom:"1px solid var(--acc-panel-border)"}}>
             <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:weekOff!==0?8:0}}>
               <button onClick={()=>setWeekOff(w=>w-1)}
                 style={{border:"none",background:"transparent",color:"rgba(255,255,255,.5)",fontSize:18,cursor:"pointer",padding:"4px 8px",borderRadius:5}}>←</button>
@@ -3020,7 +3025,7 @@ export default function App({ session }) {
               );
             })}
           </div>
-          <div style={{padding:"8px 10px 12px",borderTop:"1px solid #24493F"}}>
+          <div style={{padding:"8px 10px 12px",borderTop:"1px solid var(--acc-panel-border)"}}>
             <button onClick={()=>{addWeekToList();setMDayPanel(false);}}
               style={{width:"100%",padding:"9px 0",border:"none",background:"rgba(2,132,199,.18)",color:"#38BDF8",
                 borderRadius:6,fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"'Manrope',sans-serif",marginBottom:7}}>

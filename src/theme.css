@@ -1,5 +1,5 @@
-:root:not([data-theme="dark"]){--acc:#1f7a4d;--on:#fff;--ink:#0f1f17;--mut:#54685d;--line:#cbd8d0;--card:#fff;--page-bg:#eef4f0;--surface:#fff;--surface-alt:#f5f9f6;--tint:#e0efe6;--text-primary:#0f1f17;--text-secondary:#54685d;--text-muted:#72857a;--border:#d5e0d9;--border-strong:#cbd8d0}
-:root[data-theme="dark"]{--acc:#6fd3a0;--on:#08140e;--ink:#e8f2ec;--mut:#93a89c;--line:#26392f;--card:#16221c;--page-bg:#0d1410;--surface:#16221c;--surface-alt:#1c2a23;--tint:#1d352a;--text-primary:#e8f2ec;--text-secondary:#a9bcb1;--text-muted:#7f9388;--border:#26392f;--border-strong:#31493d}
+:root:not([data-theme="dark"]){--acc:#1f7a4d;--on:#fff;--ink:#0f1f17;--mut:#54685d;--line:#cbd8d0;--card:#fff;--page-bg:#eef4f0;--surface:#fff;--surface-alt:color-mix(in srgb,var(--acc) 4%,#f5f7fa);--tint:color-mix(in srgb,var(--acc) 12%,#fff);--acc-panel:color-mix(in srgb,var(--acc) 38%,#111827);--acc-panel-border:color-mix(in srgb,var(--acc) 48%,#263244);--text-primary:#0f1f17;--text-secondary:#54685d;--text-muted:#72857a;--border:#d5e0d9;--border-strong:#cbd8d0}
+:root[data-theme="dark"]{--acc:#6fd3a0;--on:#08140e;--ink:#e8f2ec;--mut:#93a89c;--line:#26392f;--card:#16221c;--page-bg:#0d1410;--surface:#16221c;--surface-alt:color-mix(in srgb,var(--acc) 8%,#1a202b);--tint:color-mix(in srgb,var(--acc) 17%,#16202b);--acc-panel:color-mix(in srgb,var(--acc) 38%,#111827);--acc-panel-border:color-mix(in srgb,var(--acc) 48%,#263244);--text-primary:#e8f2ec;--text-secondary:#a9bcb1;--text-muted:#7f9388;--border:#26392f;--border-strong:#31493d}
 body{font:15px/1.45 Manrope,system-ui,sans-serif}
 .ico{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}
 .rail{width:232px;flex:none;display:flex;flex-direction:column;gap:4px;padding:26px 14px;border-right:1px solid var(--line)}
@@ -142,7 +142,7 @@ input:not([type=checkbox]):not([type=color]),textarea,select{border-radius:12px!
 .fold{border:0;background:none;color:var(--acc);font-weight:700;font-size:12px;margin-left:8px;cursor:pointer}
 .learned{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0}.learned .abtn{min-height:28px;padding:0 10px;font-size:12px}
 @media(min-width:768px){.settings{grid-template-columns:minmax(0,760px)!important;justify-content:center}.settings h2{grid-column:auto}}
-.m-bottom-nav .m-tab.active,.m-tab-plan-label,.m-tab-plan-label.active{color:var(--ink)!important;opacity:1!important}
+.m-bottom-nav .m-tab.active,.m-tab-plan-label.active{color:var(--acc)!important;opacity:1!important}.m-tab-plan-label{color:var(--ink)!important;opacity:1!important}
 .mc-top{flex-wrap:wrap}.mc-top .abtn{padding:0 8px}
 .mc-tools{display:flex;gap:6px;margin-left:auto}
 
@@ -235,3 +235,71 @@ input.search{background:var(--card)!important;color:var(--ink)!important;border:
 .meal-tabs button[aria-selected=true]{color:var(--c);border-color:var(--line);box-shadow:inset 0 4px 0 var(--c);background:var(--surface);border-bottom:2px solid var(--surface)}
 .m-content .week-fold{margin:16px 0 0;scroll-margin-top:130px}
 .m-header .app-logo *{color:#fff!important}
+
+
+/* All Recipes cards — isolated from the Insights summary .sum cards. */
+.picks .recipe-item{
+  min-width:0;
+  display:flex;
+  align-items:stretch;
+  gap:8px;
+  padding:10px 12px;
+  border:1px solid var(--line);
+  border-bottom-color:color-mix(in srgb,var(--line) 65%,var(--ink) 22%);
+  border-radius:var(--r,18px);
+  background:var(--card);
+  color:var(--ink);
+  background-image:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 92%,var(--acc)));
+  box-shadow:inset 0 1px 0 var(--hi,transparent),0 2px 8px color-mix(in srgb,var(--ink) 7%,transparent);
+}
+.picks .recipe-item-main{
+  min-width:0;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:4px;
+  padding:3px 4px;
+  border:0;
+  border-radius:10px;
+  background:transparent;
+  color:var(--ink);
+  text-align:left;
+  box-shadow:none;
+}
+.picks .recipe-item-main:hover{background:var(--tint)}
+.picks .recipe-item-main strong{
+  display:block;
+  color:var(--ink);
+  font-size:14px;
+  font-weight:800;
+  line-height:1.35;
+  overflow-wrap:anywhere;
+}
+.picks .recipe-item-main small{
+  display:block;
+  color:var(--mut);
+  font-size:12px;
+  line-height:1.35;
+}
+.picks .recipe-item-fav{
+  width:38px;
+  min-width:38px;
+  min-height:38px;
+  align-self:center;
+  display:grid;
+  place-items:center;
+  padding:0;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:var(--card);
+  color:var(--mut);
+  box-shadow:none;
+}
+.picks .recipe-item-fav:hover,
+.picks .recipe-item-fav[aria-pressed=true]{
+  border-color:var(--acc);
+  background:var(--tint);
+  color:var(--acc);
+}
