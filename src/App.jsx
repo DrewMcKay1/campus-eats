@@ -6,6 +6,7 @@ import { createPortal } from "react-dom";
 import { learn, predictWeek } from "./predict";
 import TastePanel from "./TastePanel";
 import WeekBoard from "./WeekBoard";
+import MergeIngredients from "./MergeIngredients";
 
 const GLOBAL_CSS = `
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
@@ -151,10 +152,14 @@ function dc(x) { return JSON.parse(JSON.stringify(x)); }
 // Applies a user's per-recipe ingredient customizations (hidden + added ingredients)
 // to a meal object without mutating the original. `overrides` is the whole
 // {[mealId]: {hidden:{itemLower:true}, added:[ing,...]}} map.
+// Merged ingredient names: lowercase duplicate -> the name to keep.
+let MERGES = {};
+const canon = i => MERGES[i.item.toLowerCase()] ? {...i, item: MERGES[i.item.toLowerCase()]} : i;
+
 function applyIngOverrides(meal, overrides) {
   if (!meal) return meal;
   const ov = overrides && overrides[meal.id];
-  if (!ov) return meal;
+  if (!ov) return meal.ings ? {...meal, ings: meal.ings.map(canon)} : meal;
   let ings = meal.ings || [];
   if (ov.hidden && Object.keys(ov.hidden).length) {
     ings = ings.filter(i=>!ov.hidden[i.item.toLowerCase()]);
@@ -162,7 +167,7 @@ function applyIngOverrides(meal, overrides) {
   if (ov.added && ov.added.length) {
     ings = [...ings, ...ov.added];
   }
-  return { ...meal, ings };
+  return { ...meal, ings: ings.map(canon) };
 }
 
 // Scales a free-text ingredient amount ("2 cups", "1/2 tsp", "1 clove") by a
@@ -197,6 +202,7 @@ function buildIngredientBank(customMeals, ingOverrides) {
   const m = {};
   const add = i => {
     if (!i || !i.item) return;
+    i = canon(i);
     const k = i.item.toLowerCase();
     if (!m[k]) m[k] = {item:i.item, cat:i.cat, pkg:i.pkg, pkgCost:i.pkgCost, servingsPer:i.servingsPer||null};
   };
@@ -490,7 +496,7 @@ function WeekActionsMenu({onCopyPrevious,onRepeatDay,selDayLabel,
   const disabledItemStyle = {...itemStyle,color:"rgba(255,255,255,.3)",cursor:"default"};
   const dividerStyle = {height:1,background:"rgba(255,255,255,.1)",margin:"4px 0"};
   return (
-    <div ref={box} style={{position:"relative",marginTop:6}}>
+    <div ref={box} className="wam" style={{position:"relative",marginTop:6}}>
       <button onClick={()=>setOpen(o=>!o)}>
         Week actions
       </button>
@@ -651,7 +657,7 @@ function RecipeModal({meal,type,owned,overrides,bank,note,onSaveNote,onToggleHid
   const [adding,setAdding]=useState(false), [si,setSi]=useState(1), [draft,setDraft]=useState(note||""), [tab,setTab]=useState("ings"), [done,setDone]=useState({});
   const ratio=STEPS[si], hidden=overrides?.hidden||{};
   const scale=i=>ratio===1?i:{...i,qty:scaleQty(i.qty,ratio),use:+(i.use*ratio).toFixed(2)};
-  const base=(meal.ings||[]).map(scale), added=(overrides?.added||[]).map(scale);
+  const base=(meal.ings||[]).map(canon).map(scale), added=(overrides?.added||[]).map(scale);
   const eff=[...base.filter(i=>!hidden[i.item.toLowerCase()]),...added];
   const have=i=>owned[i.item.toLowerCase()];
   const sum=(l,k)=>l.reduce((s,i)=>s+i[k],0);
@@ -764,28 +770,28 @@ function PrefsPanel({inline,prefs,onSave,onRebuild,onClose,isFirstTime=false,onS
       <div style={{overflow:"auto",flex:1,padding:"16px 22px"}}>
 
         <div style={{marginBottom:18}}>
-          <div style={{fontSize:11,fontWeight:700,letterSpacing:".08em",color:"var(--text-muted)",marginBottom:8}}>DIETARY RESTRICTIONS</div>
+          <div style={{fontSize:13,fontWeight:700,color:"var(--text-secondary)",marginBottom:8}}>Dietary restrictions</div>
           <div style={{display:"flex",flexWrap:"wrap",gap:7}}>
             {DIETARY.map(d=><Pill key={d} label={d} active={p.dietary.includes(d)} color="var(--acc)" onClick={()=>togD(d)}/>)}
           </div>
         </div>
 
         <div style={{marginBottom:18}}>
-          <div style={{fontSize:11,fontWeight:700,letterSpacing:".08em",color:"var(--text-muted)",marginBottom:8}}>PREFERRED CUISINE <Help>Leave blank for any cuisine.</Help></div>
+          <div style={{fontSize:13,fontWeight:700,color:"var(--text-secondary)",marginBottom:8}}>Preferred cuisine <Help>Leave blank for any cuisine.</Help></div>
           <div style={{display:"flex",flexWrap:"wrap",gap:7}}>
             {CUISINES.map(c=><Pill key={c} label={c} active={p.cuisine.includes(c)} color="#6D28D9" onClick={()=>togC(c)}/>)}
           </div>
         </div>
 
         <div style={{marginBottom:18}}>
-          <div style={{fontSize:11,fontWeight:700,letterSpacing:".08em",color:"var(--text-muted)",marginBottom:8}}>PRICE LEVEL — show meals up to:</div>
+          <div style={{fontSize:13,fontWeight:700,color:"var(--text-secondary)",marginBottom:8}}>Price level — show meals up to:</div>
           <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:8}}>
             {BUDGETS.map(b=>(
               <button key={b.v} onClick={()=>setP(prev=>({...prev,maxBudget:b.v}))}
-                style={{padding:"12px 8px",borderRadius:8,border:`2px solid ${p.maxBudget===b.v?"#D97706":"#E2E8F0"}`,
-                  background:p.maxBudget===b.v?"#FEF3C7":"var(--surface)",cursor:"pointer",transition:"all .14s",
+                style={{padding:"12px 8px",borderRadius:8,border:`2px solid ${p.maxBudget===b.v?"var(--acc)":"var(--line)"}`,
+                  background:p.maxBudget===b.v?"var(--tint)":"var(--surface)",cursor:"pointer",transition:"all .14s",
                   display:"flex",flexDirection:"column",alignItems:"center",gap:3,fontFamily:"'Manrope',sans-serif"}}>
-                <span style={{fontFamily:"'Manrope',sans-serif",fontWeight:800,color:p.maxBudget===b.v?"#B45309":"var(--text-secondary)"}}>{b.l}</span>
+                <span style={{fontFamily:"'Manrope',sans-serif",fontWeight:800,color:p.maxBudget===b.v?"var(--acc)":"var(--text-secondary)"}}>{b.l}</span>
                 <span style={{fontSize:11,color:"var(--text-muted)"}}>{b.s}</span>
               </button>
             ))}
@@ -793,14 +799,14 @@ function PrefsPanel({inline,prefs,onSave,onRebuild,onClose,isFirstTime=false,onS
         </div>
 
         <div style={{marginBottom:18}}>
-          <div style={{fontSize:11,fontWeight:700,letterSpacing:".08em",color:"var(--text-muted)",marginBottom:8}}>MAX PREP TIME</div>
+          <div style={{fontSize:13,fontWeight:700,color:"var(--text-secondary)",marginBottom:8}}>Max prep time</div>
           <div style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:8}}>
             {EFFORTS.map(e=>(
               <button key={e.v} onClick={()=>setP(prev=>({...prev,maxEffort:e.v}))}
-                style={{padding:"12px 8px",borderRadius:8,border:`2px solid ${p.maxEffort===e.v?"#2563EB":"#E2E8F0"}`,
-                  background:p.maxEffort===e.v?"#EFF6FF":"var(--surface)",cursor:"pointer",transition:"all .14s",
+                style={{padding:"12px 8px",borderRadius:8,border:`2px solid ${p.maxEffort===e.v?"var(--acc)":"var(--line)"}`,
+                  background:p.maxEffort===e.v?"var(--tint)":"var(--surface)",cursor:"pointer",transition:"all .14s",
                   display:"flex",flexDirection:"column",alignItems:"center",gap:3,fontFamily:"'Manrope',sans-serif"}}>
-                <span style={{fontFamily:"'Manrope',sans-serif",fontWeight:800,color:p.maxEffort===e.v?"#1D4ED8":"var(--text-secondary)"}}>{e.l}</span>
+                <span style={{fontFamily:"'Manrope',sans-serif",fontWeight:800,color:p.maxEffort===e.v?"var(--acc)":"var(--text-secondary)"}}>{e.l}</span>
                 <span style={{fontSize:11,color:"var(--text-muted)"}}>{e.s}</span>
               </button>
             ))}
@@ -808,7 +814,7 @@ function PrefsPanel({inline,prefs,onSave,onRebuild,onClose,isFirstTime=false,onS
         </div>
 
         <div style={{marginBottom:6}}>
-          <div style={{fontSize:11,fontWeight:700,letterSpacing:".08em",color:"var(--text-muted)",marginBottom:8}}>INGREDIENTS TO AVOID</div>
+          <div style={{fontSize:13,fontWeight:700,color:"var(--text-secondary)",marginBottom:8}}>Ingredients to avoid</div>
           <div style={{display:"flex",gap:7,marginBottom:8}}>
             <input value={avIn} onChange={e=>setAvIn(e.target.value)} onKeyDown={e=>e.key==="Enter"&&addAv()}
               placeholder="e.g. mushrooms, shellfish, nuts…"
@@ -818,7 +824,7 @@ function PrefsPanel({inline,prefs,onSave,onRebuild,onClose,isFirstTime=false,onS
           <div style={{display:"flex",flexWrap:"wrap",gap:6}}>
             {p.avoid.map((av,i)=>(
               <span key={i} style={{display:"inline-flex",alignItems:"center",gap:4,padding:"3px 9px",
-                borderRadius:20,background:"#FEE2E2",color:"#DC2626",fontSize:12,fontWeight:700}}>
+                borderRadius:20,background:"#FEE2E2",color:"var(--acc)",fontSize:12,fontWeight:700}}>
                 {av} <span onClick={()=>remAv(i)} style={{cursor:"pointer",opacity:.7,marginLeft:2}}>×</span>
               </span>
             ))}
@@ -826,10 +832,10 @@ function PrefsPanel({inline,prefs,onSave,onRebuild,onClose,isFirstTime=false,onS
         </div>
 
         <div style={{marginBottom:6}}>
-          <div style={{fontSize:11,fontWeight:700,letterSpacing:".08em",color:"var(--text-muted)",marginBottom:8}}>PANTRY SMART PICK</div>
+          <div style={{fontSize:13,fontWeight:700,color:"var(--text-secondary)",marginBottom:8}}>Pantry smart pick</div>
           <div onClick={()=>setP(prev=>({...prev,pantryPriority:!prev.pantryPriority}))}
             style={{display:"flex",alignItems:"center",gap:12,padding:"12px 14px",borderRadius:8,
-              border:`1.5px solid ${p.pantryPriority?"var(--acc)":"#E2E8F0"}`,
+              border:`1.5px solid ${p.pantryPriority?"var(--acc)":"var(--line)"}`,
               background:p.pantryPriority?"var(--tint)":"var(--surface)",cursor:"pointer",transition:"all .14s"}}>
             {/* Toggle switch */}
             <div style={{width:38,height:22,borderRadius:11,background:p.pantryPriority?"var(--acc)":"#CBD5E1",
@@ -846,16 +852,16 @@ function PrefsPanel({inline,prefs,onSave,onRebuild,onClose,isFirstTime=false,onS
         <div style={{marginBottom:6,marginTop:12}}>
           <div onClick={()=>setP(prev=>({...prev,showLowStock:!prev.showLowStock}))}
             style={{display:"flex",alignItems:"center",gap:12,padding:"12px 14px",borderRadius:8,
-              border:`1.5px solid ${p.showLowStock?"#DC2626":"#E2E8F0"}`,
-              background:p.showLowStock?"#FEF2F2":"var(--surface)",cursor:"pointer",transition:"all .14s"}}>
+              border:`1.5px solid ${p.showLowStock?"var(--acc)":"var(--line)"}`,
+              background:p.showLowStock?"var(--tint)":"var(--surface)",cursor:"pointer",transition:"all .14s"}}>
             {/* Toggle switch */}
-            <div style={{width:38,height:22,borderRadius:11,background:p.showLowStock?"#DC2626":"#CBD5E1",
+            <div style={{width:38,height:22,borderRadius:11,background:p.showLowStock?"var(--acc)":"#CBD5E1",
               position:"relative",flexShrink:0,transition:"background .18s"}}>
               <div style={{position:"absolute",top:3,left:p.showLowStock?17:3,width:16,height:16,
                 borderRadius:"50%",background:"var(--surface)",transition:"left .18s",boxShadow:"0 1px 3px rgba(0,0,0,.2)"}}/>
             </div>
             <div>
-              <div style={{fontSize:13.5,fontWeight:700,color:p.showLowStock?"#B91C1C":"var(--text-secondary)"}}>Show "running low" alerts</div>
+              <div style={{fontSize:13.5,fontWeight:700,color:p.showLowStock?"var(--acc)":"var(--text-secondary)"}}>Show "running low" alerts</div>
               <div style={{fontSize:12,color:"var(--text-muted)",marginTop:2}}>Flag pantry items with quantity 1 or less in the Pantry view.</div>
             </div>
           </div>
@@ -864,7 +870,7 @@ function PrefsPanel({inline,prefs,onSave,onRebuild,onClose,isFirstTime=false,onS
         <div style={{height:1,background:"var(--page-bg)",margin:"18px 0"}}/>
 
         <div style={{marginBottom:6}}>
-          <div style={{fontSize:11,fontWeight:700,letterSpacing:".08em",color:"var(--text-muted)",marginBottom:8}}>WEEK STARTS ON</div>
+          <div style={{fontSize:13,fontWeight:700,color:"var(--text-secondary)",marginBottom:8}}>WEEK STARTS ON</div>
           <select value={p.weekStart} onChange={e=>setP(prev=>({...prev,weekStart:parseInt(e.target.value)}))}
             style={{width:"100%",border:"1.5px solid var(--border-strong)",borderRadius:7,padding:"10px 12px",
               fontSize:13.5,color:"var(--text-primary)",background:"var(--surface)",fontFamily:"'Manrope',sans-serif"}}>
@@ -878,7 +884,7 @@ function PrefsPanel({inline,prefs,onSave,onRebuild,onClose,isFirstTime=false,onS
         <div style={{height:1,background:"var(--page-bg)",margin:"18px 0"}}/>
 
         <div style={{marginBottom:6}}>
-          <div style={{fontSize:11,fontWeight:700,letterSpacing:".08em",color:"var(--text-muted)",marginBottom:8}}>APPEARANCE</div>
+          <div style={{fontSize:13,fontWeight:700,color:"var(--text-secondary)",marginBottom:8}}>APPEARANCE</div>
           <div onClick={()=>setP(prev=>({...prev,darkMode:!prev.darkMode}))}
             style={{display:"flex",alignItems:"center",gap:12,padding:"12px 14px",borderRadius:8,
               border:`1.5px solid ${p.darkMode?"var(--acc)":"var(--border-strong)"}`,
@@ -928,7 +934,7 @@ function PrefsPanel({inline,prefs,onSave,onRebuild,onClose,isFirstTime=false,onS
 }
 
 /* ─── PANTRY VIEW ─── */
-function PantryView({owned,onToggle,onSetAll,ownedQty,onQtyChange,bank,onAddToShoppingList,showLowStock}) {
+function PantryView({merger,owned,onToggle,onSetAll,ownedQty,onQtyChange,bank,onAddToShoppingList,showLowStock}) {
   const [search,setSearch] = useState("");
   const [lowOnly,setLowOnly] = useState(false), [mine,setMine] = useState(false), [shut,setShut] = useState({});
   const allItems = bank;
@@ -946,15 +952,18 @@ function PantryView({owned,onToggle,onSetAll,ownedQty,onQtyChange,bank,onAddToSh
     <div className="fade-up">
       <div style={{display:"flex",alignItems:"flex-end",justifyContent:"space-between",marginBottom:14,flexWrap:"wrap",gap:10}}>
         <div>
-          <h2 style={{fontFamily:"'Manrope',sans-serif",fontSize:26,fontWeight:800,color:"var(--text-primary)"}}>My Pantry <Help>Mark what you already have. Recipe and shopping costs update instantly.</Help></h2>
+          <h2 className="pg" style={{fontFamily:"'Manrope',sans-serif",fontSize:26,fontWeight:800,color:"var(--text-primary)"}}>My Pantry <Help>Mark what you already have. Recipe and shopping costs update instantly.</Help></h2>
           <p style={{fontSize:13.5,color:"var(--text-secondary)",marginTop:3}}>
             <strong style={{color:"var(--acc)"}}>{ownedCount} of {allItems.length}</strong> items stocked.
             {lowStockItems.length>0 && <>&nbsp;·&nbsp;<strong style={{color:"#DC2626"}}>{lowStockItems.length} running low</strong></>}
           </p>
         </div>
+        <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
+        {merger}
         <button className="abtn" onClick={()=>onSetAll(!allChecked)} style={{fontSize:12.5}}>
           {allChecked?"Uncheck All":"Check All"}
         </button>
+        </div>
       </div>
       <div style={{display:"flex",gap:10,marginBottom:16,flexWrap:"wrap",alignItems:"center"}}>
         <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search ingredients…" className="search"
@@ -1125,7 +1134,7 @@ function ShoppingList({meals,owned,onClearList,checked,setChecked,hideOwned,setH
 
   if (!hasMeals && extraItems.length===0) return (
     <div className="fade-up">
-      <h2 style={{fontFamily:"'Manrope',sans-serif",fontSize:26,fontWeight:800,color:"var(--text-primary)",marginBottom:8}}>Shopping List <Help>Tap Used in on any item to see which meals need it.</Help></h2>
+      <h2 className="pg" style={{fontFamily:"'Manrope',sans-serif",fontSize:26,fontWeight:800,color:"var(--text-primary)",marginBottom:8}}>Shopping List <Help>Tap Used in on any item to see which meals need it.</Help></h2>
       <div style={{background:"var(--surface)",border:"1.5px solid var(--border)",borderRadius:8,padding:"32px 24px",textAlign:"center",marginBottom:20}}>
         <div style={{fontSize:36,marginBottom:12}}><Icon n="cart"/></div>
         <h3 style={{fontFamily:"'Manrope',sans-serif",fontWeight:700,fontSize:17,color:"var(--text-secondary)",marginBottom:6}}>Your list is empty</h3>
@@ -1141,7 +1150,7 @@ function ShoppingList({meals,owned,onClearList,checked,setChecked,hideOwned,setH
     <div className="fade-up print-area">
       <div style={{display:"flex",alignItems:"flex-end",justifyContent:"space-between",marginBottom:14,flexWrap:"wrap",gap:10}}>
         <div>
-          <h2 style={{fontFamily:"'Manrope',sans-serif",fontSize:26,fontWeight:800,color:"var(--text-primary)"}}>Shopping List <Help>Tap Used in on any item to see which meals need it.</Help></h2>
+          <h2 className="pg" style={{fontFamily:"'Manrope',sans-serif",fontSize:26,fontWeight:800,color:"var(--text-primary)"}}>Shopping List <Help>Tap Used in on any item to see which meals need it.</Help></h2>
           <p style={{fontSize:13.5,color:"var(--text-secondary)",marginTop:3}}>
             {hasMeals ? `${meals.length} added meals · ${chkN}/${showing.length} items checked off` : "Add extra items below, or head to Plan to add meals"}
           </p>
@@ -1441,7 +1450,7 @@ function CustomMealForm({onSave,onClose,existing=null,bank}) {
   }
 
   const IS={width:"100%",border:"1.5px solid var(--border-strong)",borderRadius:6,padding:"8px 11px",fontSize:13,color:"var(--text-primary)",background:"var(--surface)"};
-  const LS={fontSize:11,fontWeight:700,letterSpacing:".07em",color:"var(--text-muted)",marginBottom:5,display:"block"};
+  const LS={fontSize:12.5,fontWeight:700,color:"var(--text-secondary)",marginBottom:5,display:"block"};
 
   return(
     <Modal onClose={onClose} width={640}>
@@ -1451,13 +1460,13 @@ function CustomMealForm({onSave,onClose,existing=null,bank}) {
         {/* Name + Type */}
         <div style={{display:"grid",gridTemplateColumns:"1fr 140px",gap:10}}>
           <div>
-            <label style={LS}>MEAL NAME <span style={{color:"#DC2626"}}>*</span></label>
+            <label style={LS}>Meal name <span style={{color:"#DC2626"}}>*</span></label>
             <input value={name} onChange={e=>{setName(e.target.value);setNameErr(false);}} placeholder="e.g. Mom's Pasta Bake"
               style={{...IS,borderColor:nameErr?"#FCA5A5":undefined}}/>
             {nameErr&&<div style={{fontSize:11.5,color:"#DC2626",marginTop:3}}>Name is required</div>}
           </div>
           <div>
-            <label style={LS}>MEAL TYPE</label>
+            <label style={LS}>Meal type</label>
             <select value={type} onChange={e=>setType(e.target.value)} style={IS}>
               {MT.map(t=><option key={t} value={t}>{t}</option>)}
             </select>
@@ -1466,7 +1475,7 @@ function CustomMealForm({onSave,onClose,existing=null,bank}) {
 
         {/* Description */}
         <div>
-          <label style={LS}>DESCRIPTION</label>
+          <label style={LS}>Description</label>
           <textarea value={desc} onChange={e=>setDesc(e.target.value)} rows={2}
             placeholder="What makes this meal great, what to expect..."
             style={{...IS,resize:"vertical",lineHeight:1.55}}/>
@@ -1475,11 +1484,11 @@ function CustomMealForm({onSave,onClose,existing=null,bank}) {
         {/* Prep + Servings */}
         <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
           <div>
-            <label style={LS}>PREP TIME</label>
+            <label style={LS}>Prep time</label>
             <input value={prepTime} onChange={e=>setPrepTime(e.target.value)} placeholder="e.g. 20 min" style={IS}/>
           </div>
           <div>
-            <label style={LS}>SERVINGS <span style={{opacity:.6}}>(base amount recipe makes)</span></label>
+            <label style={LS}>Servings <span style={{opacity:.6}}>(base amount recipe makes)</span></label>
             <input value={servings} onChange={e=>setServings(Math.max(1,parseInt(e.target.value)||1))} type="number" min="1" style={IS}/>
           </div>
         </div>
@@ -1487,14 +1496,14 @@ function CustomMealForm({onSave,onClose,existing=null,bank}) {
         {/* Effort */}
         <div style={{display:"grid",gridTemplateColumns:"1fr",gap:10}}>
           <div>
-            <label style={LS}>EFFORT LEVEL</label>
+            <label style={LS}>Effort level</label>
             <div style={{display:"flex",gap:6}}>
               {EFFORTS.map(e=>(
                 <button key={e.v} type="button" onClick={()=>setEffort(e.v)}
-                  style={{flex:1,padding:"8px 4px",borderRadius:6,border:`2px solid ${effort===e.v?"#2563EB":"#E2E8F0"}`,
-                    background:effort===e.v?"#EFF6FF":"var(--surface)",cursor:"pointer",
+                  style={{flex:1,padding:"8px 4px",borderRadius:6,border:`2px solid ${effort===e.v?"var(--acc)":"var(--line)"}`,
+                    background:effort===e.v?"var(--tint)":"var(--surface)",cursor:"pointer",
                     fontFamily:"'Manrope',sans-serif",fontSize:12,fontWeight:700,
-                    color:effort===e.v?"#1D4ED8":"var(--text-secondary)"}}>
+                    color:effort===e.v?"var(--acc)":"var(--text-secondary)"}}>
                   {e.l}
                 </button>
               ))}
@@ -1504,7 +1513,7 @@ function CustomMealForm({onSave,onClose,existing=null,bank}) {
 
         {/* Tags */}
         <div>
-          <label style={LS}>DIETARY &amp; CUISINE TAGS</label>
+          <label style={LS}>Dietary &amp; cuisine tags</label>
           <div style={{display:"flex",flexWrap:"wrap",gap:5}}>
             {ALL_TAGS.map(t=><Pill key={t} label={t} active={custTags.includes(t)} color="var(--acc)" onClick={()=>toggleTag(t)}/>)}
           </div>
@@ -1513,15 +1522,15 @@ function CustomMealForm({onSave,onClose,existing=null,bank}) {
         {/* Ingredients */}
         <div>
           <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:8}}>
-            <label style={{...LS,marginBottom:0}}>INGREDIENTS</label>
+            <label style={{...LS,marginBottom:0}}>Ingredients</label>
             <button className="abtn" onClick={addIng} style={{fontSize:12,padding:"5px 11px"}}>+ Add Ingredient</button>
           </div>
           <div style={{display:"flex",flexDirection:"column",gap:8}}>
             {ings.map((ing,idx)=>(
               <div key={idx} style={{background:"var(--surface-alt)",border:"1.5px solid var(--border)",borderRadius:8,padding:"10px 12px",position:"relative"}}>
-                <div style={{display:"grid",gridTemplateColumns:"2fr 1fr 1fr",gap:8,marginBottom:7}}>
+                <div className="ing-grid">
                   <div>
-                    <label style={{...LS,fontSize:9.5,marginBottom:3}}>INGREDIENT NAME *</label>
+                    <label style={{...LS,fontSize:9.5,marginBottom:3}}>Ingredient name *</label>
                     <IngAutocomplete value={ing.item} bankList={bank||[]}
                       onChange={v=>upIng(idx,"item",v)}
                       onSelectMatch={m=>applyIngMatch(idx,m)}
@@ -1529,31 +1538,31 @@ function CustomMealForm({onSave,onClose,existing=null,bank}) {
                     {ing.matched && <div style={{fontSize:10,color:"var(--acc)",marginTop:3,fontWeight:700}}><Icon n="check"/> Matched existing ingredient</div>}
                   </div>
                   <div>
-                    <label style={{...LS,fontSize:9.5,marginBottom:3}}>AMOUNT USED <span style={{opacity:.55}}>(optional)</span></label>
+                    <label style={{...LS,fontSize:9.5,marginBottom:3}}>Amount used <span style={{opacity:.55}}>(optional)</span></label>
                     <input value={ing.qty} onChange={e=>upIng(idx,"qty",e.target.value)}
                       placeholder="e.g. 6 oz" style={{...IS,fontSize:13}}/>
                   </div>
                   <div>
-                    <label style={{...LS,fontSize:9.5,marginBottom:3}}>CATEGORY</label>
+                    <label style={{...LS,fontSize:9.5,marginBottom:3}}>Category</label>
                     <select value={ing.cat} onChange={e=>upIng(idx,"cat",e.target.value)} style={{...IS,fontSize:12.5}}>
                       {CAT_ORDER.map(c=><option key={c} value={c}>{c}</option>)}
                     </select>
                   </div>
                 </div>
-                <div style={{display:"grid",gridTemplateColumns:"2fr 1fr 1fr",gap:8}}>
+                <div className="ing-grid">
                   <div>
-                    <label style={{...LS,fontSize:9.5,marginBottom:3}}>PACKAGE NAME <span style={{opacity:.55}}>(optional)</span></label>
+                    <label style={{...LS,fontSize:9.5,marginBottom:3}}>Package name <span style={{opacity:.55}}>(optional)</span></label>
                     <input value={ing.pkg} onChange={e=>upIng(idx,"pkg",e.target.value)}
                       placeholder="e.g. 2 lb pack" style={{...IS,fontSize:13}}/>
                   </div>
                   <div>
-                    <label style={{...LS,fontSize:9.5,marginBottom:3}}>PACKAGE PRICE *</label>
+                    <label style={{...LS,fontSize:9.5,marginBottom:3}}>Package price *</label>
                     <input value={ing.pkgCost} onChange={e=>upIng(idx,"pkgCost",e.target.value)}
                       type="number" min="0" step="0.01" placeholder="$0.00"
                       style={{...IS,fontSize:13}}/>
                   </div>
                   <div>
-                    <label style={{...LS,fontSize:9.5,marginBottom:3}}>SERVINGS / PKG <span style={{opacity:.55}}>(optional)</span></label>
+                    <label style={{...LS,fontSize:9.5,marginBottom:3}}>Servings / pkg <span style={{opacity:.55}}>(optional)</span></label>
                     <input value={ing.servingsPer} onChange={e=>upIng(idx,"servingsPer",e.target.value)}
                       type="number" min="0" step="0.5" placeholder="e.g. 8"
                       style={{...IS,fontSize:13}}/>
@@ -1568,12 +1577,12 @@ function CustomMealForm({onSave,onClose,existing=null,bank}) {
                   <button onClick={()=>delIng(idx)}
                     style={{position:"absolute",top:8,right:8,width:22,height:22,border:"none",
                       background:"#FEE2E2",color:"#DC2626",borderRadius:4,cursor:"pointer",
-                      fontSize:14,display:"flex",alignItems:"center",justifyContent:"center"}}>×</button>
+                      fontSize:14,display:"flex",alignItems:"center",justifyContent:"center"}}><Icon n="x"/></button>
                 )}
               </div>
             ))}
           </div>
-          <div style={{fontSize:11.5,color:"#92400E",marginTop:8,lineHeight:1.55,background:"#FFFBEB",border:"1px solid #FEF3C7",borderRadius:6,padding:"8px 11px"}}>
+          <div style={{fontSize:11.5,color:"var(--text-secondary)",marginTop:8,lineHeight:1.55,background:"var(--tint)",border:"1px solid var(--line)",borderRadius:6,padding:"8px 11px"}}>
             <Icon n="bulb"/> <strong>Servings per package</strong> lets the app calculate a per-serving cost. Without it, the ingredient's full package price is shown but not included in your weekly budget total.
           </div>
         </div>
@@ -1581,7 +1590,7 @@ function CustomMealForm({onSave,onClose,existing=null,bank}) {
         {/* Steps */}
         <div>
           <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:8}}>
-            <label style={{...LS,marginBottom:0}}>INSTRUCTIONS</label>
+            <label style={{...LS,marginBottom:0}}>Instructions</label>
             <button className="abtn" onClick={addStep} style={{fontSize:12,padding:"5px 11px"}}>+ Step</button>
           </div>
           <div style={{display:"flex",flexDirection:"column",gap:7}}>
@@ -1596,14 +1605,14 @@ function CustomMealForm({onSave,onClose,existing=null,bank}) {
                   <button onClick={()=>delStep(idx)}
                     style={{width:24,height:24,border:"none",background:"#FEE2E2",color:"#DC2626",
                       borderRadius:4,cursor:"pointer",fontSize:14,display:"flex",
-                      alignItems:"center",justifyContent:"center",flexShrink:0}}>×</button>
+                      alignItems:"center",justifyContent:"center",flexShrink:0}}><Icon n="x"/></button>
                 )}
               </div>
             ))}
           </div>
         </div>
       </div>
-      <div style={{padding:"14px 22px",borderTop:"1px solid #E8EDE4",flexShrink:0,display:"flex",gap:8}}>
+      <div style={{padding:"14px 22px",borderTop:"1px solid var(--line)",flexShrink:0,display:"flex",gap:8}}>
         <button className="abtn" onClick={onClose} style={{flex:1,justifyContent:"center",padding:"11px 0"}}>Cancel</button>
         <button className="abtn pri" onClick={handleSave} style={{flex:2,justifyContent:"center",padding:"11px 0",fontSize:14}}>
           <Icon n="check"/> {existing?"Save Changes":"Add to My Meals"}
@@ -1672,7 +1681,7 @@ function FavoritesView({favorites,dislikes,owned,customMeals,ingOverrides,onTogg
 
       {/* My Custom Meals */}
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:8}}>
-        <div style={{fontSize:11,fontWeight:700,letterSpacing:".08em",color:"var(--text-muted)"}}><Icon n="bulb"/> MY CUSTOM MEALS ({customMeals.length}) {fold("c")}</div>
+        <div style={{fontSize:13,fontWeight:700,color:"var(--text-muted)"}}><Icon n="bulb"/> My custom meals ({customMeals.length}) {fold("c")}</div>
         <button className="abtn pri" onClick={onCreateCustom} style={{fontSize:12,padding:"6px 13px"}}>+ Create Meal</button>
       </div>
       {shut.c?null:customMeals.length===0
@@ -1683,7 +1692,7 @@ function FavoritesView({favorites,dislikes,owned,customMeals,ingOverrides,onTogg
       }
 
       {/* Favorites */}
-      <div style={{fontSize:11,fontWeight:700,letterSpacing:".08em",color:"var(--text-muted)",marginBottom:8}}><Icon n="heartfill"/> FAVORITES ({favRecipes.length}) {fold("f")}</div>
+      <div style={{fontSize:13,fontWeight:700,color:"var(--text-muted)",marginBottom:8}}><Icon n="heartfill"/> Favorites ({favRecipes.length}) {fold("f")}</div>
       {shut.f?null:favRecipes.length===0
         ?<EmptyState icon={<Icon n="heart"/>} msg="No favorites yet — tap on any meal card to save it here."/>
         :<div className="rows" style={{background:"var(--surface)",border:"1.5px solid var(--border)",borderRadius:8,overflow:"hidden",marginBottom:22}}>
@@ -1692,9 +1701,9 @@ function FavoritesView({favorites,dislikes,owned,customMeals,ingOverrides,onTogg
       }
 
       {/* Dislikes */}
-      <div style={{fontSize:11,fontWeight:700,letterSpacing:".08em",color:"var(--text-muted)",marginBottom:8}}><Icon n="x"/> DISLIKES ({dislikedRecipes.length}) {fold("d")}</div>
+      <div style={{fontSize:13,fontWeight:700,color:"var(--text-muted)",marginBottom:8}}><Icon n="x"/> Dislikes ({dislikedRecipes.length}) {fold("d")}</div>
       {shut.d?null:dislikedRecipes.length===0
-        ?<EmptyState icon="–" msg="No dislikes marked — tap the thumbs-down on a meal to exclude it from auto-picks."/>
+        ?<EmptyState icon={<Icon n="thumb"/>} msg="No dislikes marked — tap the thumbs-down on a meal to exclude it from auto-picks."/>
         :<div className="rows" style={{background:"var(--surface)",border:"1.5px solid var(--border)",borderRadius:8,overflow:"hidden",marginBottom:20}}>
           {dislikedRecipes.map(r=><MealRow key={r.id} r={r} isFavSection={false}/>)}
         </div>
@@ -2028,7 +2037,7 @@ function DailyMealNotificationsSettings({prefs,onSave,userId}) {
   ];
 
   return (
-    <section style={{background:"var(--surface)",border:"1.5px solid var(--border)",borderRadius:12,padding:18,marginTop:16,display:"grid",gap:14}}>
+    <section className="st-card notif">
       <div>
         <h2 style={{fontSize:18,fontWeight:800,color:"var(--text-primary)",marginBottom:4}}>Meal notifications</h2>
         <p style={{fontSize:13,color:"var(--text-secondary)",lineHeight:1.5}}>
@@ -2352,9 +2361,10 @@ export default function App({ session }) {
   // Master list of every ingredient the app already knows about (built-in recipes,
   // custom meals, and one-off additions) — powers the Pantry list and the
   // ingredient-name autocomplete so typed names line up with existing entries.
+  MERGES = prefs.merges || {};
   const ingredientBankList = useMemo(
     ()=>Object.values(buildIngredientBank(customMeals, ingOverrides)).sort((a,b)=>a.item.localeCompare(b.item)),
-    [customMeals, ingOverrides]
+    [customMeals, ingOverrides, prefs.merges]
   );
 
   const shoppingMeals = useMemo(()=>{
@@ -2380,7 +2390,7 @@ export default function App({ session }) {
       });
     });
     return out;
-  },[allPlans,addedToList,ingOverrides,mealStatus]);
+  },[allPlans,addedToList,ingOverrides,mealStatus,prefs.merges]);
 
   // ── Desktop keyboard shortcuts ──────────────────────────────
   // ←/→ move between days, "T" jumps to today, "Z" undoes the last change,
@@ -2438,7 +2448,7 @@ export default function App({ session }) {
   const taste = () => learn({allPlans,eaten,mealStatus,favorites,dislikes,lockedMeals,swaps:prefs.swaps,catalog:[...R,...customMeals],weekStart:prefs.weekStart,dateOf:getWeekDatesForAbsKey,exclude:prefs.tasteExclude});
   function smartWeek(np, locked, key=weekAbsKey(weekOff,prefs.weekStart)) {
     const all=[...R,...customMeals];
-    return predictWeek({model:taste(),owned,pantry:np.pantryPriority,weekStart:np.weekStart,locked,history:allPlans,weekKey:key,pool:mt=>{
+    return predictWeek({model:taste(),owned:{...owned,...Object.fromEntries(Object.entries(MERGES).map(([a,b])=>[a,!!owned[b.toLowerCase()]]))},pantry:np.pantryPriority,weekStart:np.weekStart,locked,history:allPlans,weekKey:key,pool:mt=>{
       const p=matchRecipes(mt,np,dislikes,customMeals);
       return p.length?p:all.filter(r=>r.type===mt&&!dislikes[r.id]);
     }});
@@ -2550,6 +2560,27 @@ export default function App({ session }) {
     setAllPlans(prev=>({...prev,[absKey]:newPlan}));
   }
 
+  function mergeIngredients(keep, others) {
+    const to = keep.toLowerCase(), from = others.map(o=>o.toLowerCase());
+    setPrefs(p=>{
+      const m = {...p.merges};
+      Object.keys(m).forEach(k=>{ if(from.includes(m[k].toLowerCase())) m[k]=keep; });
+      from.forEach(k=>{ m[k]=keep; });
+      delete m[to];
+      return {...p, merges:m};
+    });
+    // Carry pantry status and quantities over to the kept name.
+    const move = (prev, combine) => {
+      const u = {...prev};
+      from.forEach(k=>{ if(k in u) { u[to] = combine(u[to], u[k]); delete u[k]; } });
+      return u;
+    };
+    setOwned(prev=>move(prev,(a,b)=>!!(a||b)));
+    setOwnedQty(prev=>move(prev,(a,b)=>(a||0)+b));
+  }
+  function unmergeIngredient(name) {
+    setPrefs(p=>{ const m={...p.merges}; delete m[name]; return {...p, merges:m}; });
+  }
   function toggleOwned(item, forceOn=false) {
     const k = item.toLowerCase();
     const wasOwned = !!owned[k];
@@ -2866,7 +2897,7 @@ export default function App({ session }) {
     <>
       {view==="shopping" && <ShoppingList meals={shoppingMeals} owned={owned} onClearList={clearList} checked={shopChecked} setChecked={setShopChecked} hideOwned={shopHideOwned} setHideOwned={setShopHideOwned} removedMap={shopRemoved} qtyMap={shopQty} onRemoveItem={removeShopItem} onRestoreItem={restoreShopItem} onQtyUp={shopQtyUp} onQtyDown={shopQtyDown} extraItems={extraItems} onAddExtra={addExtraItem} onToggleExtra={toggleExtraItem} onRemoveExtra={removeExtraItem} onOpenSource={setShopSourcePopup} onOpenAddPantry={setShopAddPantryItems} onRemoveFromPantry={item=>toggleOwned(item,false)}/>}
       {view==="calendar" && <CalendarView allPlans={allPlans} eatenMeals={eaten} currentWeekOff={weekOff} weekStart={prefs.weekStart} onNav={navWeek}/>}
-      {view==="pantry" && <PantryView owned={owned} onToggle={toggleOwned} onSetAll={setAllOwned} ownedQty={ownedQty} onQtyChange={changeOwnedQty} bank={ingredientBankList} onAddToShoppingList={addExtraItem} showLowStock={prefs.showLowStock}/>}
+      {view==="pantry" && <PantryView merger={<MergeIngredients names={ingredientBankList.map(i=>i.item)} merges={prefs.merges||{}} onMerge={mergeIngredients} onUnmerge={unmergeIngredient}/>} owned={owned} onToggle={toggleOwned} onSetAll={setAllOwned} ownedQty={ownedQty} onQtyChange={changeOwnedQty} bank={ingredientBankList} onAddToShoppingList={addExtraItem} showLowStock={prefs.showLowStock}/>}
       
       {view==="insights" && <InsightsView top={<TastePanel model={taste()} excluded={[...R,...customMeals].filter(r=>prefs.tasteExclude?.[r.id])} onToggle={toggleExclude}/>} allPlans={allPlans} prefs={prefs} dislikes={dislikes} owned={owned} customMeals={customMeals} mealStatus={mealStatus} eaten={eaten} weekOff={0} weekStart={prefs.weekStart}/>}
       {view==="settings" && <>
@@ -2992,7 +3023,7 @@ export default function App({ session }) {
         <>
           <div className="fade-in" onClick={()=>setShopSourcePopup(null)}
             style={{position:"fixed",inset:0,background:"rgba(15,23,42,.5)",zIndex:900}}/>
-          <div style={{position:"fixed",top:"50%",left:"50%",transform:"translate(-50%,-50%)",
+          <div className="dlg dlg-src" role="dialog" style={{position:"fixed",top:"50%",left:"50%",transform:"translate(-50%,-50%)",
             zIndex:901,width:"min(420px,90vw)",maxHeight:"70vh",display:"flex",flexDirection:"column",
             background:"var(--surface)",borderRadius:12,boxShadow:"0 24px 64px rgba(0,0,0,.3)",overflow:"hidden",animation:"modalIn .2s ease both",willChange:"transform, opacity"}}>
             <div style={{padding:"16px 18px 12px",borderBottom:"1px solid var(--border)",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
@@ -3000,8 +3031,7 @@ export default function App({ session }) {
                 <h3 style={{fontFamily:"'Manrope',sans-serif",fontSize:16,fontWeight:800,color:"var(--text-primary)"}}>{shopSourcePopup.item}</h3>
                 <div style={{fontSize:12.5,color:"var(--text-muted)",marginTop:2}}>Used in {shopSourcePopup.meals.length} meal{shopSourcePopup.meals.length!==1?"s":""} on your list</div>
               </div>
-              <button onClick={()=>setShopSourcePopup(null)}
-                style={{border:"none",background:"var(--page-bg)",borderRadius:6,width:28,height:28,fontSize:16,color:"var(--text-muted)",cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center"}}>×</button>
+              <button className="abtn dlg-x" aria-label="Close" onClick={()=>setShopSourcePopup(null)}><Icon n="x"/></button>
             </div>
             <div style={{overflow:"auto",padding:"10px 6px 14px"}}>
               {shopSourcePopup.meals.map((meal,i)=>{
@@ -3015,12 +3045,11 @@ export default function App({ session }) {
                     <span style={{display:"inline-block",padding:"1px 8px",borderRadius:20,background:MT_BG[slotType],color:MT_COLOR[slotType],fontSize:10,fontWeight:700}}>{slotType.toUpperCase()}</span>
                     <span style={{fontFamily:"'Manrope',sans-serif",fontWeight:700,fontSize:14,color:"var(--text-primary)"}}>{meal.name}</span>
                   </div>
-                  <div style={{fontSize:12,color:"var(--text-muted)",marginBottom:8}}>Tap below to go to this meal — you can change or remove it from there.</div>
                   <button onClick={()=>{navToMeal(meal);setShopSourcePopup(null);}}
                     style={{border:"1.5px solid var(--border-strong)",background:"var(--surface)",borderRadius:6,padding:"6px 12px",
                       fontSize:12,fontWeight:700,color:"var(--text-secondary)",cursor:"pointer",fontFamily:"'Manrope',sans-serif",
                       display:"flex",alignItems:"center",gap:5}}>
-                    → Go to this meal
+                    Go to this meal
                   </button>
                 </div>
                 );
@@ -3035,7 +3064,7 @@ export default function App({ session }) {
         <>
           <div className="fade-in" onClick={()=>setShopAddPantryItems(null)}
             style={{position:"fixed",inset:0,background:"rgba(15,23,42,.5)",zIndex:900}}/>
-          <div style={{position:"fixed",top:"50%",left:"50%",transform:"translate(-50%,-50%)",
+          <div className="dlg" role="dialog" style={{position:"fixed",top:"50%",left:"50%",transform:"translate(-50%,-50%)",
             zIndex:901,width:"min(380px,88vw)",background:"var(--surface)",borderRadius:12,
             boxShadow:"0 24px 64px rgba(0,0,0,.3)",padding:"22px 22px 18px",animation:"modalIn .2s ease both",willChange:"transform, opacity"}}>
             <h3 style={{fontFamily:"'Manrope',sans-serif",fontSize:17,fontWeight:800,color:"var(--text-primary)",marginBottom:8}}>Add to Pantry?</h3>
@@ -3194,7 +3223,7 @@ export default function App({ session }) {
             <div className="m-page">
               {view==="shopping" && <ShoppingList meals={shoppingMeals} owned={owned} onClearList={clearList} checked={shopChecked} setChecked={setShopChecked} hideOwned={shopHideOwned} setHideOwned={setShopHideOwned} removedMap={shopRemoved} qtyMap={shopQty} onRemoveItem={removeShopItem} onRestoreItem={restoreShopItem} onQtyUp={shopQtyUp} onQtyDown={shopQtyDown} extraItems={extraItems} onAddExtra={addExtraItem} onToggleExtra={toggleExtraItem} onRemoveExtra={removeExtraItem} onOpenSource={setShopSourcePopup} onOpenAddPantry={setShopAddPantryItems} onRemoveFromPantry={item=>toggleOwned(item,false)}/>}
               {view==="calendar" && <CalendarView allPlans={allPlans} eatenMeals={eaten} currentWeekOff={weekOff} weekStart={prefs.weekStart} onNav={(off,dayI)=>{navWeek(off,dayI);setMDayPanel(false);}}/>}
-              {view==="pantry" && <PantryView owned={owned} onToggle={toggleOwned} onSetAll={setAllOwned} ownedQty={ownedQty} onQtyChange={changeOwnedQty} bank={ingredientBankList} onAddToShoppingList={addExtraItem} showLowStock={prefs.showLowStock}/>}
+              {view==="pantry" && <PantryView merger={<MergeIngredients names={ingredientBankList.map(i=>i.item)} merges={prefs.merges||{}} onMerge={mergeIngredients} onUnmerge={unmergeIngredient}/>} owned={owned} onToggle={toggleOwned} onSetAll={setAllOwned} ownedQty={ownedQty} onQtyChange={changeOwnedQty} bank={ingredientBankList} onAddToShoppingList={addExtraItem} showLowStock={prefs.showLowStock}/>}
               
       {view==="insights" && <InsightsView top={<TastePanel model={taste()} excluded={[...R,...customMeals].filter(r=>prefs.tasteExclude?.[r.id])} onToggle={toggleExclude}/>} allPlans={allPlans} prefs={prefs} dislikes={dislikes} owned={owned} customMeals={customMeals} mealStatus={mealStatus} eaten={eaten} weekOff={0} weekStart={prefs.weekStart}/>}
       {view==="settings" && <>
@@ -3313,13 +3342,11 @@ export default function App({ session }) {
           </div>
           <div style={{padding:"8px 10px 12px",borderTop:"1px solid var(--acc-panel-border)"}}>
             <button onClick={()=>{addWeekToList();setMDayPanel(false);}}
-              style={{width:"100%",padding:"9px 0",border:"none",background:"rgba(2,132,199,.18)",color:"#38BDF8",
-                borderRadius:6,fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"'Manrope',sans-serif",marginBottom:7}}>
+              className="panel-btn">
               <Icon n="cart"/> Add Week to List
             </button>
             <button onClick={()=>{setView("insights");setMDayPanel(false);}}
-              style={{width:"100%",padding:"9px 0",border:"none",background:"rgba(255,255,255,.06)",color:"rgba(255,255,255,.7)",
-                borderRadius:6,fontSize:12,fontWeight:700,cursor:"pointer",fontFamily:"'Manrope',sans-serif"}}>
+              className="panel-btn">
               <Icon n="chart"/> Spending &amp; History
             </button>
           </div>
