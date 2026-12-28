@@ -53,7 +53,7 @@ input:focus,select:focus,textarea:focus{outline:none;}
 .check-box{width:17px;height:17px;border-radius:4px;border:2px solid #CBD5E1;background:var(--surface);display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;transition:all .13s;}
 .check-box.on{background:var(--acc);border-color:var(--acc);}
 .meal-card{background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:18px 18px 16px 22px;display:flex;flex-direction:column;transition:box-shadow .16s,border-color .16s;position:relative;}
-.meal-card:hover{box-shadow:0 6px 20px rgba(0,0,0,.07);border-color:#CBD5E1;}
+@media(hover:hover) and (min-width:768px){.meal-card:hover{box-shadow:0 6px 20px rgba(0,0,0,.07);border-color:#CBD5E1;}}
 .meal-card.swap-pick{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent);cursor:pointer;}
 .meal-card.swap-sel{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--surface));box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 24%,transparent);}
 .meal-card.card-skip{background:var(--surface-alt);border-style:dashed;}
