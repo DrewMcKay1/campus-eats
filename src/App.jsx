@@ -63,8 +63,8 @@ input:focus,select:focus,textarea:focus{outline:none;}
 .rec-row.sel{background:color-mix(in srgb,var(--acc) 10%,var(--surface));}
 
 /* ── MOBILE ── */
-.m-header{position:fixed;top:0;left:0;right:0;height:56px;background:var(--acc-panel);display:flex;align-items:center;justify-content:space-between;padding:0 16px;z-index:100;border-bottom:1px solid var(--acc-panel-border);transition:top .26s cubic-bezier(.4,0,.2,1);}
-.m-bottom-nav{position:fixed;bottom:0;left:0;right:0;height:68px;background:var(--acc-panel);display:flex;align-items:center;border-top:1px solid var(--acc-panel-border);z-index:100;padding-bottom:env(safe-area-inset-bottom,0);}
+.m-header{position:fixed;top:0;left:0;right:0;height:calc(56px + env(safe-area-inset-top, 0px));background:var(--acc-panel);display:flex;align-items:center;justify-content:space-between;padding:env(safe-area-inset-top, 0px) 16px 0;z-index:100;border-bottom:1px solid var(--acc-panel-border);transition:top .26s cubic-bezier(.4,0,.2,1);}
+.m-bottom-nav{position:fixed;bottom:0;left:0;right:0;height:calc(68px + env(safe-area-inset-bottom, 0px));background:var(--acc-panel);display:flex;align-items:center;border-top:1px solid var(--acc-panel-border);z-index:100;padding:0 0 env(safe-area-inset-bottom, 0px);}
 .m-tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:none;background:transparent;color:rgba(255,255,255,.4);font-family:'Manrope',sans-serif;cursor:pointer;padding:6px 0;transition:color .12s,background .12s;-webkit-tap-highlight-color:transparent;border-radius:8px;}
 .m-tab.active{color:var(--acc);background:rgba(255,255,255,.06);}
 .m-tab-icon{font-size:20px;line-height:1;}
@@ -76,7 +76,7 @@ input:focus,select:focus,textarea:focus{outline:none;}
 .m-tab-plan-emoji{font-size:28px;line-height:1;filter:brightness(0) invert(1);}
 .m-tab-plan-label{font-size:9.5px;font-weight:700;letter-spacing:.04em;font-family:'Manrope',sans-serif;color:rgba(255,255,255,.45);line-height:1;margin-top:1px;}
 .m-tab-plan-label.active{color:var(--acc);}
-.m-content{position:fixed;top:56px;bottom:68px;left:0;right:0;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--page-bg);transition:top .26s cubic-bezier(.4,0,.2,1);}
+.m-content{position:fixed;top:calc(56px + env(safe-area-inset-top, 0px));bottom:calc(68px + env(safe-area-inset-bottom, 0px));left:0;right:0;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;background:var(--page-bg);transition:top .26s cubic-bezier(.4,0,.2,1);}
 .m-page{padding:16px 14px 20px;min-height:100%;}
 .m-day-strip{background:var(--acc-panel);padding:10px 16px 12px;position:sticky;top:0;z-index:10;}
 .m-day-strip-sub{overflow:hidden;transition:max-height .25s ease,opacity .25s ease,padding .25s ease;}
@@ -3042,7 +3042,7 @@ export default function App({ session }) {
       <div style={{fontFamily:"'Manrope',sans-serif",background:"var(--page-bg)",height:"100dvh",overflow:"hidden"}}>
 
         {/* Mobile Header */}
-        <header className="m-header" style={{top: (stripCollapsed && view==="plan") ? -56 : 0}}>
+        <header className="m-header" style={{top: (stripCollapsed && view==="plan") ? "calc(-56px - env(safe-area-inset-top, 0px))" : 0}}>
           <div style={{display:"flex",alignItems:"center",gap:10}}>
             <div className="app-logo" style={{width:32,height:32,background:"var(--acc)",borderRadius:7,display:"flex",alignItems:"center",justifyContent:"center",fontSize:16,flexShrink:0}}><Icon n="utensils"/></div>
             {view==="plan" ? (
@@ -3093,7 +3093,7 @@ export default function App({ session }) {
 
         {/* Mobile Content */}
         <div className="m-content" ref={mContentRef}
-          style={{top: (stripCollapsed && view==="plan") ? 0 : 56}}
+          style={{top: (stripCollapsed && view==="plan") ? "env(safe-area-inset-top, 0px)" : "calc(56px + env(safe-area-inset-top, 0px))"}}
           onTouchStart={view==="plan"?onTouchStart:undefined}
           onTouchEnd={view==="plan"?onTouchEnd:undefined}>
 
