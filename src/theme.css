@@ -216,7 +216,7 @@ input.search{background:var(--card)!important;color:var(--ink)!important;border:
 .mc-body{display:flex;align-items:center;gap:12px}.mc-body .mc-main{flex:1;min-width:0}
 .mc-eat{position:relative;display:grid;place-items:center;flex:none;width:96px;height:96px;padding:0;margin-bottom:6px;border:0;border-radius:50%;cursor:pointer;color:var(--on);background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 75%,#fff),var(--acc));box-shadow:inset 0 2px 0 #ffffff50,0 6px 0 color-mix(in srgb,var(--acc) 55%,#000),0 12px 18px #0004;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;transition:transform .42s cubic-bezier(.34,1.9,.5,1),box-shadow .2s ease}
 /* pressed: the cap travels down exactly as far as its ledge shrinks, so the base stays put */
-.mc-eat:active{transform:translateY(6px);box-shadow:inset 0 3px 6px #00000030,0 0 0 color-mix(in srgb,var(--acc) 55%,#000),0 6px 8px #0003;transition:transform .06s ease-out,box-shadow .06s ease-out}
+.mc-eat:active{transform:translateY(6px);box-shadow:inset 0 3px 6px #00000030,0 0 0 color-mix(in srgb,var(--acc) 55%,#000),0 6px 8px #0003;transition:transform .14s cubic-bezier(.3,.6,.4,1),box-shadow .14s cubic-bezier(.3,.6,.4,1)}
 .mc-eat.done{color:color-mix(in srgb,var(--acc) 60%,#000);transform:translateY(6px);box-shadow:inset 0 2px 0 transparent,0 0 0 transparent,0 0 0 transparent}
 .mc-eat.done:active{transform:translateY(8px) scale(.96)}
 /* white face spreads from the centre */
@@ -232,7 +232,7 @@ input.search{background:var(--card)!important;color:var(--ink)!important;border:
 .mc-eat.done .mc-tick path{stroke-dashoffset:0;transition:stroke-dashoffset .32s cubic-bezier(.6,0,.2,1) .14s}
 /* thunk + ripple, so even a very quick tap feels the full press */
 .mc-eat.tapped.done{animation:mc-thunk .34s ease-out}
-@keyframes mc-thunk{0%{transform:translateY(3px)}30%{transform:translateY(8px) scale(.95)}68%{transform:translateY(5px) scale(1.025)}100%{transform:translateY(6px)}}
+@keyframes mc-thunk{0%{transform:translateY(6px)}30%{transform:translateY(8px) scale(.95)}68%{transform:translateY(5px) scale(1.025)}100%{transform:translateY(6px)}}
 .mc-eat::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:3px solid var(--acc);opacity:0;pointer-events:none}
 .mc-eat.tapped.done::after{animation:mc-ring .55s .1s cubic-bezier(.2,.7,.3,1)}
 @keyframes mc-ring{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.4)}}
@@ -321,3 +321,5 @@ input.search{background:var(--card)!important;color:var(--ink)!important;border:
   background:var(--tint);
   color:var(--acc);
 }
+/* no browser tap flash (the dark box over whatever was tapped) */
+html{-webkit-tap-highlight-color:transparent}
