@@ -1,7 +1,7 @@
 // Campus Eats meal-time Web Push sender.
 // Invoked every minute by Supabase Cron. Each user's meal times are evaluated
 // in their saved IANA time zone, and each device/meal/date is sent at most once.
-import webpush from "web-push";
+import * as webpush from "web-push";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL") ?? "";
 const SERVICE_ROLE_KEY = getServiceRoleKey();
