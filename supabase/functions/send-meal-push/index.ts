@@ -266,8 +266,29 @@ Deno.serve(async (req: Request) => {
           });
           sent++;
         } catch (sendError) {
-          const detail = sendError instanceof Error ? sendError.message : "Web Push delivery failed";
-          const statusCode = Number((sendError as { statusCode?: number })?.statusCode ?? 0);
+          const pushError = sendError as {
+            statusCode?: number;
+            body?: string;
+          };
+
+          const detail = sendError instanceof Error
+            ? sendError.message
+            : "Web Push delivery failed";
+
+          const statusCode = Number(pushError?.statusCode ?? 0);
+          const responseBody = pushError?.body ?? "";
+
+          const diagnostic = [
+            statusCode ? `HTTP ${statusCode}` : "HTTP status unknown",
+            detail,
+            responseBody ? `Response: ${responseBody}` : "",
+          ].filter(Boolean).join(" | ");
+
+          console.error("Web Push delivery error:", {
+            statusCode,
+            message: detail,
+            responseBody,
+          });
           if (statusCode === 404 || statusCode === 410) {
             await removeSubscription(subscription.id);
             expired++;
@@ -275,7 +296,7 @@ Deno.serve(async (req: Request) => {
           }
           await updatePushLog(subscription.id, localDate, slot.type, {
             status: "failed",
-            last_error: detail.slice(0, 500),
+            last_error: diagnostic.slice(0, 500),
           });
           failed++;
         }
