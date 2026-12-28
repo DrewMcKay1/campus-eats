@@ -675,6 +675,435 @@ export const MEALS =
          {item:"Cream cheese",qty:"2 tbsp",use:.44,pkg:"8 oz block",pkgCost:3.49,cat:"Dairy & Eggs"}],
    steps:["Toast the bagel until golden and fragrant.","Spread cream cheese generously on both halves.","Eat immediately."]},
 
+
+
+  /* Added student-friendly recipes; inspiration references: Budget Bytes (https://www.budgetbytes.com/easy-recipes-for-beginners/), Allrecipes (https://www.allrecipes.com/gallery/easy-recipes-for-college-students/), UW-La Crosse (https://www.uwlax.edu/college-tips/recipes-for-college-students-on-a-budget/), ANU (https://study.anu.edu.au/explore-anu/stories/8-cheap-and-easy-recipes-uni-students). Adapted into this app's single-meal ingredient and step format. */
+  /* ══ ADDITIONAL BREAKFASTS ══ */
+  {id:"b98",type:"Breakfast",name:"Egg & Spinach Breakfast Pita",budget:1,effort:2,prepTime:"10 min",tags:["Vegetarian","Mediterranean"],
+   desc:"A warm pita stuffed with soft scrambled eggs, spinach, and melted cheese. A quick handheld breakfast that keeps you full.",
+   ings:[{item:"Eggs",qty:"2 eggs",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Baby spinach",qty:"½ cup",use:0.45,pkg:"5 oz bag",pkgCost:2.49,cat:"Produce"},{item:"Shredded cheddar cheese",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Pita bread",qty:"1",use:0.58,pkg:"6-count pack",pkgCost:3.49,cat:"Grains & Bread"},{item:"Butter",qty:"1 tsp",use:0.2,pkg:"1 lb (4 sticks)",pkgCost:4.99,cat:"Dairy & Eggs"}],
+   steps:["Scramble the eggs in a lightly buttered pan until just set.","Stir in spinach and cook until wilted, about 1 minute.","Spoon into a warm pita and add shredded cheese so it melts."]},
+
+  {id:"b99",type:"Breakfast",name:"Sausage, Egg & Cheese Toast",budget:1,effort:1,prepTime:"8 min",tags:["American"],
+   desc:"A simple breakfast sandwich made with a ready-to-heat sausage patty, egg, and cheese on toast.",
+   ings:[{item:"Breakfast sausage links",qty:"1 patty",use:0.85,pkg:"12-count box",pkgCost:4.99,cat:"Meat & Fish"},{item:"Eggs",qty:"1",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"American cheese",qty:"1 slice",use:0.25,pkg:"16-count pack",pkgCost:3.29,cat:"Dairy & Eggs"},{item:"Bread",qty:"2 slices",use:0.3,pkg:"20-slice loaf",pkgCost:2.99,cat:"Grains & Bread"}],
+   steps:["Toast the bread.","Heat the sausage patty according to its package directions.","Fry the egg in a small pan, add cheese, and stack everything on the toast."]},
+
+  {id:"b100",type:"Breakfast",name:"Breakfast Tostadas",budget:1,effort:2,prepTime:"10 min",tags:["Mexican","Vegetarian"],
+   desc:"Crunchy tortillas topped with refried beans, scrambled eggs, salsa, and cheese. Use a microwave to make this even easier.",
+   ings:[{item:"Corn tortillas",qty:"2",use:0.2,pkg:"30-count pack",pkgCost:2.99,cat:"Grains & Bread"},{item:"Pinto beans",qty:"½ can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Eggs",qty:"2",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Salsa",qty:"2 tbsp",use:0.45,pkg:"16 oz jar",pkgCost:3.99,cat:"Canned & Jarred"},{item:"Shredded cheddar cheese",qty:"2 tbsp",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Warm tortillas in a dry pan until crisp, or toast them in a toaster oven.","Heat beans with a splash of water and spread over the tortillas.","Scramble the eggs and divide over the beans.","Finish with salsa and cheese."]},
+
+  {id:"b101",type:"Breakfast",name:"Apple Cinnamon Yogurt Bowl",budget:1,effort:1,prepTime:"3 min",tags:["Vegetarian","American"],
+   desc:"Cold vanilla yogurt topped with chopped apple, cinnamon, and crunchy granola. No cooking and almost no cleanup.",
+   ings:[{item:"Vanilla yogurt",qty:"1 cup",use:0.55,pkg:"32 oz tub",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Apple",qty:"½ apple",use:0.6,pkg:"3 lb bag",pkgCost:4.49,cat:"Produce"},{item:"Granola",qty:"¼ cup",use:0.55,pkg:"12 oz bag",pkgCost:5.99,cat:"Grains & Bread"},{item:"Ground cinnamon",qty:"pinch",use:0.03,pkg:"2.37 oz jar",pkgCost:2.49,cat:"Pantry & Spices",owned:true}],
+   steps:["Spoon yogurt into a bowl.","Chop the apple into small bites and add it on top.","Sprinkle with granola and cinnamon."]},
+
+  {id:"b102",type:"Breakfast",name:"Chocolate Peanut Butter Overnight Oats",budget:1,effort:1,prepTime:"5 min + overnight",tags:["Vegetarian","American"],
+   desc:"A make-ahead jar of oats with peanut butter and cocoa that tastes like dessert but works as breakfast.",
+   ings:[{item:"Rolled oats",qty:"½ cup",use:0.2,pkg:"42 oz canister",pkgCost:3.99,cat:"Grains & Bread"},{item:"Milk",qty:"½ cup",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"},{item:"Peanut butter",qty:"1 tbsp",use:0.35,pkg:"16 oz jar",pkgCost:4.49,cat:"Pantry & Spices"},{item:"Cocoa powder",qty:"1 tsp",use:0.1,pkg:"8 oz container",pkgCost:3.99,cat:"Pantry & Spices"},{item:"Honey",qty:"1 tsp",use:0.25,pkg:"12 oz bottle",pkgCost:5.99,cat:"Pantry & Spices",owned:true}],
+   steps:["Stir oats, milk, peanut butter, cocoa, and honey together in a jar.","Cover and refrigerate for at least 6 hours.","Stir again before eating; add a splash of milk if needed."]},
+
+  {id:"b103",type:"Breakfast",name:"Berry Cheesecake Overnight Oats",budget:1,effort:1,prepTime:"5 min + overnight",tags:["Vegetarian","American"],
+   desc:"Creamy overnight oats with yogurt, berries, and a little cream cheese for a cheesecake-style breakfast.",
+   ings:[{item:"Rolled oats",qty:"½ cup",use:0.2,pkg:"42 oz canister",pkgCost:3.99,cat:"Grains & Bread"},{item:"Milk",qty:"⅓ cup",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"},{item:"Greek yogurt",qty:"⅓ cup",use:0.75,pkg:"32 oz tub",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Cream cheese",qty:"1 tbsp",use:0.44,pkg:"8 oz block",pkgCost:3.49,cat:"Dairy & Eggs"},{item:"Frozen mixed berries",qty:"½ cup",use:0.75,pkg:"12 oz bag",pkgCost:3.99,cat:"Produce"}],
+   steps:["Whisk the cream cheese with milk until mostly smooth.","Stir in oats and yogurt. Cover and refrigerate overnight.","Top with thawed berries before eating."]},
+
+  {id:"b104",type:"Breakfast",name:"Blueberry Yogurt Pancakes",budget:1,effort:2,prepTime:"15 min",tags:["Vegetarian","American"],
+   desc:"Easy pancakes made from pancake-style batter with yogurt for a tender middle and blueberries for sweetness.",
+   ings:[{item:"All-purpose flour",qty:"½ cup",use:0.08,pkg:"5 lb bag",pkgCost:3.49,cat:"Grains & Bread"},{item:"Eggs",qty:"1",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Vanilla yogurt",qty:"⅓ cup",use:0.55,pkg:"32 oz tub",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Milk",qty:"¼ cup",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"},{item:"Frozen mixed berries",qty:"¼ cup",use:0.75,pkg:"12 oz bag",pkgCost:3.99,cat:"Produce"}],
+   steps:["Mix flour, egg, yogurt, and milk until just combined.","Fold in thawed blueberries.","Cook small pancakes in a lightly buttered pan over medium heat, flipping when bubbles appear."]},
+
+  {id:"b105",type:"Breakfast",name:"Egg & Salsa Breakfast Bowl",budget:2,effort:1,prepTime:"8 min",tags:["Vegetarian","Mexican"],
+   desc:"Microwave rice topped with quick scrambled eggs, salsa, and cheese. A filling breakfast in one bowl.",
+   ings:[{item:"Microwave rice pouch",qty:"½ pouch",use:1.49,pkg:"8.8 oz pouch",pkgCost:1.49,cat:"Grains & Bread"},{item:"Eggs",qty:"2",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Salsa",qty:"2 tbsp",use:0.45,pkg:"16 oz jar",pkgCost:3.99,cat:"Canned & Jarred"},{item:"Shredded cheddar cheese",qty:"2 tbsp",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Microwave the rice according to the package.","Scramble eggs in a microwave-safe bowl, stirring every 30 seconds until set.","Top rice with eggs, salsa, and cheese."]},
+
+  {id:"b106",type:"Breakfast",name:"Black Bean Breakfast Quesadilla",budget:1,effort:2,prepTime:"10 min",tags:["Vegetarian","Mexican"],
+   desc:"Crispy tortilla filled with black beans, scrambled egg, and cheese. Great with salsa or hot sauce.",
+   ings:[{item:"Flour tortillas",qty:"1 large",use:0.3,pkg:"10-count pack",pkgCost:2.99,cat:"Grains & Bread"},{item:"Black beans",qty:"¼ can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Eggs",qty:"1",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Shredded cheddar cheese",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Salsa",qty:"2 tbsp",use:0.45,pkg:"16 oz jar",pkgCost:3.99,cat:"Canned & Jarred"}],
+   steps:["Mash the drained beans lightly with a fork.","Scramble the egg and spread the beans over half the tortilla.","Add egg and cheese, fold, and toast in a dry skillet until crisp on both sides.","Serve with salsa."]},
+
+  {id:"b107",type:"Breakfast",name:"Ham & Egg English Muffin",budget:1,effort:1,prepTime:"8 min",tags:["American"],
+   desc:"A toasted English muffin with a fried egg, deli ham, and melty cheese. A homemade drive-through breakfast.",
+   ings:[{item:"English muffins",qty:"1",use:0.5,pkg:"6-count pack",pkgCost:2.99,cat:"Grains & Bread"},{item:"Eggs",qty:"1",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Deli ham",qty:"1 slice",use:0.85,pkg:"8 oz package",pkgCost:3.49,cat:"Meat & Fish"},{item:"American cheese",qty:"1 slice",use:0.25,pkg:"16-count pack",pkgCost:3.29,cat:"Dairy & Eggs"}],
+   steps:["Split and toast the English muffin.","Warm ham in a pan, then fry the egg.","Place cheese on the hot egg and assemble the sandwich."]},
+
+  {id:"b108",type:"Breakfast",name:"Cheesy Grits & Egg",budget:1,effort:1,prepTime:"8 min",tags:["Vegetarian","American"],
+   desc:"Creamy instant grits stirred with cheddar and topped with a fried egg. Warm, cheap, and filling.",
+   ings:[{item:"Quick grits",qty:"½ cup",use:0.2,pkg:"24 oz container",pkgCost:3.49,cat:"Grains & Bread"},{item:"Milk",qty:"½ cup",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"},{item:"Shredded cheddar cheese",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Eggs",qty:"1",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Butter",qty:"1 tsp",use:0.2,pkg:"1 lb (4 sticks)",pkgCost:4.99,cat:"Dairy & Eggs"}],
+   steps:["Prepare quick-cooking grits according to the package using milk or water.","Stir butter and cheddar into the hot grits.","Fry an egg and place it on top."]},
+
+  {id:"b109",type:"Breakfast",name:"Microwave Breakfast Potato Hash",budget:1,effort:2,prepTime:"12 min",tags:["American"],
+   desc:"Diced potato softened in the microwave, then crisped in a skillet with peppers and a fried egg.",
+   ings:[{item:"Russet potato",qty:"1 medium",use:0.45,pkg:"5 lb bag",pkgCost:3.99,cat:"Produce"},{item:"Bell pepper",qty:"¼",use:0.45,pkg:"Each",pkgCost:0.89,cat:"Produce"},{item:"Eggs",qty:"1",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Shredded cheddar cheese",qty:"2 tbsp",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Olive oil",qty:"1 tsp",use:0.1,pkg:"33.8 oz bottle",pkgCost:7.99,cat:"Pantry & Spices",owned:true}],
+   steps:["Dice the potato small, place in a covered microwave-safe bowl with a splash of water, and microwave 4–5 minutes until nearly tender.","Drain carefully, then pan-fry with oil and diced pepper until browned.","Top with a fried egg and cheese."]},
+
+  {id:"b110",type:"Breakfast",name:"Pizza Toast for Breakfast",budget:1,effort:1,prepTime:"7 min",tags:["Italian","American"],
+   desc:"Toast topped with marinara, mozzarella, and pepperoni. A fast savory breakfast when you want something different.",
+   ings:[{item:"Bread",qty:"2 slices",use:0.3,pkg:"20-slice loaf",pkgCost:2.99,cat:"Grains & Bread"},{item:"Marinara sauce",qty:"2 tbsp",use:0.65,pkg:"24 oz jar",pkgCost:2.49,cat:"Canned & Jarred"},{item:"Shredded mozzarella",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Pepperoni",qty:"6 slices",use:0.5,pkg:"6 oz package",pkgCost:2.99,cat:"Meat & Fish"}],
+   steps:["Toast bread lightly.","Spread marinara over each slice and add mozzarella and pepperoni.","Broil or air-fry briefly until the cheese melts; watch closely."]},
+
+  {id:"b111",type:"Breakfast",name:"Tomato & Feta Scrambled Eggs",budget:1,effort:1,prepTime:"9 min",tags:["Vegetarian","Mediterranean"],
+   desc:"Scrambled eggs with juicy tomato and salty feta. Excellent on toast or eaten straight from the pan.",
+   ings:[{item:"Eggs",qty:"2",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Tomato",qty:"½",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Feta cheese",qty:"2 tbsp",use:0.55,pkg:"6 oz block",pkgCost:3.49,cat:"Dairy & Eggs"},{item:"Olive oil",qty:"1 tsp",use:0.1,pkg:"33.8 oz bottle",pkgCost:7.99,cat:"Pantry & Spices",owned:true}],
+   steps:["Dice the tomato.","Scramble eggs in a lightly oiled pan over medium-low heat.","Fold in tomato for the last minute and finish with crumbled feta."]},
+
+  {id:"b112",type:"Breakfast",name:"Spinach & Feta Breakfast Wrap",budget:1,effort:2,prepTime:"10 min",tags:["Vegetarian","Mediterranean"],
+   desc:"A warm tortilla wrapped around scrambled eggs, spinach, and feta. Easy to eat between classes.",
+   ings:[{item:"Flour tortillas",qty:"1 large",use:0.3,pkg:"10-count pack",pkgCost:2.99,cat:"Grains & Bread"},{item:"Eggs",qty:"2",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Baby spinach",qty:"½ cup",use:0.45,pkg:"5 oz bag",pkgCost:2.49,cat:"Produce"},{item:"Feta cheese",qty:"2 tbsp",use:0.55,pkg:"6 oz block",pkgCost:3.49,cat:"Dairy & Eggs"}],
+   steps:["Wilt spinach in a small pan.","Add beaten eggs and scramble until set.","Spoon onto the tortilla, sprinkle with feta, and roll tightly."]},
+
+  {id:"b113",type:"Breakfast",name:"Cottage Cheese Tomato Toast",budget:1,effort:1,prepTime:"5 min",tags:["Vegetarian","American"],
+   desc:"Crunchy toast topped with cottage cheese, sliced tomato, pepper, and a drizzle of olive oil.",
+   ings:[{item:"Bread",qty:"2 slices",use:0.3,pkg:"20-slice loaf",pkgCost:2.99,cat:"Grains & Bread"},{item:"Cottage cheese",qty:"½ cup",use:0.75,pkg:"16 oz tub",pkgCost:2.99,cat:"Dairy & Eggs"},{item:"Tomato",qty:"½",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Olive oil",qty:"1 tsp",use:0.1,pkg:"33.8 oz bottle",pkgCost:7.99,cat:"Pantry & Spices",owned:true}],
+   steps:["Toast the bread.","Spread cottage cheese over each slice.","Top with tomato, salt, pepper, and a little olive oil."]},
+
+  {id:"b114",type:"Breakfast",name:"Peanut Butter Apple Oatmeal",budget:1,effort:1,prepTime:"7 min",tags:["Vegetarian","American"],
+   desc:"Warm oats with sliced apple and peanut butter for a filling breakfast with pantry ingredients.",
+   ings:[{item:"Rolled oats",qty:"½ cup",use:0.2,pkg:"42 oz canister",pkgCost:3.99,cat:"Grains & Bread"},{item:"Milk",qty:"1 cup",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"},{item:"Apple",qty:"½",use:0.6,pkg:"3 lb bag",pkgCost:4.49,cat:"Produce"},{item:"Peanut butter",qty:"1 tbsp",use:0.35,pkg:"16 oz jar",pkgCost:4.49,cat:"Pantry & Spices"},{item:"Ground cinnamon",qty:"pinch",use:0.03,pkg:"2.37 oz jar",pkgCost:2.49,cat:"Pantry & Spices",owned:true}],
+   steps:["Cook oats with milk in the microwave for 2–3 minutes, stirring once.","Stir in peanut butter and cinnamon.","Top with thinly sliced apple."]},
+
+  {id:"b115",type:"Breakfast",name:"Cinnamon Apple Microwave Oatmeal",budget:1,effort:1,prepTime:"5 min",tags:["Vegetarian","American"],
+   desc:"A quick bowl of oats with sweet apple and cinnamon. Make it in the same bowl you eat from.",
+   ings:[{item:"Rolled oats",qty:"½ cup",use:0.2,pkg:"42 oz canister",pkgCost:3.99,cat:"Grains & Bread"},{item:"Milk",qty:"¾ cup",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"},{item:"Apple",qty:"½",use:0.6,pkg:"3 lb bag",pkgCost:4.49,cat:"Produce"},{item:"Brown sugar",qty:"1 tsp",use:0.08,pkg:"2 lb bag",pkgCost:2.49,cat:"Pantry & Spices"},{item:"Ground cinnamon",qty:"pinch",use:0.03,pkg:"2.37 oz jar",pkgCost:2.49,cat:"Pantry & Spices",owned:true}],
+   steps:["Dice the apple small.","Combine oats, milk, apple, brown sugar, and cinnamon in a large microwave-safe bowl.","Microwave 2–3 minutes, stirring halfway; let stand 1 minute."]},
+
+  {id:"b116",type:"Breakfast",name:"Butter Honey Toast",budget:1,effort:1,prepTime:"3 min",tags:["Vegetarian","American"],
+   desc:"Warm toast with butter, cinnamon, and a little honey. Almost no prep and easy to take with you.",
+   ings:[{item:"Bread",qty:"2 slices",use:0.3,pkg:"20-slice loaf",pkgCost:2.99,cat:"Grains & Bread"},{item:"Butter",qty:"1 tsp",use:0.2,pkg:"1 lb (4 sticks)",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Ground cinnamon",qty:"pinch",use:0.03,pkg:"2.37 oz jar",pkgCost:2.49,cat:"Pantry & Spices",owned:true},{item:"Honey",qty:"1 tsp",use:0.25,pkg:"12 oz bottle",pkgCost:5.99,cat:"Pantry & Spices",owned:true}],
+   steps:["Toast the bread until golden.","Spread with butter while hot.","Drizzle lightly with honey."]},
+
+  {id:"b117",type:"Breakfast",name:"Ricotta & Berry Toast",budget:1,effort:1,prepTime:"5 min",tags:["Vegetarian","Mediterranean"],
+   desc:"Creamy ricotta on toast with berries and honey. A sweet breakfast that feels a little more special.",
+   ings:[{item:"Bread",qty:"2 slices",use:0.3,pkg:"20-slice loaf",pkgCost:2.99,cat:"Grains & Bread"},{item:"Ricotta cheese",qty:"¼ cup",use:0.65,pkg:"15 oz tub",pkgCost:3.49,cat:"Dairy & Eggs"},{item:"Frozen mixed berries",qty:"¼ cup",use:0.75,pkg:"12 oz bag",pkgCost:3.99,cat:"Produce"},{item:"Honey",qty:"1 tsp",use:0.25,pkg:"12 oz bottle",pkgCost:5.99,cat:"Pantry & Spices",owned:true}],
+   steps:["Toast the bread.","Spread ricotta over each slice.","Top with thawed berries and a little honey."]},
+
+  {id:"b118",type:"Breakfast",name:"Vanilla Yogurt Breakfast Smoothie",budget:1,effort:1,prepTime:"4 min",tags:["Vegetarian","American"],
+   desc:"A thick smoothie made with yogurt, banana, and frozen berries. Blend, rinse the blender, and go.",
+   ings:[{item:"Vanilla yogurt",qty:"¾ cup",use:0.55,pkg:"32 oz tub",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Banana",qty:"1",use:0.25,pkg:"Bunch (~5)",pkgCost:1.29,cat:"Produce"},{item:"Frozen mixed berries",qty:"½ cup",use:0.75,pkg:"12 oz bag",pkgCost:3.99,cat:"Produce"},{item:"Milk",qty:"¼ cup",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"}],
+   steps:["Add all ingredients to a blender.","Blend until smooth, adding a splash more milk if needed.","Pour into a cup and drink cold."]},
+
+  {id:"b119",type:"Breakfast",name:"Mango-Style Peach Lassi",budget:1,effort:1,prepTime:"4 min",tags:["Vegetarian","Mediterranean"],
+   desc:"A simple yogurt smoothie with canned peaches and a little cinnamon. Sweet, creamy, and refreshing.",
+   ings:[{item:"Greek yogurt",qty:"¾ cup",use:0.75,pkg:"32 oz tub",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Canned peach slices",qty:"½ cup",use:0.6,pkg:"15 oz can",pkgCost:1.49,cat:"Canned & Jarred"},{item:"Milk",qty:"¼ cup",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"},{item:"Honey",qty:"1 tsp",use:0.25,pkg:"12 oz bottle",pkgCost:5.99,cat:"Pantry & Spices",owned:true},{item:"Ground cinnamon",qty:"pinch",use:0.03,pkg:"2.37 oz jar",pkgCost:2.49,cat:"Pantry & Spices",owned:true}],
+   steps:["Drain the peaches.","Blend peaches, yogurt, milk, honey, and cinnamon until smooth.","Serve cold."]},
+
+  {id:"b120",type:"Breakfast",name:"Chocolate Peanut Butter Banana Smoothie",budget:1,effort:1,prepTime:"5 min",tags:["Vegetarian","American"],
+   desc:"Banana, milk, peanut butter, and cocoa blended into a thick, milkshake-like breakfast.",
+   ings:[{item:"Banana",qty:"1 frozen",use:0.25,pkg:"Bunch (~5)",pkgCost:1.29,cat:"Produce"},{item:"Milk",qty:"1 cup",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"},{item:"Peanut butter",qty:"1 tbsp",use:0.35,pkg:"16 oz jar",pkgCost:4.49,cat:"Pantry & Spices"},{item:"Cocoa powder",qty:"1 tsp",use:0.1,pkg:"8 oz container",pkgCost:3.99,cat:"Pantry & Spices"}],
+   steps:["Add banana, milk, peanut butter, cocoa, and ¼ cup chilled coffee to a blender.","Blend until smooth.","Add ice or extra milk to adjust the thickness."]},
+
+  {id:"b121",type:"Breakfast",name:"Strawberry Overnight Oats",budget:1,effort:1,prepTime:"5 min + overnight",tags:["Vegetarian","American"],
+   desc:"Strawberries and yogurt make these overnight oats taste like a strawberry breakfast parfait.",
+   ings:[{item:"Rolled oats",qty:"½ cup",use:0.2,pkg:"42 oz canister",pkgCost:3.99,cat:"Grains & Bread"},{item:"Milk",qty:"½ cup",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"},{item:"Greek yogurt",qty:"¼ cup",use:0.75,pkg:"32 oz tub",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Frozen strawberries",qty:"½ cup",use:0.65,pkg:"16 oz bag",pkgCost:3.49,cat:"Produce"},{item:"Honey",qty:"1 tsp",use:0.25,pkg:"12 oz bottle",pkgCost:5.99,cat:"Pantry & Spices",owned:true}],
+   steps:["Stir oats, milk, yogurt, and honey in a jar.","Fold in chopped strawberries.","Cover and refrigerate overnight; stir before eating."]},
+
+  {id:"b122",type:"Breakfast",name:"Banana Bread Microwave Mug Cake",budget:1,effort:1,prepTime:"5 min",tags:["Vegetarian","American"],
+   desc:"A warm single-serve banana-oat mug cake for mornings when you want something sweet without turning on the oven.",
+   ings:[{item:"Banana",qty:"½",use:0.25,pkg:"Bunch (~5)",pkgCost:1.29,cat:"Produce"},{item:"Eggs",qty:"1",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Rolled oats",qty:"¼ cup",use:0.2,pkg:"42 oz canister",pkgCost:3.99,cat:"Grains & Bread"},{item:"Ground cinnamon",qty:"pinch",use:0.03,pkg:"2.37 oz jar",pkgCost:2.49,cat:"Pantry & Spices",owned:true},{item:"Honey",qty:"1 tsp",use:0.25,pkg:"12 oz bottle",pkgCost:5.99,cat:"Pantry & Spices",owned:true}],
+   steps:["Mash banana in a large microwave-safe mug.","Mix in egg, oats, cinnamon, and honey.","Microwave 60–90 seconds until the center is set; rest 1 minute."]},
+
+  {id:"b123",type:"Breakfast",name:"Blueberry Muffin Mug Cake",budget:1,effort:1,prepTime:"4 min",tags:["Vegetarian","American"],
+   desc:"A quick microwave muffin in a mug with blueberries. No muffin tin or batch baking required.",
+   ings:[{item:"All-purpose flour",qty:"¼ cup",use:0.08,pkg:"5 lb bag",pkgCost:3.49,cat:"Grains & Bread"},{item:"Milk",qty:"3 tbsp",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"},{item:"Butter",qty:"1 tsp",use:0.2,pkg:"1 lb (4 sticks)",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Brown sugar",qty:"1 tbsp",use:0.08,pkg:"2 lb bag",pkgCost:2.49,cat:"Pantry & Spices"},{item:"Frozen mixed berries",qty:"2 tbsp",use:0.75,pkg:"12 oz bag",pkgCost:3.99,cat:"Produce"}],
+   steps:["Mix flour, milk, melted butter, and sugar in a large microwave-safe mug.","Fold in blueberries.","Microwave 60–90 seconds until cooked through; allow to cool slightly."]},
+
+  {id:"b124",type:"Breakfast",name:"French Toast Mug",budget:1,effort:1,prepTime:"5 min",tags:["Vegetarian","American"],
+   desc:"A tiny microwave version of French toast made with bread cubes, egg, milk, and cinnamon.",
+   ings:[{item:"Bread",qty:"1 slice",use:0.3,pkg:"20-slice loaf",pkgCost:2.99,cat:"Grains & Bread"},{item:"Eggs",qty:"1",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Milk",qty:"2 tbsp",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"},{item:"Ground cinnamon",qty:"pinch",use:0.03,pkg:"2.37 oz jar",pkgCost:2.49,cat:"Pantry & Spices",owned:true},{item:"Maple syrup",qty:"1 tsp",use:0.5,pkg:"12 oz bottle",pkgCost:5.49,cat:"Pantry & Spices"}],
+   steps:["Tear bread into a microwave-safe mug.","Whisk egg, milk, and cinnamon with a fork and pour over bread.","Let soak 1 minute, then microwave 60–90 seconds until egg is fully set. Add syrup."]},
+
+  {id:"b125",type:"Breakfast",name:"Breakfast Nachos",budget:1,effort:2,prepTime:"10 min",tags:["Mexican","American"],
+   desc:"Tortilla chips topped with scrambled eggs, black beans, salsa, and cheese. A fun breakfast made in one bowl.",
+   ings:[{item:"Corn tortillas",qty:"2",use:0.2,pkg:"30-count pack",pkgCost:2.99,cat:"Grains & Bread"},{item:"Eggs",qty:"2",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Black beans",qty:"¼ can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Shredded cheddar cheese",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Salsa",qty:"2 tbsp",use:0.45,pkg:"16 oz jar",pkgCost:3.99,cat:"Canned & Jarred"}],
+   steps:["Cut tortillas into triangles and crisp in a lightly oiled skillet, or use tortilla chips.","Heat beans and scramble the eggs.","Layer chips with beans, eggs, cheese, and salsa."]},
+
+  {id:"b126",type:"Breakfast",name:"Egg in a Hole",budget:1,effort:1,prepTime:"7 min",tags:["Vegetarian","American"],
+   desc:"A fried egg cooked right in the middle of buttery toast. A one-pan classic with almost no cleanup.",
+   ings:[{item:"Bread",qty:"1 slice",use:0.3,pkg:"20-slice loaf",pkgCost:2.99,cat:"Grains & Bread"},{item:"Eggs",qty:"1",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Butter",qty:"1 tsp",use:0.2,pkg:"1 lb (4 sticks)",pkgCost:4.99,cat:"Dairy & Eggs"}],
+   steps:["Cut a hole in the center of the bread using a cup.","Melt butter in a skillet and place the bread in the pan.","Crack the egg into the hole; cook until the white sets, then flip carefully."]},
+
+  {id:"b127",type:"Breakfast",name:"Folded Egg Bagel Melt",budget:1,effort:1,prepTime:"7 min",tags:["Vegetarian","American"],
+   desc:"A toasted bagel with a folded egg and melted cheese. Cheap, portable, and more filling than plain toast.",
+   ings:[{item:"Bagels",qty:"1",use:0.67,pkg:"6-pack",pkgCost:3.99,cat:"Grains & Bread"},{item:"Eggs",qty:"1",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"American cheese",qty:"1 slice",use:0.25,pkg:"16-count pack",pkgCost:3.29,cat:"Dairy & Eggs"},{item:"Butter",qty:"1 tsp",use:0.2,pkg:"1 lb (4 sticks)",pkgCost:4.99,cat:"Dairy & Eggs"}],
+   steps:["Toast the bagel.","Scramble or fry the egg in a small buttered pan.","Add cheese to the hot egg and sandwich between the bagel halves."]},
+
+  {id:"b128",type:"Breakfast",name:"Mini Waffles with Yogurt & Berries",budget:1,effort:1,prepTime:"5 min",tags:["Vegetarian","American"],
+   desc:"Frozen waffles upgraded with yogurt and berries instead of syrup. Fast and easy to customize.",
+   ings:[{item:"Frozen waffles",qty:"2",use:0.6,pkg:"10-count box",pkgCost:2.99,cat:"Grains & Bread"},{item:"Greek yogurt",qty:"¼ cup",use:0.75,pkg:"32 oz tub",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Frozen mixed berries",qty:"¼ cup",use:0.75,pkg:"12 oz bag",pkgCost:3.99,cat:"Produce"},{item:"Honey",qty:"1 tsp",use:0.25,pkg:"12 oz bottle",pkgCost:5.99,cat:"Pantry & Spices",owned:true}],
+   steps:["Toast waffles according to the package.","Top with Greek yogurt and thawed berries.","Drizzle with honey."]},
+
+  {id:"b129",type:"Breakfast",name:"Peanut Butter & Jam Waffle Sandwich",budget:1,effort:1,prepTime:"5 min",tags:["Vegetarian","American"],
+   desc:"Two toasted waffles become a quick sweet sandwich with peanut butter and jam.",
+   ings:[{item:"Frozen waffles",qty:"2",use:0.6,pkg:"10-count box",pkgCost:2.99,cat:"Grains & Bread"},{item:"Peanut butter",qty:"1 tbsp",use:0.35,pkg:"16 oz jar",pkgCost:4.49,cat:"Pantry & Spices"},{item:"Fruit jam",qty:"1 tbsp",use:0.2,pkg:"18 oz jar",pkgCost:3.49,cat:"Pantry & Spices"},{item:"Banana",qty:"½",use:0.25,pkg:"Bunch (~5)",pkgCost:1.29,cat:"Produce"}],
+   steps:["Toast the waffles until crisp.","Spread peanut butter on one waffle and jam on the other.","Add banana slices and press together."]},
+
+  {id:"b130",type:"Breakfast",name:"Avocado Cottage Cheese Toast",budget:1,effort:1,prepTime:"6 min",tags:["Vegetarian","American"],
+   desc:"A protein-rich twist on avocado toast with cottage cheese, lemon, and pepper.",
+   ings:[{item:"Bread",qty:"2 slices",use:0.3,pkg:"20-slice loaf",pkgCost:2.99,cat:"Grains & Bread"},{item:"Avocado",qty:"½",use:1.0,pkg:"Each",pkgCost:1.29,cat:"Produce"},{item:"Cottage cheese",qty:"¼ cup",use:0.75,pkg:"16 oz tub",pkgCost:2.99,cat:"Dairy & Eggs"},{item:"Lemon",qty:"¼",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"}],
+   steps:["Toast the bread.","Mash avocado with lemon juice, salt, and pepper.","Spread cottage cheese on toast, add avocado, and season."]},
+
+  {id:"b131",type:"Breakfast",name:"Ham & Cheese Croissant",budget:1,effort:1,prepTime:"5 min",tags:["American"],
+   desc:"A buttery croissant warmed with ham and melted cheese. Use a store-bought croissant to keep breakfast effortless.",
+   ings:[{item:"Bakery croissant",qty:"1",use:1.0,pkg:"4-count pack",pkgCost:3.99,cat:"Grains & Bread"},{item:"Deli ham",qty:"2 slices",use:0.85,pkg:"8 oz package",pkgCost:3.49,cat:"Meat & Fish"},{item:"American cheese",qty:"1 slice",use:0.25,pkg:"16-count pack",pkgCost:3.29,cat:"Dairy & Eggs"}],
+   steps:["Slice the croissant horizontally.","Add ham and cheese.","Warm in a toaster oven or microwave until the cheese melts."]},
+
+  {id:"b132",type:"Breakfast",name:"Bagel Breakfast Pizza",budget:1,effort:1,prepTime:"8 min",tags:["American","Italian"],
+   desc:"A toasted bagel half topped with egg, cheese, and a little salsa for a quick mini breakfast pizza.",
+   ings:[{item:"Bagels",qty:"1",use:0.67,pkg:"6-pack",pkgCost:3.99,cat:"Grains & Bread"},{item:"Eggs",qty:"1",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Shredded cheddar cheese",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Salsa",qty:"1 tbsp",use:0.45,pkg:"16 oz jar",pkgCost:3.99,cat:"Canned & Jarred"}],
+   steps:["Split and toast the bagel.","Scramble the egg.","Pile egg and cheese onto the bagel halves and microwave briefly to melt the cheese; add salsa."]},
+
+  {id:"b133",type:"Breakfast",name:"Egg & Cheese Breakfast Pita",budget:1,effort:1,prepTime:"8 min",tags:["Vegetarian","Mediterranean"],
+   desc:"A pita pocket filled with scrambled egg and cheese. A simple alternative to a breakfast sandwich.",
+   ings:[{item:"Pita bread",qty:"1",use:0.58,pkg:"6-count pack",pkgCost:3.49,cat:"Grains & Bread"},{item:"Eggs",qty:"2",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Shredded cheddar cheese",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Baby spinach",qty:"¼ cup",use:0.45,pkg:"5 oz bag",pkgCost:2.49,cat:"Produce"}],
+   steps:["Scramble the eggs in a pan.","Stir in spinach until wilted and add cheese.","Stuff the mixture into a warmed pita."]},
+
+  {id:"b134",type:"Breakfast",name:"Spinach Egg & Cheese Toast",budget:1,effort:1,prepTime:"8 min",tags:["Vegetarian","American"],
+   desc:"A quick open-faced breakfast with wilted spinach, egg, and melted cheese on toast.",
+   ings:[{item:"Bread",qty:"2 slices",use:0.3,pkg:"20-slice loaf",pkgCost:2.99,cat:"Grains & Bread"},{item:"Eggs",qty:"1",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Baby spinach",qty:"½ cup",use:0.45,pkg:"5 oz bag",pkgCost:2.49,cat:"Produce"},{item:"Shredded cheddar cheese",qty:"2 tbsp",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Toast bread.","Wilt spinach in a pan, then cook the egg to your liking.","Pile spinach and egg onto toast and top with cheese."]},
+
+  {id:"b135",type:"Breakfast",name:"Tomato Egg Toast",budget:1,effort:1,prepTime:"8 min",tags:["Vegetarian","American"],
+   desc:"Fried egg and fresh tomato on toast with a little butter and black pepper.",
+   ings:[{item:"Bread",qty:"2 slices",use:0.3,pkg:"20-slice loaf",pkgCost:2.99,cat:"Grains & Bread"},{item:"Eggs",qty:"1",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Tomato",qty:"½",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Butter",qty:"1 tsp",use:0.2,pkg:"1 lb (4 sticks)",pkgCost:4.99,cat:"Dairy & Eggs"}],
+   steps:["Toast bread and spread with butter.","Fry the egg.","Slice tomato and layer it on the toast with the egg; season with salt and pepper."]},
+
+  {id:"b136",type:"Breakfast",name:"Microwave Sweet Potato Breakfast Bowl",budget:1,effort:1,prepTime:"10 min",tags:["Vegetarian","American"],
+   desc:"A soft microwave sweet potato topped with yogurt, cinnamon, and a little honey. An easy sweet breakfast.",
+   ings:[{item:"Sweet potato",qty:"1 small",use:0.89,pkg:"Each",pkgCost:0.89,cat:"Produce"},{item:"Greek yogurt",qty:"¼ cup",use:0.75,pkg:"32 oz tub",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Honey",qty:"1 tsp",use:0.25,pkg:"12 oz bottle",pkgCost:5.99,cat:"Pantry & Spices",owned:true},{item:"Ground cinnamon",qty:"pinch",use:0.03,pkg:"2.37 oz jar",pkgCost:2.49,cat:"Pantry & Spices",owned:true}],
+   steps:["Pierce the sweet potato several times with a fork.","Microwave 5–7 minutes, turning halfway, until very tender.","Split open and top with yogurt, honey, and cinnamon."]},
+
+  {id:"b137",type:"Breakfast",name:"Banana Chia Breakfast Bowl",budget:1,effort:1,prepTime:"5 min",tags:["Vegetarian","American"],
+   desc:"Chia seeds stirred into yogurt-free oat milk pudding and topped with banana. A no-cook breakfast.",
+   ings:[{item:"Chia seeds",qty:"2 tbsp",use:0.25,pkg:"12 oz bag",pkgCost:4.99,cat:"Pantry & Spices"},{item:"Milk",qty:"¾ cup",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"},{item:"Banana",qty:"1",use:0.25,pkg:"Bunch (~5)",pkgCost:1.29,cat:"Produce"},{item:"Honey",qty:"1 tsp",use:0.25,pkg:"12 oz bottle",pkgCost:5.99,cat:"Pantry & Spices",owned:true}],
+   steps:["Stir chia seeds into milk and let sit 5 minutes, stirring once more.","Slice banana over the top.","Sweeten with honey and eat, or refrigerate overnight for a thicker texture."]},
+
+  {id:"b138",type:"Breakfast",name:"Chocolate Chia Pudding",budget:1,effort:1,prepTime:"5 min + chill",tags:["Vegetarian","American"],
+   desc:"A make-ahead chocolate chia pudding that needs only a jar and a spoon.",
+   ings:[{item:"Chia seeds",qty:"2 tbsp",use:0.25,pkg:"12 oz bag",pkgCost:4.99,cat:"Pantry & Spices"},{item:"Milk",qty:"¾ cup",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"},{item:"Cocoa powder",qty:"1 tbsp",use:0.1,pkg:"8 oz container",pkgCost:3.99,cat:"Pantry & Spices"},{item:"Honey",qty:"1 tbsp",use:0.25,pkg:"12 oz bottle",pkgCost:5.99,cat:"Pantry & Spices",owned:true}],
+   steps:["Whisk milk, cocoa, and honey until the cocoa dissolves.","Stir in chia seeds.","Refrigerate at least 2 hours or overnight, stirring once after 10 minutes."]},
+
+  {id:"b139",type:"Breakfast",name:"Peanut Butter Chia Oats",budget:1,effort:1,prepTime:"5 min + overnight",tags:["Vegetarian","American"],
+   desc:"Overnight oats thickened with chia and peanut butter for a breakfast that is ready when you wake up.",
+   ings:[{item:"Rolled oats",qty:"½ cup",use:0.2,pkg:"42 oz canister",pkgCost:3.99,cat:"Grains & Bread"},{item:"Milk",qty:"½ cup",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"},{item:"Chia seeds",qty:"1 tbsp",use:0.25,pkg:"12 oz bag",pkgCost:4.99,cat:"Pantry & Spices"},{item:"Peanut butter",qty:"1 tbsp",use:0.35,pkg:"16 oz jar",pkgCost:4.49,cat:"Pantry & Spices"}],
+   steps:["Mix oats, milk, chia, and peanut butter in a jar.","Cover and refrigerate overnight.","Stir before eating and add milk if too thick."]},
+
+  {id:"b140",type:"Breakfast",name:"Black Bean & Egg Breakfast Bowl",budget:2,effort:2,prepTime:"10 min",tags:["Vegetarian","Mexican"],
+   desc:"Microwave rice with warm black beans, a fried egg, and salsa. A hearty, inexpensive savory breakfast.",
+   ings:[{item:"Microwave rice pouch",qty:"½ pouch",use:1.49,pkg:"8.8 oz pouch",pkgCost:1.49,cat:"Grains & Bread"},{item:"Black beans",qty:"½ can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Eggs",qty:"1",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Salsa",qty:"2 tbsp",use:0.45,pkg:"16 oz jar",pkgCost:3.99,cat:"Canned & Jarred"}],
+   steps:["Heat rice and drained black beans in the microwave.","Fry or scramble the egg.","Serve the egg over the rice and beans with salsa."]},
+
+  {id:"b141",type:"Breakfast",name:"Savory Parmesan Oatmeal",budget:1,effort:1,prepTime:"7 min",tags:["Vegetarian","American"],
+   desc:"Oatmeal goes savory with Parmesan, butter, and a fried egg. Surprisingly filling and very inexpensive.",
+   ings:[{item:"Rolled oats",qty:"½ cup",use:0.2,pkg:"42 oz canister",pkgCost:3.99,cat:"Grains & Bread"},{item:"Milk",qty:"¾ cup",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"},{item:"Grated Parmesan",qty:"2 tbsp",use:0.45,pkg:"5 oz tub",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Eggs",qty:"1",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Butter",qty:"1 tsp",use:0.2,pkg:"1 lb (4 sticks)",pkgCost:4.99,cat:"Dairy & Eggs"}],
+   steps:["Cook oats with milk or water in the microwave.","Stir in butter and Parmesan.","Top with a fried egg and black pepper."]},
+
+  {id:"b142",type:"Breakfast",name:"Cheesy Broccoli Egg Mug",budget:1,effort:1,prepTime:"5 min",tags:["Vegetarian","American"],
+   desc:"Eggs, frozen broccoli, and cheese cook together in a mug for a fast protein-packed breakfast.",
+   ings:[{item:"Eggs",qty:"2",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Frozen broccoli",qty:"¼ cup",use:0.65,pkg:"12 oz bag",pkgCost:1.99,cat:"Produce"},{item:"Shredded cheddar cheese",qty:"2 tbsp",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Milk",qty:"1 tbsp",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"}],
+   steps:["Thaw broccoli briefly in the microwave and chop small.","Whisk eggs and milk in a large microwave-safe mug; stir in broccoli and cheese.","Microwave in 30-second bursts, stirring between, until the eggs are fully set."]},
+
+  {id:"b143",type:"Breakfast",name:"Sausage & Egg Microwave Cup",budget:1,effort:1,prepTime:"4 min",tags:["American"],
+   desc:"A microwave mug of egg and pre-cooked sausage pieces for mornings when you cannot be bothered with a pan.",
+   ings:[{item:"Eggs",qty:"2",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Breakfast sausage links",qty:"1 link",use:0.85,pkg:"12-count box",pkgCost:4.99,cat:"Meat & Fish"},{item:"Shredded cheddar cheese",qty:"2 tbsp",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Milk",qty:"1 tbsp",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"}],
+   steps:["Slice the cooked sausage link into small pieces.","Whisk eggs and milk in a large microwave-safe mug; stir in sausage and cheese.","Microwave in 30-second bursts, stirring until the eggs are set."]},
+
+  {id:"b144",type:"Breakfast",name:"Ham & Cheese Roll-Up Plate",budget:1,effort:1,prepTime:"4 min",tags:["American"],
+   desc:"Ham and cheese rolled together with crackers and fruit. No cooking and easy to pack for class.",
+   ings:[{item:"Deli ham",qty:"3 slices",use:0.85,pkg:"8 oz package",pkgCost:3.49,cat:"Meat & Fish"},{item:"American cheese",qty:"2 slices",use:0.25,pkg:"16-count pack",pkgCost:3.29,cat:"Dairy & Eggs"},{item:"Crackers",qty:"1 handful",use:0.45,pkg:"13 oz box",pkgCost:3.49,cat:"Grains & Bread"},{item:"Apple",qty:"½",use:0.6,pkg:"3 lb bag",pkgCost:4.49,cat:"Produce"}],
+   steps:["Lay out ham and cheese slices.","Roll each slice and serve with crackers.","Add sliced apple on the side."]},
+
+  {id:"b145",type:"Breakfast",name:"Apple Granola Yogurt Bowl",budget:1,effort:1,prepTime:"3 min",tags:["Vegetarian","American"],
+   desc:"A simple yogurt bowl with crisp apple and granola for crunch. Use whatever fruit is on sale.",
+   ings:[{item:"Greek yogurt",qty:"1 cup",use:0.75,pkg:"32 oz tub",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Apple",qty:"½",use:0.6,pkg:"3 lb bag",pkgCost:4.49,cat:"Produce"},{item:"Granola",qty:"¼ cup",use:0.55,pkg:"12 oz bag",pkgCost:5.99,cat:"Grains & Bread"},{item:"Honey",qty:"1 tsp",use:0.25,pkg:"12 oz bottle",pkgCost:5.99,cat:"Pantry & Spices",owned:true}],
+   steps:["Spoon yogurt into a bowl.","Dice the apple and scatter over the yogurt.","Add granola and honey."]},
+
+  {id:"b146",type:"Breakfast",name:"Cottage Cheese & Peaches Bowl",budget:1,effort:1,prepTime:"3 min",tags:["Vegetarian","American"],
+   desc:"Cottage cheese with canned peaches makes a fast sweet-and-salty breakfast with protein.",
+   ings:[{item:"Cottage cheese",qty:"¾ cup",use:0.75,pkg:"16 oz tub",pkgCost:2.99,cat:"Dairy & Eggs"},{item:"Canned peach slices",qty:"½ cup",use:0.6,pkg:"15 oz can",pkgCost:1.49,cat:"Canned & Jarred"},{item:"Granola",qty:"2 tbsp",use:0.55,pkg:"12 oz bag",pkgCost:5.99,cat:"Grains & Bread"}],
+   steps:["Drain peaches.","Spoon cottage cheese into a bowl.","Top with peaches and granola."]},
+
+  {id:"b147",type:"Breakfast",name:"Crunchy Granola Oatmeal",budget:1,effort:1,prepTime:"6 min",tags:["Vegetarian","American"],
+   desc:"Warm oatmeal finished with crunchy granola and a touch of honey. Simple, cozy, and easy to customize.",
+   ings:[{item:"Rolled oats",qty:"½ cup",use:0.2,pkg:"42 oz canister",pkgCost:3.99,cat:"Grains & Bread"},{item:"Milk",qty:"1 cup",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"},{item:"Honey",qty:"1 tsp",use:0.25,pkg:"12 oz bottle",pkgCost:5.99,cat:"Pantry & Spices",owned:true},{item:"Granola",qty:"2 tbsp",use:0.55,pkg:"12 oz bag",pkgCost:5.99,cat:"Grains & Bread"},{item:"Ground cinnamon",qty:"pinch",use:0.03,pkg:"2.37 oz jar",pkgCost:2.49,cat:"Pantry & Spices",owned:true}],
+   steps:["Cook oats with milk in a microwave-safe bowl for 2–3 minutes.","Stir in honey and cinnamon.","Top with granola for crunch."]},
+
+  {id:"b148",type:"Breakfast",name:"Maple Cinnamon Oatmeal",budget:1,effort:1,prepTime:"5 min",tags:["Vegetarian","American"],
+   desc:"A basic bowl of oats made extra comforting with maple syrup and cinnamon.",
+   ings:[{item:"Rolled oats",qty:"½ cup",use:0.2,pkg:"42 oz canister",pkgCost:3.99,cat:"Grains & Bread"},{item:"Milk",qty:"1 cup",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"},{item:"Maple syrup",qty:"1 tbsp",use:0.5,pkg:"12 oz bottle",pkgCost:5.49,cat:"Pantry & Spices"},{item:"Ground cinnamon",qty:"pinch",use:0.03,pkg:"2.37 oz jar",pkgCost:2.49,cat:"Pantry & Spices",owned:true},{item:"Butter",qty:"1 tsp",use:0.2,pkg:"1 lb (4 sticks)",pkgCost:4.99,cat:"Dairy & Eggs"}],
+   steps:["Combine oats and milk in a large microwave-safe bowl.","Microwave 2–3 minutes, stirring halfway.","Stir in maple syrup, cinnamon, and butter."]},
+
+  {id:"b149",type:"Breakfast",name:"English Muffin Egg Pizza",budget:1,effort:1,prepTime:"8 min",tags:["American","Italian"],
+   desc:"A toasted English muffin topped with scrambled egg, marinara, and mozzarella. Breakfast pizza without the effort.",
+   ings:[{item:"English muffins",qty:"1",use:0.5,pkg:"6-count pack",pkgCost:2.99,cat:"Grains & Bread"},{item:"Eggs",qty:"1",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Marinara sauce",qty:"1 tbsp",use:0.65,pkg:"24 oz jar",pkgCost:2.49,cat:"Canned & Jarred"},{item:"Shredded mozzarella",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Split and toast the English muffin.","Scramble the egg.","Add marinara, egg, and mozzarella to each half and microwave or broil until the cheese melts."]},
+
+  {id:"b150",type:"Breakfast",name:"Leftover Potato Breakfast Bowl",budget:1,effort:1,prepTime:"7 min",tags:["Vegetarian","American"],
+   desc:"Turn a leftover baked potato into breakfast with an egg, cheese, and salsa.",
+   ings:[{item:"Russet potato",qty:"1 cooked potato",use:0.45,pkg:"5 lb bag",pkgCost:3.99,cat:"Produce"},{item:"Eggs",qty:"1",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Shredded cheddar cheese",qty:"2 tbsp",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Salsa",qty:"1 tbsp",use:0.45,pkg:"16 oz jar",pkgCost:3.99,cat:"Canned & Jarred"}],
+   steps:["Dice the cooked potato and warm it in a skillet or microwave.","Top with a fried or scrambled egg.","Add cheese and salsa."]},
+
+  {id:"b151",type:"Breakfast",name:"Peanut Butter Banana Cereal Bowl",budget:1,effort:1,prepTime:"3 min",tags:["Vegetarian","American"],
+   desc:"Cereal, milk, banana, and a spoonful of peanut butter make a fast breakfast with extra staying power.",
+   ings:[{item:"Cereal",qty:"1 cup",use:0.65,pkg:"Family-size box",pkgCost:4.99,cat:"Grains & Bread"},{item:"Milk",qty:"¾ cup",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"},{item:"Banana",qty:"½",use:0.25,pkg:"Bunch (~5)",pkgCost:1.29,cat:"Produce"},{item:"Peanut butter",qty:"1 tbsp",use:0.35,pkg:"16 oz jar",pkgCost:4.49,cat:"Pantry & Spices"}],
+   steps:["Pour cereal into a bowl and add milk.","Slice banana over the top.","Add small spoonfuls of peanut butter and stir slightly."]},
+
+  {id:"b152",type:"Breakfast",name:"Breakfast Couscous with Fruit",budget:1,effort:1,prepTime:"8 min",tags:["Vegetarian","Mediterranean"],
+   desc:"Couscous cooks in minutes and makes a warm breakfast bowl with milk, fruit, and honey.",
+   ings:[{item:"Couscous",qty:"½ cup",use:0.55,pkg:"10 oz box",pkgCost:2.49,cat:"Grains & Bread"},{item:"Milk",qty:"½ cup",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"},{item:"Canned peach slices",qty:"¼ cup",use:0.6,pkg:"15 oz can",pkgCost:1.49,cat:"Canned & Jarred"},{item:"Honey",qty:"1 tsp",use:0.25,pkg:"12 oz bottle",pkgCost:5.99,cat:"Pantry & Spices",owned:true},{item:"Ground cinnamon",qty:"pinch",use:0.03,pkg:"2.37 oz jar",pkgCost:2.49,cat:"Pantry & Spices",owned:true}],
+   steps:["Prepare couscous using hot milk and the package directions.","Fluff with a fork.","Top with drained peaches, honey, and cinnamon."]},
+
+  {id:"b153",type:"Breakfast",name:"Melted Cheese & Tomato Bagel",budget:1,effort:1,prepTime:"6 min",tags:["Vegetarian","American"],
+   desc:"A toasted bagel with tomato and melted mozzarella. Simple, savory, and easy to eat on the way out.",
+   ings:[{item:"Bagels",qty:"1",use:0.67,pkg:"6-pack",pkgCost:3.99,cat:"Grains & Bread"},{item:"Shredded mozzarella",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Tomato",qty:"½",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Italian seasoning",qty:"pinch",use:0.04,pkg:"1 oz jar",pkgCost:2.49,cat:"Pantry & Spices",owned:true}],
+   steps:["Toast the split bagel.","Add sliced tomato and mozzarella.","Broil or microwave briefly until the cheese melts; sprinkle with Italian seasoning."]},
+
+  {id:"b154",type:"Breakfast",name:"Microwave Egg & Avocado Bowl",budget:1,effort:1,prepTime:"7 min",tags:["Vegetarian","American"],
+   desc:"Soft scrambled microwave eggs with avocado and salsa. A quick bowl with very little cleanup.",
+   ings:[{item:"Eggs",qty:"2",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Milk",qty:"1 tbsp",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"},{item:"Avocado",qty:"½",use:1.0,pkg:"Each",pkgCost:1.29,cat:"Produce"},{item:"Salsa",qty:"1 tbsp",use:0.45,pkg:"16 oz jar",pkgCost:3.99,cat:"Canned & Jarred"}],
+   steps:["Whisk eggs and milk in a microwave-safe bowl.","Microwave in 30-second bursts, stirring each time, until fully set.","Top with avocado and salsa."]},
+
+  {id:"b155",type:"Breakfast",name:"Cinnamon Banana Toast Stack",budget:1,effort:1,prepTime:"4 min",tags:["Vegetarian","American"],
+   desc:"Toast layered with peanut butter, banana, and cinnamon for a sweet breakfast that takes almost no time.",
+   ings:[{item:"Bread",qty:"2 slices",use:0.3,pkg:"20-slice loaf",pkgCost:2.99,cat:"Grains & Bread"},{item:"Peanut butter",qty:"1 tbsp",use:0.35,pkg:"16 oz jar",pkgCost:4.49,cat:"Pantry & Spices"},{item:"Banana",qty:"1",use:0.25,pkg:"Bunch (~5)",pkgCost:1.29,cat:"Produce"},{item:"Ground cinnamon",qty:"pinch",use:0.03,pkg:"2.37 oz jar",pkgCost:2.49,cat:"Pantry & Spices",owned:true}],
+   steps:["Toast the bread.","Spread peanut butter over each slice.","Top with banana slices and cinnamon."]},
+
+  {id:"b156",type:"Breakfast",name:"Breakfast Bean & Cheese Melt",budget:1,effort:1,prepTime:"8 min",tags:["Vegetarian","Mexican"],
+   desc:"A warm tortilla folded around seasoned beans and cheese. It is cheap, filling, and easy to make in one pan.",
+   ings:[{item:"Flour tortillas",qty:"1",use:0.3,pkg:"10-count pack",pkgCost:2.99,cat:"Grains & Bread"},{item:"Pinto beans",qty:"½ cup",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Shredded cheddar cheese",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Salsa",qty:"1 tbsp",use:0.45,pkg:"16 oz jar",pkgCost:3.99,cat:"Canned & Jarred"}],
+   steps:["Heat beans with a pinch of cumin or taco seasoning.","Spread beans and cheese over half the tortilla.","Fold and toast in a skillet until golden and the cheese melts; serve with salsa."]},
+
+  {id:"b157",type:"Breakfast",name:"Peach & Peanut Butter Smoothie",budget:1,effort:1,prepTime:"4 min",tags:["Vegetarian","American"],
+   desc:"A creamy peach smoothie with peanut butter for a little extra richness and staying power.",
+   ings:[{item:"Canned peach slices",qty:"½ cup",use:0.6,pkg:"15 oz can",pkgCost:1.49,cat:"Canned & Jarred"},{item:"Milk",qty:"¾ cup",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"},{item:"Peanut butter",qty:"1 tbsp",use:0.35,pkg:"16 oz jar",pkgCost:4.49,cat:"Pantry & Spices"},{item:"Vanilla yogurt",qty:"¼ cup",use:0.55,pkg:"32 oz tub",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Drain peaches.","Blend peaches, milk, peanut butter, and yogurt until smooth.","Add ice or a splash of milk to adjust thickness."]},
+
+  {id:"b158",type:"Breakfast",name:"Banana Oat Breakfast Cookies",budget:1,effort:2,prepTime:"15 min",tags:["Vegan","Vegetarian","American"],
+   desc:"Two-ingredient-style baked oat cookies made with banana and oats. Bake once and keep a few breakfasts ready.",
+   ings:[{item:"Banana",qty:"1",use:0.25,pkg:"Bunch (~5)",pkgCost:1.29,cat:"Produce"},{item:"Rolled oats",qty:"½ cup",use:0.2,pkg:"42 oz canister",pkgCost:3.99,cat:"Grains & Bread"},{item:"Peanut butter",qty:"1 tbsp",use:0.35,pkg:"16 oz jar",pkgCost:4.49,cat:"Pantry & Spices"},{item:"Ground cinnamon",qty:"pinch",use:0.03,pkg:"2.37 oz jar",pkgCost:2.49,cat:"Pantry & Spices",owned:true}],
+   steps:["Heat oven to 350°F and line a small tray.","Mash banana and mix with oats, peanut butter, and cinnamon.","Scoop into 4 small cookies and bake 12–15 minutes until firm."]},
+
+  {id:"b159",type:"Breakfast",name:"Quick Breakfast Fried Rice",budget:1,effort:2,prepTime:"10 min",tags:["Asian"],
+   desc:"A savory breakfast using leftover rice, egg, peas, and soy sauce. One pan and a great way to use leftovers.",
+   ings:[{item:"White rice",qty:"1 cup cooked",use:0.25,pkg:"5 lb bag",pkgCost:3.99,cat:"Grains & Bread"},{item:"Eggs",qty:"1",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Frozen peas",qty:"¼ cup",use:0.35,pkg:"12 oz bag",pkgCost:1.99,cat:"Produce"},{item:"Soy sauce",qty:"1 tbsp",use:0.15,pkg:"10 oz bottle",pkgCost:2.49,cat:"Pantry & Spices",owned:true},{item:"Green onions",qty:"1 stalk",use:0.2,pkg:"1 bunch",pkgCost:0.99,cat:"Produce"},{item:"Olive oil",qty:"1 tsp",use:0.1,pkg:"33.8 oz bottle",pkgCost:7.99,cat:"Pantry & Spices",owned:true}],
+   steps:["Heat a little oil in a skillet and add peas.","Push peas aside, scramble the egg, then stir in cooked rice.","Season with soy sauce and top with sliced green onion."]},
+
+  {id:"b160",type:"Breakfast",name:"Banana Yogurt Breakfast Wrap",budget:1,effort:1,prepTime:"5 min",tags:["Vegetarian","American"],
+   desc:"A soft tortilla filled with yogurt, banana, and granola. A no-cook breakfast that travels well.",
+   ings:[{item:"Flour tortillas",qty:"1",use:0.3,pkg:"10-count pack",pkgCost:2.99,cat:"Grains & Bread"},{item:"Greek yogurt",qty:"¼ cup",use:0.75,pkg:"32 oz tub",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Banana",qty:"½",use:0.25,pkg:"Bunch (~5)",pkgCost:1.29,cat:"Produce"},{item:"Granola",qty:"2 tbsp",use:0.55,pkg:"12 oz bag",pkgCost:5.99,cat:"Grains & Bread"},{item:"Honey",qty:"1 tsp",use:0.25,pkg:"12 oz bottle",pkgCost:5.99,cat:"Pantry & Spices",owned:true}],
+   steps:["Spread yogurt down the center of the tortilla.","Add sliced banana, granola, and honey.","Fold the sides in and roll tightly."]},
+
+  {id:"b161",type:"Breakfast",name:"Simple Egg & Bean Breakfast Taco",budget:1,effort:1,prepTime:"8 min",tags:["Vegetarian","Mexican"],
+   desc:"Warm corn tortillas filled with scrambled eggs, black beans, and salsa. Fast, inexpensive, and filling.",
+   ings:[{item:"Corn tortillas",qty:"2",use:0.2,pkg:"30-count pack",pkgCost:2.99,cat:"Grains & Bread"},{item:"Eggs",qty:"1",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Black beans",qty:"¼ can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Salsa",qty:"2 tbsp",use:0.45,pkg:"16 oz jar",pkgCost:3.99,cat:"Canned & Jarred"}],
+   steps:["Warm drained beans in a small pan or microwave.","Scramble the egg.","Fill warm tortillas with beans, egg, and salsa."]},
+
+  {id:"b162",type:"Breakfast",name:"Honey Ricotta Banana Toast",budget:1,effort:1,prepTime:"5 min",tags:["Vegetarian","Mediterranean"],
+   desc:"Creamy ricotta, sliced banana, and honey on toast. A simple breakfast with a sweet bakery-style feel.",
+   ings:[{item:"Bread",qty:"2 slices",use:0.3,pkg:"20-slice loaf",pkgCost:2.99,cat:"Grains & Bread"},{item:"Ricotta cheese",qty:"¼ cup",use:0.65,pkg:"15 oz tub",pkgCost:3.49,cat:"Dairy & Eggs"},{item:"Banana",qty:"½",use:0.25,pkg:"Bunch (~5)",pkgCost:1.29,cat:"Produce"},{item:"Honey",qty:"1 tsp",use:0.25,pkg:"12 oz bottle",pkgCost:5.99,cat:"Pantry & Spices",owned:true}],
+   steps:["Toast bread until crisp.","Spread ricotta over the toast.","Top with banana slices and a drizzle of honey."]},
+
+  {id:"b163",type:"Breakfast",name:"Microwave Cheese & Egg Breakfast Sandwich",budget:1,effort:1,prepTime:"6 min",tags:["American"],
+   desc:"An egg cooked in a mug fits neatly on an English muffin with cheese. No frying pan required.",
+   ings:[{item:"English muffins",qty:"1",use:0.5,pkg:"6-count pack",pkgCost:2.99,cat:"Grains & Bread"},{item:"Eggs",qty:"1",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"American cheese",qty:"1 slice",use:0.25,pkg:"16-count pack",pkgCost:3.29,cat:"Dairy & Eggs"},{item:"Milk",qty:"1 tbsp",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"}],
+   steps:["Split and toast the English muffin.","Whisk egg and milk in a greased microwave-safe mug; microwave in 30-second bursts until set.","Slide egg onto the muffin and add cheese while hot."]},
+
+  {id:"b164",type:"Breakfast",name:"Peanut Butter Honey Oat Toast",budget:1,effort:1,prepTime:"4 min",tags:["Vegetarian","American"],
+   desc:"Toast topped with peanut butter, honey, and a sprinkle of dry oats for crunch.",
+   ings:[{item:"Bread",qty:"2 slices",use:0.3,pkg:"20-slice loaf",pkgCost:2.99,cat:"Grains & Bread"},{item:"Peanut butter",qty:"1 tbsp",use:0.35,pkg:"16 oz jar",pkgCost:4.49,cat:"Pantry & Spices"},{item:"Honey",qty:"1 tsp",use:0.25,pkg:"12 oz bottle",pkgCost:5.99,cat:"Pantry & Spices",owned:true},{item:"Rolled oats",qty:"1 tbsp",use:0.2,pkg:"42 oz canister",pkgCost:3.99,cat:"Grains & Bread"}],
+   steps:["Toast the bread.","Spread peanut butter over each slice.","Drizzle with honey and sprinkle with oats."]},
+
+  {id:"b165",type:"Breakfast",name:"Savory Cottage Cheese Egg Bowl",budget:1,effort:1,prepTime:"7 min",tags:["Vegetarian","American"],
+   desc:"Warm scrambled eggs served over cottage cheese with pepper and hot sauce. High-protein and very quick.",
+   ings:[{item:"Eggs",qty:"2",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Cottage cheese",qty:"½ cup",use:0.75,pkg:"16 oz tub",pkgCost:2.99,cat:"Dairy & Eggs"},{item:"Hot sauce",qty:"1 tsp",use:0.05,pkg:"5 oz bottle",pkgCost:1.99,cat:"Pantry & Spices"},{item:"Green onions",qty:"1 stalk",use:0.2,pkg:"1 bunch",pkgCost:0.99,cat:"Produce"}],
+   steps:["Scramble eggs until fully set.","Spoon cottage cheese into a bowl and top with the hot eggs.","Add hot sauce, sliced green onion, salt, and pepper."]},
+
+  {id:"b166",type:"Breakfast",name:"Berry Banana Breakfast Cup",budget:1,effort:1,prepTime:"3 min",tags:["Vegetarian","American"],
+   desc:"Fresh fruit with granola and a little honey, assembled in a cup for a grab-and-go breakfast.",
+   ings:[{item:"Banana",qty:"½",use:0.25,pkg:"Bunch (~5)",pkgCost:1.29,cat:"Produce"},{item:"Frozen mixed berries",qty:"½ cup",use:0.75,pkg:"12 oz bag",pkgCost:3.99,cat:"Produce"},{item:"Granola",qty:"¼ cup",use:0.55,pkg:"12 oz bag",pkgCost:5.99,cat:"Grains & Bread"},{item:"Vanilla yogurt",qty:"¼ cup",use:0.55,pkg:"32 oz tub",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Thaw berries briefly or use fresh fruit.","Layer yogurt, fruit, and granola in a cup.","Eat immediately so the granola stays crunchy."]},
+
+  {id:"b167",type:"Breakfast",name:"Breakfast Quesadilla with Ham",budget:1,effort:1,prepTime:"9 min",tags:["American","Mexican"],
+   desc:"A fast tortilla filled with ham, egg, and cheese. Crisp outside and melty in the middle.",
+   ings:[{item:"Flour tortillas",qty:"1",use:0.3,pkg:"10-count pack",pkgCost:2.99,cat:"Grains & Bread"},{item:"Deli ham",qty:"2 slices",use:0.85,pkg:"8 oz package",pkgCost:3.49,cat:"Meat & Fish"},{item:"Eggs",qty:"1",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Shredded cheddar cheese",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Scramble the egg.","Place ham, egg, and cheese on half of the tortilla.","Fold and toast in a skillet until golden on both sides and the cheese melts."]},
+
+  {id:"b168",type:"Breakfast",name:"Quick Apple Pie Oatmeal",budget:1,effort:1,prepTime:"6 min",tags:["Vegetarian","American"],
+   desc:"Microwave oats with apple, cinnamon, and brown sugar for a warm breakfast that tastes like apple pie.",
+   ings:[{item:"Rolled oats",qty:"½ cup",use:0.2,pkg:"42 oz canister",pkgCost:3.99,cat:"Grains & Bread"},{item:"Milk",qty:"¾ cup",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"},{item:"Apple",qty:"½",use:0.6,pkg:"3 lb bag",pkgCost:4.49,cat:"Produce"},{item:"Brown sugar",qty:"1 tsp",use:0.08,pkg:"2 lb bag",pkgCost:2.49,cat:"Pantry & Spices"},{item:"Ground cinnamon",qty:"pinch",use:0.03,pkg:"2.37 oz jar",pkgCost:2.49,cat:"Pantry & Spices",owned:true}],
+   steps:["Dice the apple into small pieces.","Combine oats, milk, apple, brown sugar, and cinnamon in a large bowl.","Microwave 2–3 minutes, stirring halfway, and let stand briefly."]},
+
+  {id:"b169",type:"Breakfast",name:"Cheesy Egg & Potato Mug",budget:1,effort:1,prepTime:"8 min",tags:["Vegetarian","American"],
+   desc:"A microwave breakfast bowl with potato cubes, egg, and cheese. Use leftover cooked potato to make it even faster.",
+   ings:[{item:"Russet potato",qty:"½ cooked potato",use:0.45,pkg:"5 lb bag",pkgCost:3.99,cat:"Produce"},{item:"Eggs",qty:"2",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Shredded cheddar cheese",qty:"2 tbsp",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Milk",qty:"1 tbsp",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"}],
+   steps:["Dice cooked potato and place in a large microwave-safe mug or bowl.","Whisk eggs with milk, pour over potato, and stir in cheese.","Microwave in 30-second bursts, stirring, until the egg is fully cooked."]},
+
+  {id:"b170",type:"Breakfast",name:"Peanut Butter Blueberry Toast",budget:1,effort:1,prepTime:"4 min",tags:["Vegetarian","American"],
+   desc:"Toast with peanut butter and juicy blueberries for a fast change from the usual banana topping.",
+   ings:[{item:"Bread",qty:"2 slices",use:0.3,pkg:"20-slice loaf",pkgCost:2.99,cat:"Grains & Bread"},{item:"Peanut butter",qty:"1 tbsp",use:0.35,pkg:"16 oz jar",pkgCost:4.49,cat:"Pantry & Spices"},{item:"Frozen mixed berries",qty:"¼ cup",use:0.75,pkg:"12 oz bag",pkgCost:3.99,cat:"Produce"},{item:"Honey",qty:"1 tsp",use:0.25,pkg:"12 oz bottle",pkgCost:5.99,cat:"Pantry & Spices",owned:true}],
+   steps:["Toast the bread.","Spread peanut butter on each slice.","Top with thawed blueberries and a little honey."]},
+
+  {id:"b171",type:"Breakfast",name:"Quick Breakfast Pesto Eggs",budget:1,effort:1,prepTime:"8 min",tags:["Vegetarian","Mediterranean"],
+   desc:"Eggs cooked with a spoonful of pesto and served on toast. Big flavor with only a few ingredients.",
+   ings:[{item:"Eggs",qty:"2",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Basil pesto",qty:"1 tbsp",use:0.55,pkg:"6.5 oz jar",pkgCost:3.49,cat:"Canned & Jarred"},{item:"Bread",qty:"1 slice",use:0.3,pkg:"20-slice loaf",pkgCost:2.99,cat:"Grains & Bread"},{item:"Grated Parmesan",qty:"1 tbsp",use:0.45,pkg:"5 oz tub",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Warm pesto in a nonstick skillet over medium-low heat.","Crack in eggs and cook to your liking, spooning pesto around them.","Serve over toast with Parmesan."]},
+
+  {id:"b172",type:"Breakfast",name:"Microwave Cinnamon Banana Oat Cake",budget:1,effort:1,prepTime:"5 min",tags:["Vegetarian","American"],
+   desc:"A soft banana-oat mug cake with cinnamon. A quick treat made from everyday breakfast ingredients.",
+   ings:[{item:"Banana",qty:"½",use:0.25,pkg:"Bunch (~5)",pkgCost:1.29,cat:"Produce"},{item:"Rolled oats",qty:"⅓ cup",use:0.2,pkg:"42 oz canister",pkgCost:3.99,cat:"Grains & Bread"},{item:"Eggs",qty:"1",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Ground cinnamon",qty:"pinch",use:0.03,pkg:"2.37 oz jar",pkgCost:2.49,cat:"Pantry & Spices",owned:true},{item:"Honey",qty:"1 tsp",use:0.25,pkg:"12 oz bottle",pkgCost:5.99,cat:"Pantry & Spices",owned:true}],
+   steps:["Mash banana in a microwave-safe mug.","Stir in oats, egg, cinnamon, and honey.","Microwave 60–90 seconds until the center is set; cool briefly before eating."]},
+
+  {id:"b173",type:"Breakfast",name:"Easy Breakfast Naan Melt",budget:1,effort:1,prepTime:"7 min",tags:["American"],
+   desc:"Mini naan topped with scrambled egg and cheese makes a soft, cheesy breakfast flatbread.",
+   ings:[{item:"Mini naan",qty:"1",use:0.87,pkg:"4-count pack",pkgCost:3.49,cat:"Grains & Bread"},{item:"Eggs",qty:"1",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Shredded cheddar cheese",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Green onions",qty:"1 stalk",use:0.2,pkg:"1 bunch",pkgCost:0.99,cat:"Produce"}],
+   steps:["Warm naan briefly in a toaster oven or skillet.","Scramble the egg.","Top naan with egg and cheese and heat until melted; finish with green onion."]},
+
+  {id:"b174",type:"Breakfast",name:"Pumpkin Spice Yogurt Oats",budget:1,effort:1,prepTime:"5 min",tags:["Vegetarian","American"],
+   desc:"Greek yogurt mixed with oats and cinnamon for a thick, no-cook breakfast with a cozy flavor.",
+   ings:[{item:"Greek yogurt",qty:"¾ cup",use:0.75,pkg:"32 oz tub",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Rolled oats",qty:"¼ cup",use:0.2,pkg:"42 oz canister",pkgCost:3.99,cat:"Grains & Bread"},{item:"Honey",qty:"1 tsp",use:0.25,pkg:"12 oz bottle",pkgCost:5.99,cat:"Pantry & Spices",owned:true},{item:"Ground cinnamon",qty:"pinch",use:0.03,pkg:"2.37 oz jar",pkgCost:2.49,cat:"Pantry & Spices",owned:true}],
+   steps:["Stir yogurt, oats, honey, and cinnamon together in a bowl.","Let stand 5 minutes so the oats soften.","Add a splash of milk if you prefer it thinner."]},
+
+  {id:"b175",type:"Breakfast",name:"Strawberry Cream Cheese Bagel",budget:1,effort:1,prepTime:"4 min",tags:["Vegetarian","American"],
+   desc:"A toasted bagel with cream cheese and sliced strawberries. A sweet, easy change from the usual toppings.",
+   ings:[{item:"Bagels",qty:"1",use:0.67,pkg:"6-pack",pkgCost:3.99,cat:"Grains & Bread"},{item:"Cream cheese",qty:"2 tbsp",use:0.44,pkg:"8 oz block",pkgCost:3.49,cat:"Dairy & Eggs"},{item:"Frozen strawberries",qty:"¼ cup",use:0.65,pkg:"16 oz bag",pkgCost:3.49,cat:"Produce"},{item:"Honey",qty:"1 tsp",use:0.25,pkg:"12 oz bottle",pkgCost:5.99,cat:"Pantry & Spices",owned:true}],
+   steps:["Toast the bagel.","Spread cream cheese over both halves.","Top with thawed or fresh sliced strawberries and a little honey."]},
+
+  {id:"b176",type:"Breakfast",name:"Peanut Butter & Jam Oatmeal",budget:1,effort:1,prepTime:"6 min",tags:["Vegetarian","American"],
+   desc:"Warm oats swirled with peanut butter and jam for a quick breakfast that tastes like a PB&J.",
+   ings:[{item:"Rolled oats",qty:"½ cup",use:0.2,pkg:"42 oz canister",pkgCost:3.99,cat:"Grains & Bread"},{item:"Milk",qty:"¾ cup",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"},{item:"Peanut butter",qty:"1 tbsp",use:0.35,pkg:"16 oz jar",pkgCost:4.49,cat:"Pantry & Spices"},{item:"Fruit jam",qty:"1 tbsp",use:0.2,pkg:"18 oz jar",pkgCost:3.49,cat:"Pantry & Spices"}],
+   steps:["Cook oats with milk in a microwave-safe bowl for 2–3 minutes, stirring halfway.","Swirl in peanut butter and jam.","Add a splash of milk if needed and serve warm."]},
+
+  {id:"b177",type:"Breakfast",name:"Ham & Cheese Omelet Wrap",budget:1,effort:2,prepTime:"10 min",tags:["American"],
+   desc:"A simple omelet with ham and cheddar rolled into a tortilla. Easy to hold and take to class.",
+   ings:[{item:"Eggs",qty:"2",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Deli ham",qty:"2 slices",use:0.85,pkg:"8 oz package",pkgCost:3.49,cat:"Meat & Fish"},{item:"Shredded cheddar cheese",qty:"2 tbsp",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Flour tortillas",qty:"1",use:0.3,pkg:"10-count pack",pkgCost:2.99,cat:"Grains & Bread"}],
+   steps:["Beat eggs and pour into a lightly buttered skillet.","Add chopped ham and cheddar; fold the omelet when nearly set.","Place in a warm tortilla and roll up."]},
+
+  {id:"b178",type:"Breakfast",name:"Berry Cottage Cheese Bowl",budget:1,effort:1,prepTime:"3 min",tags:["Vegetarian","American"],
+   desc:"Cottage cheese topped with berries and granola for a no-cook breakfast with plenty of texture.",
+   ings:[{item:"Cottage cheese",qty:"¾ cup",use:0.75,pkg:"16 oz tub",pkgCost:2.99,cat:"Dairy & Eggs"},{item:"Frozen mixed berries",qty:"½ cup",use:0.75,pkg:"12 oz bag",pkgCost:3.99,cat:"Produce"},{item:"Granola",qty:"2 tbsp",use:0.55,pkg:"12 oz bag",pkgCost:5.99,cat:"Grains & Bread"},{item:"Honey",qty:"1 tsp",use:0.25,pkg:"12 oz bottle",pkgCost:5.99,cat:"Pantry & Spices",owned:true}],
+   steps:["Spoon cottage cheese into a bowl.","Add thawed berries and granola.","Drizzle with honey."]},
+
+  {id:"b179",type:"Breakfast",name:"Apple Yogurt Smoothie",budget:1,effort:1,prepTime:"4 min",tags:["Vegetarian","American"],
+   desc:"A quick smoothie made with apple, yogurt, milk, and cinnamon. Blend until creamy and drink on the way out.",
+   ings:[{item:"Apple",qty:"½",use:0.6,pkg:"3 lb bag",pkgCost:4.49,cat:"Produce"},{item:"Greek yogurt",qty:"½ cup",use:0.75,pkg:"32 oz tub",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Milk",qty:"½ cup",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"},{item:"Ground cinnamon",qty:"pinch",use:0.03,pkg:"2.37 oz jar",pkgCost:2.49,cat:"Pantry & Spices",owned:true},{item:"Honey",qty:"1 tsp",use:0.25,pkg:"12 oz bottle",pkgCost:5.99,cat:"Pantry & Spices",owned:true}],
+   steps:["Core and chop the apple.","Blend apple, yogurt, milk, cinnamon, and honey until smooth.","Add ice or extra milk to adjust the texture."]},
+
+  {id:"b180",type:"Breakfast",name:"Ham & Cheddar Breakfast Omelet",budget:1,effort:1,prepTime:"9 min",tags:["American"],
+   desc:"A basic folded omelet with ham and cheddar. A fast hot breakfast using only one pan.",
+   ings:[{item:"Eggs",qty:"2",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Deli ham",qty:"2 slices",use:0.85,pkg:"8 oz package",pkgCost:3.49,cat:"Meat & Fish"},{item:"Shredded cheddar cheese",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Butter",qty:"1 tsp",use:0.2,pkg:"1 lb (4 sticks)",pkgCost:4.99,cat:"Dairy & Eggs"}],
+   steps:["Beat eggs with a pinch of salt and pepper.","Melt butter in a nonstick skillet and pour in eggs.","Add ham and cheddar, fold, and cook until the eggs are fully set."]},
+
+  {id:"b181",type:"Breakfast",name:"Cinnamon Sugar Waffle Bites",budget:1,effort:1,prepTime:"5 min",tags:["Vegetarian","American"],
+   desc:"Frozen waffles cut into dunkable pieces and tossed with cinnamon sugar. An easy breakfast or snack.",
+   ings:[{item:"Frozen waffles",qty:"2",use:0.6,pkg:"10-count box",pkgCost:2.99,cat:"Grains & Bread"},{item:"Butter",qty:"1 tsp",use:0.2,pkg:"1 lb (4 sticks)",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Brown sugar",qty:"1 tsp",use:0.08,pkg:"2 lb bag",pkgCost:2.49,cat:"Pantry & Spices"},{item:"Ground cinnamon",qty:"pinch",use:0.03,pkg:"2.37 oz jar",pkgCost:2.49,cat:"Pantry & Spices",owned:true}],
+   steps:["Toast waffles until crisp.","Cut into bite-sized squares.","Toss lightly with melted butter, cinnamon, and sugar."]},
+
+  {id:"b182",type:"Breakfast",name:"Avocado Tomato Breakfast English Muffin",budget:1,effort:1,prepTime:"8 min",tags:["Vegetarian","American"],
+   desc:"An English muffin topped with mashed avocado and tomato. A simple savory breakfast with no complicated cooking.",
+   ings:[{item:"English muffins",qty:"1",use:0.5,pkg:"6-count pack",pkgCost:2.99,cat:"Grains & Bread"},{item:"Avocado",qty:"½",use:1.0,pkg:"Each",pkgCost:1.29,cat:"Produce"},{item:"Tomato",qty:"½",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Lemon",qty:"¼",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"}],
+   steps:["Toast the English muffin.","Mash avocado with lemon juice, salt, and pepper.","Spread avocado over the muffin and top with chopped tomato."]},
+
   /* ══ LUNCH ══ */
   {id:"l1",type:"Lunch",name:"PB&J Sandwich",budget:1,effort:1,prepTime:"3 min",tags:["Vegan","Vegetarian","American"],
    desc:"Peanut butter and jam on soft bread. The original. Pairs well with an apple or chips. No explanation needed.",
@@ -1495,6 +1924,359 @@ export const MEALS =
          {item:"Soy sauce",qty:"1 tsp",use:.12,pkg:"10 oz bottle",pkgCost:2.49,cat:"Pantry & Spices",owned:true},
          {item:"Green onions",qty:"1 stalk",use:.10,pkg:"1 bunch",pkgCost:.99,cat:"Produce"}],
    steps:["Bring chicken broth to a light boil.","Beat eggs in a small cup.","Slowly pour eggs into the broth in a thin stream, stirring gently with a fork.","Add soy sauce and sliced green onion."]},
+
+
+
+  /* ══ ADDITIONAL LUNCHES ══ */
+  {id:"l103",type:"Lunch",name:"Pesto Chickpea Pita",budget:1,effort:1,prepTime:"8 min",tags:["Vegetarian","Mediterranean"],
+   desc:"Mashed chickpeas mixed with pesto and tucked into pita. A no-cook lunch that is cheap and surprisingly filling.",
+   ings:[{item:"Chickpeas",qty:"½ can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Basil pesto",qty:"1 tbsp",use:0.55,pkg:"6.5 oz jar",pkgCost:3.49,cat:"Canned & Jarred"},{item:"Mayonnaise",qty:"1 tsp",use:0.2,pkg:"15 oz jar",pkgCost:3.49,cat:"Pantry & Spices"},{item:"Pita bread",qty:"1",use:0.58,pkg:"6-count pack",pkgCost:3.49,cat:"Grains & Bread"},{item:"Baby spinach",qty:"handful",use:0.45,pkg:"5 oz bag",pkgCost:2.49,cat:"Produce"}],
+   steps:["Drain and rinse chickpeas, then mash roughly with a fork.","Mix with pesto and mayonnaise.","Stuff into pita with spinach."]},
+
+  {id:"l104",type:"Lunch",name:"BBQ Chickpea Sandwich",budget:1,effort:1,prepTime:"8 min",tags:["Vegetarian","American"],
+   desc:"Chickpeas tossed in barbecue sauce and piled onto toast or a bun. An easy meatless sandwich.",
+   ings:[{item:"Chickpeas",qty:"½ can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"BBQ sauce",qty:"2 tbsp",use:0.25,pkg:"18 oz bottle",pkgCost:2.49,cat:"Pantry & Spices"},{item:"Bread",qty:"2 slices",use:0.3,pkg:"20-slice loaf",pkgCost:2.99,cat:"Grains & Bread"},{item:"Coleslaw mix",qty:"¼ cup",use:0.55,pkg:"14 oz bag",pkgCost:1.99,cat:"Produce"}],
+   steps:["Drain and rinse chickpeas.","Mash lightly with a fork and stir in barbecue sauce.","Pile onto bread and add coleslaw for crunch."]},
+
+  {id:"l105",type:"Lunch",name:"Tuna Rice Bowl",budget:2,effort:1,prepTime:"7 min",tags:["American","Asian"],
+   desc:"Microwave rice topped with tuna, soy sauce, and cucumber. A quick pantry lunch with almost no cooking.",
+   ings:[{item:"Microwave rice pouch",qty:"1 pouch",use:1.49,pkg:"8.8 oz pouch",pkgCost:1.49,cat:"Grains & Bread"},{item:"Canned tuna",qty:"1 can",use:1.19,pkg:"5 oz can",pkgCost:1.19,cat:"Canned & Jarred"},{item:"Cucumber",qty:"¼",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Soy sauce",qty:"1 tbsp",use:0.15,pkg:"10 oz bottle",pkgCost:2.49,cat:"Pantry & Spices",owned:true},{item:"Mayonnaise",qty:"1 tbsp",use:0.2,pkg:"15 oz jar",pkgCost:3.49,cat:"Pantry & Spices"}],
+   steps:["Microwave rice according to the package.","Drain tuna and mix with mayonnaise and soy sauce.","Serve tuna over rice with chopped cucumber."]},
+
+  {id:"l106",type:"Lunch",name:"Chickpea Greek Salad Bowl",budget:1,effort:1,prepTime:"10 min",tags:["Vegetarian","Mediterranean"],
+   desc:"Chickpeas, cucumber, tomato, and feta tossed with lemon and olive oil. No stove required.",
+   ings:[{item:"Chickpeas",qty:"½ can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Cucumber",qty:"½",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Tomato",qty:"1",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Feta cheese",qty:"2 tbsp",use:0.55,pkg:"6 oz block",pkgCost:3.49,cat:"Dairy & Eggs"},{item:"Lemon",qty:"¼",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Olive oil",qty:"1 tsp",use:0.1,pkg:"33.8 oz bottle",pkgCost:7.99,cat:"Pantry & Spices",owned:true}],
+   steps:["Drain and rinse chickpeas.","Chop cucumber and tomato.","Toss everything with lemon juice, olive oil, salt, and pepper; top with feta."]},
+
+  {id:"l107",type:"Lunch",name:"Spinach Pesto Flatbread",budget:1,effort:1,prepTime:"8 min",tags:["Vegetarian","Italian"],
+   desc:"Naan or flatbread topped with pesto, spinach, and mozzarella. A quick personal pizza-style lunch.",
+   ings:[{item:"Mini naan",qty:"1",use:0.87,pkg:"4-count pack",pkgCost:3.49,cat:"Grains & Bread"},{item:"Basil pesto",qty:"1 tbsp",use:0.55,pkg:"6.5 oz jar",pkgCost:3.49,cat:"Canned & Jarred"},{item:"Baby spinach",qty:"handful",use:0.45,pkg:"5 oz bag",pkgCost:2.49,cat:"Produce"},{item:"Shredded mozzarella",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Spread pesto over the naan.","Add spinach and mozzarella.","Toast in a toaster oven or covered skillet until warmed and the cheese melts."]},
+
+  {id:"l108",type:"Lunch",name:"Caprese Pita Pocket",budget:1,effort:1,prepTime:"7 min",tags:["Vegetarian","Mediterranean"],
+   desc:"Pita stuffed with tomato, mozzarella, and pesto for a simple caprese-inspired lunch.",
+   ings:[{item:"Pita bread",qty:"1",use:0.58,pkg:"6-count pack",pkgCost:3.49,cat:"Grains & Bread"},{item:"Tomato",qty:"½",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Shredded mozzarella",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Basil pesto",qty:"1 tbsp",use:0.55,pkg:"6.5 oz jar",pkgCost:3.49,cat:"Canned & Jarred"}],
+   steps:["Slice tomato and warm the pita slightly.","Spread pesto inside the pita.","Fill with tomato and mozzarella; season with salt and pepper."]},
+
+  {id:"l109",type:"Lunch",name:"Rotisserie Chicken Pesto Wrap",budget:2,effort:1,prepTime:"7 min",tags:["American","Italian"],
+   desc:"Shredded rotisserie chicken, pesto, and spinach wrapped in a tortilla. No raw chicken or complicated prep.",
+   ings:[{item:"Rotisserie chicken (shredded)",qty:"½ cup",use:2.25,pkg:"1 whole chicken",pkgCost:7.99,cat:"Meat & Fish"},{item:"Basil pesto",qty:"1 tbsp",use:0.55,pkg:"6.5 oz jar",pkgCost:3.49,cat:"Canned & Jarred"},{item:"Flour tortillas",qty:"1",use:0.3,pkg:"10-count pack",pkgCost:2.99,cat:"Grains & Bread"},{item:"Baby spinach",qty:"handful",use:0.45,pkg:"5 oz bag",pkgCost:2.49,cat:"Produce"},{item:"Shredded mozzarella",qty:"2 tbsp",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Mix shredded chicken with pesto.","Add spinach and mozzarella to a tortilla.","Add chicken, roll tightly, and eat cold or toast in a skillet."]},
+
+  {id:"l110",type:"Lunch",name:"Turkey Cranberry Wrap",budget:1,effort:1,prepTime:"6 min",tags:["American"],
+   desc:"A deli-style wrap with turkey, cream cheese, and a little cranberry-like jam. Great for using sandwich ingredients.",
+   ings:[{item:"Flour tortillas",qty:"1",use:0.3,pkg:"10-count pack",pkgCost:2.99,cat:"Grains & Bread"},{item:"Deli turkey",qty:"3 slices",use:1.0,pkg:"8 oz package",pkgCost:3.49,cat:"Meat & Fish"},{item:"Cream cheese",qty:"1 tbsp",use:0.44,pkg:"8 oz block",pkgCost:3.49,cat:"Dairy & Eggs"},{item:"Fruit jam",qty:"1 tsp",use:0.2,pkg:"18 oz jar",pkgCost:3.49,cat:"Pantry & Spices"},{item:"Baby spinach",qty:"handful",use:0.45,pkg:"5 oz bag",pkgCost:2.49,cat:"Produce"}],
+   steps:["Spread cream cheese and jam across the tortilla.","Layer turkey and spinach down the middle.","Fold in the sides and roll tightly."]},
+
+  {id:"l111",type:"Lunch",name:"Roast-Style Turkey & Apple Sandwich",budget:1,effort:1,prepTime:"5 min",tags:["American"],
+   desc:"Turkey, crisp apple, and cheddar on bread with mustard. Sweet, crunchy, and easy to pack.",
+   ings:[{item:"Bread",qty:"2 slices",use:0.3,pkg:"20-slice loaf",pkgCost:2.99,cat:"Grains & Bread"},{item:"Deli turkey",qty:"3 slices",use:1.0,pkg:"8 oz package",pkgCost:3.49,cat:"Meat & Fish"},{item:"Shredded cheddar cheese",qty:"1 slice",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Apple",qty:"¼",use:0.6,pkg:"3 lb bag",pkgCost:4.49,cat:"Produce"},{item:"Dijon or yellow mustard",qty:"1 tsp",use:0.08,pkg:"12 oz bottle",pkgCost:1.99,cat:"Pantry & Spices"}],
+   steps:["Spread mustard on the bread.","Layer turkey, cheddar, and thin apple slices.","Close the sandwich and slice in half."]},
+
+  {id:"l112",type:"Lunch",name:"Buffalo Chickpea Wrap",budget:1,effort:1,prepTime:"8 min",tags:["Vegetarian","American"],
+   desc:"Chickpeas tossed with hot sauce and creamy dressing, wrapped with crunchy coleslaw.",
+   ings:[{item:"Chickpeas",qty:"½ can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Hot sauce",qty:"1 tbsp",use:0.05,pkg:"5 oz bottle",pkgCost:1.99,cat:"Pantry & Spices"},{item:"Mayonnaise",qty:"1 tbsp",use:0.2,pkg:"15 oz jar",pkgCost:3.49,cat:"Pantry & Spices"},{item:"Coleslaw mix",qty:"¼ cup",use:0.55,pkg:"14 oz bag",pkgCost:1.99,cat:"Produce"},{item:"Flour tortillas",qty:"1",use:0.3,pkg:"10-count pack",pkgCost:2.99,cat:"Grains & Bread"}],
+   steps:["Drain and rinse chickpeas; mash lightly.","Stir in hot sauce and mayonnaise.","Spoon into a tortilla with coleslaw and roll up."]},
+
+  {id:"l113",type:"Lunch",name:"Chicken Parmesan Sandwich",budget:2,effort:1,prepTime:"10 min",tags:["Italian","American"],
+   desc:"A toasted roll with marinara, mozzarella, and ready-cooked chicken. A lazy version of chicken parmesan.",
+   ings:[{item:"Bread",qty:"1 roll",use:0.3,pkg:"20-slice loaf",pkgCost:2.99,cat:"Grains & Bread"},{item:"Rotisserie chicken (shredded)",qty:"½ cup",use:2.25,pkg:"1 whole chicken",pkgCost:7.99,cat:"Meat & Fish"},{item:"Marinara sauce",qty:"2 tbsp",use:0.65,pkg:"24 oz jar",pkgCost:2.49,cat:"Canned & Jarred"},{item:"Shredded mozzarella",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Split the roll and add shredded chicken.","Spoon marinara over the chicken and top with mozzarella.","Toast in a toaster oven or covered skillet until hot and the cheese melts."]},
+
+  {id:"l114",type:"Lunch",name:"Black Bean Tostadas",budget:1,effort:1,prepTime:"8 min",tags:["Vegetarian","Mexican"],
+   desc:"Crunchy tortillas topped with warm black beans, salsa, and cheese. A cheap lunch made from pantry staples.",
+   ings:[{item:"Corn tortillas",qty:"2",use:0.2,pkg:"30-count pack",pkgCost:2.99,cat:"Grains & Bread"},{item:"Black beans",qty:"½ can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Salsa",qty:"2 tbsp",use:0.45,pkg:"16 oz jar",pkgCost:3.99,cat:"Canned & Jarred"},{item:"Shredded cheddar cheese",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Sour cream",qty:"1 tbsp",use:0.25,pkg:"16 oz tub",pkgCost:2.49,cat:"Dairy & Eggs"}],
+   steps:["Toast tortillas in a dry skillet until crisp.","Warm drained black beans with a splash of water and mash slightly.","Spread beans on tortillas and add salsa, cheese, and sour cream."]},
+
+  {id:"l115",type:"Lunch",name:"Rotisserie Chicken Avocado Bowl",budget:3,effort:1,prepTime:"8 min",tags:["American"],
+   desc:"Microwave rice with rotisserie chicken and avocado. Add salsa or hot sauce for extra flavor.",
+   ings:[{item:"Microwave rice pouch",qty:"1 pouch",use:1.49,pkg:"8.8 oz pouch",pkgCost:1.49,cat:"Grains & Bread"},{item:"Rotisserie chicken (shredded)",qty:"½ cup",use:2.25,pkg:"1 whole chicken",pkgCost:7.99,cat:"Meat & Fish"},{item:"Avocado",qty:"½",use:1.0,pkg:"Each",pkgCost:1.29,cat:"Produce"},{item:"Lime",qty:"¼",use:0.3,pkg:"Each",pkgCost:0.59,cat:"Produce"}],
+   steps:["Heat rice according to package directions.","Top with shredded chicken and diced avocado.","Squeeze lime over the bowl and season with salt and pepper."]},
+
+  {id:"l116",type:"Lunch",name:"Mediterranean Couscous Bowl",budget:1,effort:1,prepTime:"10 min",tags:["Vegetarian","Mediterranean"],
+   desc:"Fast-cooking couscous with chickpeas, tomato, cucumber, and feta. Great warm or cold.",
+   ings:[{item:"Couscous",qty:"½ cup",use:0.55,pkg:"10 oz box",pkgCost:2.49,cat:"Grains & Bread"},{item:"Chickpeas",qty:"¼ can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Tomato",qty:"½",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Cucumber",qty:"¼",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Feta cheese",qty:"2 tbsp",use:0.55,pkg:"6 oz block",pkgCost:3.49,cat:"Dairy & Eggs"}],
+   steps:["Prepare couscous with boiling water according to the package.","Drain chickpeas and chop tomato and cucumber.","Fluff couscous and stir in vegetables, chickpeas, and feta with lemon and olive oil."]},
+
+  {id:"l117",type:"Lunch",name:"Canned Salmon Rice Bowl",budget:2,effort:1,prepTime:"8 min",tags:["American","Asian"],
+   desc:"Canned salmon over microwave rice with a quick soy-mayo sauce. An easy way to make a filling lunch.",
+   ings:[{item:"Microwave rice pouch",qty:"1 pouch",use:1.49,pkg:"8.8 oz pouch",pkgCost:1.49,cat:"Grains & Bread"},{item:"Canned salmon",qty:"½ can",use:1.75,pkg:"6 oz can",pkgCost:3.49,cat:"Canned & Jarred"},{item:"Mayonnaise",qty:"1 tbsp",use:0.2,pkg:"15 oz jar",pkgCost:3.49,cat:"Pantry & Spices"},{item:"Soy sauce",qty:"1 tsp",use:0.15,pkg:"10 oz bottle",pkgCost:2.49,cat:"Pantry & Spices",owned:true},{item:"Cucumber",qty:"¼",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"}],
+   steps:["Heat rice according to the package.","Drain salmon and mix with mayonnaise and soy sauce.","Serve over rice with chopped cucumber."]},
+
+  {id:"l118",type:"Lunch",name:"Tomato Couscous Cup",budget:1,effort:1,prepTime:"7 min",tags:["Vegetarian","Mediterranean"],
+   desc:"Couscous made with broth and topped with canned tomatoes and Parmesan. A one-bowl lunch.",
+   ings:[{item:"Couscous",qty:"½ cup",use:0.55,pkg:"10 oz box",pkgCost:2.49,cat:"Grains & Bread"},{item:"Vegetable broth",qty:"½ cup",use:0.25,pkg:"32 oz carton",pkgCost:2.49,cat:"Canned & Jarred"},{item:"Diced tomatoes",qty:"¼ can",use:0.99,pkg:"14.5 oz can",pkgCost:0.99,cat:"Canned & Jarred"},{item:"Grated Parmesan",qty:"2 tbsp",use:0.45,pkg:"5 oz tub",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Pour hot broth over couscous, cover, and let stand 5 minutes.","Fluff with a fork and stir in drained diced tomatoes.","Top with Parmesan, pepper, and a little olive oil."]},
+
+  {id:"l119",type:"Lunch",name:"Chicken Ranch Pasta Cup",budget:2,effort:1,prepTime:"10 min",tags:["American"],
+   desc:"A quick pasta bowl with rotisserie chicken, ranch-style creamy dressing, and cheese.",
+   ings:[{item:"Pasta",qty:"2 oz",use:0.5,pkg:"1 lb box",pkgCost:1.99,cat:"Grains & Bread"},{item:"Rotisserie chicken (shredded)",qty:"⅓ cup",use:2.25,pkg:"1 whole chicken",pkgCost:7.99,cat:"Meat & Fish"},{item:"Mayonnaise",qty:"1 tbsp",use:0.2,pkg:"15 oz jar",pkgCost:3.49,cat:"Pantry & Spices"},{item:"Milk",qty:"1 tbsp",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"},{item:"Shredded cheddar cheese",qty:"2 tbsp",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Cook pasta according to package directions and drain.","Stir mayonnaise and milk together to make a quick creamy dressing.","Toss pasta with chicken, dressing, and cheddar."]},
+
+  {id:"l120",type:"Lunch",name:"Loaded Broccoli Baked Potato",budget:1,effort:1,prepTime:"12 min",tags:["Vegetarian","American"],
+   desc:"A microwave baked potato stuffed with broccoli and cheddar. Cheap, hearty, and requires only one bowl.",
+   ings:[{item:"Russet potato",qty:"1 large",use:0.45,pkg:"5 lb bag",pkgCost:3.99,cat:"Produce"},{item:"Frozen broccoli",qty:"½ cup",use:0.65,pkg:"12 oz bag",pkgCost:1.99,cat:"Produce"},{item:"Shredded cheddar cheese",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Sour cream",qty:"1 tbsp",use:0.25,pkg:"16 oz tub",pkgCost:2.49,cat:"Dairy & Eggs"}],
+   steps:["Pierce potato all over with a fork and microwave 5–8 minutes, turning once, until tender.","Microwave broccoli until hot.","Split potato and top with broccoli, cheddar, and sour cream."]},
+
+  {id:"l121",type:"Lunch",name:"Pizza Bagel Lunch",budget:1,effort:1,prepTime:"8 min",tags:["Italian","American"],
+   desc:"A bagel half topped with marinara, mozzarella, and pepperoni. A fast personal pizza with pantry ingredients.",
+   ings:[{item:"Bagels",qty:"1",use:0.67,pkg:"6-pack",pkgCost:3.99,cat:"Grains & Bread"},{item:"Marinara sauce",qty:"2 tbsp",use:0.65,pkg:"24 oz jar",pkgCost:2.49,cat:"Canned & Jarred"},{item:"Shredded mozzarella",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Pepperoni",qty:"6 slices",use:0.5,pkg:"6 oz package",pkgCost:2.99,cat:"Meat & Fish"}],
+   steps:["Split the bagel and place cut-side up.","Spread with marinara and add mozzarella and pepperoni.","Toast or broil until the cheese melts."]},
+
+  {id:"l122",type:"Lunch",name:"Hummus Avocado Sandwich",budget:1,effort:1,prepTime:"6 min",tags:["Vegan","Vegetarian","Mediterranean"],
+   desc:"Creamy hummus and avocado with cucumber on toasted bread. No stove, no complicated ingredients.",
+   ings:[{item:"Bread",qty:"2 slices",use:0.3,pkg:"20-slice loaf",pkgCost:2.99,cat:"Grains & Bread"},{item:"Hummus",qty:"2 tbsp",use:0.55,pkg:"10 oz tub",pkgCost:3.49,cat:"Canned & Jarred"},{item:"Avocado",qty:"½",use:1.0,pkg:"Each",pkgCost:1.29,cat:"Produce"},{item:"Cucumber",qty:"¼",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"}],
+   steps:["Mash avocado with a squeeze of lemon, salt, and pepper.","Spread hummus on bread and add avocado.","Top with cucumber slices and close the sandwich."]},
+
+  {id:"l123",type:"Lunch",name:"Tuna Cucumber Crunch Boats",budget:1,effort:1,prepTime:"7 min",tags:["American"],
+   desc:"Tuna salad served in cucumber halves with crackers on the side. A refreshing no-cook lunch.",
+   ings:[{item:"Canned tuna",qty:"1 can",use:1.19,pkg:"5 oz can",pkgCost:1.19,cat:"Canned & Jarred"},{item:"Mayonnaise",qty:"1 tbsp",use:0.2,pkg:"15 oz jar",pkgCost:3.49,cat:"Pantry & Spices"},{item:"Cucumber",qty:"1",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Crackers",qty:"1 handful",use:0.45,pkg:"13 oz box",pkgCost:3.49,cat:"Grains & Bread"}],
+   steps:["Drain tuna and mix with mayonnaise, salt, and pepper.","Halve the cucumber lengthwise and scoop out the seeds.","Fill cucumber halves with tuna salad and serve with crackers."]},
+
+  {id:"l124",type:"Lunch",name:"Egg Pesto Sandwich",budget:1,effort:1,prepTime:"8 min",tags:["Vegetarian","Italian"],
+   desc:"A fried egg with pesto and cheese on toasted bread. Easy, savory, and satisfying.",
+   ings:[{item:"Bread",qty:"2 slices",use:0.3,pkg:"20-slice loaf",pkgCost:2.99,cat:"Grains & Bread"},{item:"Eggs",qty:"1",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Basil pesto",qty:"1 tbsp",use:0.55,pkg:"6.5 oz jar",pkgCost:3.49,cat:"Canned & Jarred"},{item:"Shredded mozzarella",qty:"2 tbsp",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Toast bread.","Fry the egg and spread pesto over one slice of toast.","Add egg and mozzarella; close the sandwich while hot."]},
+
+  {id:"l125",type:"Lunch",name:"Greek Pita Pocket",budget:1,effort:1,prepTime:"7 min",tags:["Vegetarian","Mediterranean"],
+   desc:"Pita stuffed with hummus, cucumber, tomato, and feta. A simple lunch with fresh ingredients.",
+   ings:[{item:"Pita bread",qty:"1",use:0.58,pkg:"6-count pack",pkgCost:3.49,cat:"Grains & Bread"},{item:"Cucumber",qty:"¼",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Tomato",qty:"½",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Feta cheese",qty:"2 tbsp",use:0.55,pkg:"6 oz block",pkgCost:3.49,cat:"Dairy & Eggs"},{item:"Chickpeas",qty:"¼ can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"}],
+   steps:["Drain chickpeas and chop cucumber and tomato.","Spread hummus inside the pita.","Add chickpeas, vegetables, and feta."]},
+
+  {id:"l126",type:"Lunch",name:"Chicken Tortilla Roll-Up",budget:2,effort:1,prepTime:"6 min",tags:["American","Mexican"],
+   desc:"Rotisserie chicken, cheese, and salsa rolled into a tortilla. Easy to eat cold or warm.",
+   ings:[{item:"Flour tortillas",qty:"1",use:0.3,pkg:"10-count pack",pkgCost:2.99,cat:"Grains & Bread"},{item:"Rotisserie chicken (shredded)",qty:"½ cup",use:2.25,pkg:"1 whole chicken",pkgCost:7.99,cat:"Meat & Fish"},{item:"Shredded cheddar cheese",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Salsa",qty:"1 tbsp",use:0.45,pkg:"16 oz jar",pkgCost:3.99,cat:"Canned & Jarred"}],
+   steps:["Spread salsa over the tortilla.","Add chicken and cheese.","Roll tightly and eat cold, or toast in a skillet until the cheese melts."]},
+
+  {id:"l127",type:"Lunch",name:"Sweet Chili Chicken Wrap",budget:2,effort:1,prepTime:"7 min",tags:["Asian"],
+   desc:"Ready-cooked chicken tossed with sweet chili sauce and crunchy coleslaw in a tortilla.",
+   ings:[{item:"Rotisserie chicken (shredded)",qty:"½ cup",use:2.25,pkg:"1 whole chicken",pkgCost:7.99,cat:"Meat & Fish"},{item:"Teriyaki sauce",qty:"1 tbsp",use:0.25,pkg:"12 oz bottle",pkgCost:2.99,cat:"Pantry & Spices"},{item:"Coleslaw mix",qty:"¼ cup",use:0.55,pkg:"14 oz bag",pkgCost:1.99,cat:"Produce"},{item:"Flour tortillas",qty:"1",use:0.3,pkg:"10-count pack",pkgCost:2.99,cat:"Grains & Bread"},{item:"Mayonnaise",qty:"1 tsp",use:0.2,pkg:"15 oz jar",pkgCost:3.49,cat:"Pantry & Spices"}],
+   steps:["Toss chicken with teriyaki or sweet chili sauce.","Add coleslaw and a little mayonnaise to the tortilla.","Add chicken and roll tightly."]},
+
+  {id:"l128",type:"Lunch",name:"Chickpea Tomato Toast",budget:1,effort:1,prepTime:"6 min",tags:["Vegan","Vegetarian","Mediterranean"],
+   desc:"Mashed chickpeas with tomato, lemon, and olive oil spooned over toast. A quick pantry-friendly lunch.",
+   ings:[{item:"Chickpeas",qty:"½ can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Bread",qty:"2 slices",use:0.3,pkg:"20-slice loaf",pkgCost:2.99,cat:"Grains & Bread"},{item:"Tomato",qty:"½",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Lemon",qty:"¼",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Olive oil",qty:"1 tsp",use:0.1,pkg:"33.8 oz bottle",pkgCost:7.99,cat:"Pantry & Spices",owned:true}],
+   steps:["Toast the bread.","Mash chickpeas with lemon juice, olive oil, salt, and pepper.","Fold in chopped tomato and spoon over toast."]},
+
+  {id:"l129",type:"Lunch",name:"Spinach Cheese Melt",budget:1,effort:1,prepTime:"8 min",tags:["Vegetarian","American"],
+   desc:"A grilled cheese upgrade with spinach tucked inside. Use frozen spinach to make prep even easier.",
+   ings:[{item:"Bread",qty:"2 slices",use:0.3,pkg:"20-slice loaf",pkgCost:2.99,cat:"Grains & Bread"},{item:"Shredded cheddar cheese",qty:"2 slices",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Baby spinach",qty:"½ cup",use:0.45,pkg:"5 oz bag",pkgCost:2.49,cat:"Produce"},{item:"Butter",qty:"1 tsp",use:0.2,pkg:"1 lb (4 sticks)",pkgCost:4.99,cat:"Dairy & Eggs"}],
+   steps:["Wilt spinach in a pan or microwave and squeeze out excess moisture.","Layer spinach and cheese between bread.","Butter the outside and toast in a skillet until golden and melted."]},
+
+  {id:"l130",type:"Lunch",name:"Hummus Cucumber Pita",budget:1,effort:1,prepTime:"6 min",tags:["Vegan","Vegetarian","Mediterranean"],
+   desc:"Hummus tucked into pita with cucumber and carrots. An easy no-cook plant-based lunch.",
+   ings:[{item:"Pita bread",qty:"1",use:0.58,pkg:"6-count pack",pkgCost:3.49,cat:"Grains & Bread"},{item:"Hummus",qty:"2 tbsp",use:0.55,pkg:"10 oz tub",pkgCost:3.49,cat:"Canned & Jarred"},{item:"Cucumber",qty:"¼",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Baby carrots",qty:"¼ cup",use:0.25,pkg:"1 lb bag",pkgCost:1.49,cat:"Produce"}],
+   steps:["Spread hummus inside the pita.","Add thin cucumber slices and shredded carrot.","Season with lemon juice, salt, and pepper, then serve."]},
+
+  {id:"l131",type:"Lunch",name:"Veggie Couscous Salad",budget:1,effort:1,prepTime:"10 min",tags:["Vegan","Vegetarian","Mediterranean"],
+   desc:"A cold lunch salad of couscous, chickpeas, cucumber, and lemon. Make it ahead for an easy packed lunch.",
+   ings:[{item:"Couscous",qty:"½ cup",use:0.55,pkg:"10 oz box",pkgCost:2.49,cat:"Grains & Bread"},{item:"Chickpeas",qty:"¼ can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Cucumber",qty:"¼",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Lemon",qty:"¼",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Olive oil",qty:"1 tsp",use:0.1,pkg:"33.8 oz bottle",pkgCost:7.99,cat:"Pantry & Spices",owned:true}],
+   steps:["Prepare couscous with boiling water and let cool slightly.","Drain chickpeas and chop cucumber.","Mix everything with lemon juice, olive oil, salt, and pepper."]},
+
+  {id:"l132",type:"Lunch",name:"BBQ Bean Baked Potato",budget:1,effort:1,prepTime:"12 min",tags:["Vegetarian","American"],
+   desc:"A microwave potato topped with warm barbecue beans. Very filling and made from inexpensive pantry basics.",
+   ings:[{item:"Russet potato",qty:"1 large",use:0.45,pkg:"5 lb bag",pkgCost:3.99,cat:"Produce"},{item:"Black beans",qty:"½ can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"BBQ sauce",qty:"1 tbsp",use:0.25,pkg:"18 oz bottle",pkgCost:2.49,cat:"Pantry & Spices"},{item:"Shredded cheddar cheese",qty:"2 tbsp",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Pierce potato and microwave 5–8 minutes until soft.","Heat drained beans with barbecue sauce.","Split potato and pile beans on top; add cheese if desired."]},
+
+  {id:"l133",type:"Lunch",name:"Pesto White Bean Toast",budget:1,effort:1,prepTime:"6 min",tags:["Vegetarian","Italian"],
+   desc:"Creamy white beans mashed with pesto and spread over toast. A fast, inexpensive alternative to a sandwich.",
+   ings:[{item:"Cannellini beans",qty:"½ can",use:1.09,pkg:"15 oz can",pkgCost:1.09,cat:"Canned & Jarred"},{item:"Basil pesto",qty:"1 tbsp",use:0.55,pkg:"6.5 oz jar",pkgCost:3.49,cat:"Canned & Jarred"},{item:"Bread",qty:"2 slices",use:0.3,pkg:"20-slice loaf",pkgCost:2.99,cat:"Grains & Bread"},{item:"Lemon",qty:"¼",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"}],
+   steps:["Drain and rinse beans, then mash with pesto and lemon juice.","Toast bread until crisp.","Spread bean mixture over toast and season with pepper."]},
+
+  {id:"l134",type:"Lunch",name:"Cucumber Cream Cheese Bagel",budget:1,effort:1,prepTime:"5 min",tags:["Vegetarian","American"],
+   desc:"A toasted bagel with cream cheese and crisp cucumber. A very easy lunch for days with no time.",
+   ings:[{item:"Bagels",qty:"1",use:0.67,pkg:"6-pack",pkgCost:3.99,cat:"Grains & Bread"},{item:"Cream cheese",qty:"2 tbsp",use:0.44,pkg:"8 oz block",pkgCost:3.49,cat:"Dairy & Eggs"},{item:"Cucumber",qty:"¼",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Dried dill",qty:"pinch",use:0.03,pkg:"0.5 oz jar",pkgCost:2.49,cat:"Pantry & Spices",owned:true}],
+   steps:["Toast the bagel.","Spread cream cheese over both halves.","Top with thin cucumber slices, salt, pepper, and dill."]},
+
+  {id:"l135",type:"Lunch",name:"Turkey Cheddar Apple Wrap",budget:1,effort:1,prepTime:"6 min",tags:["American"],
+   desc:"Turkey, cheddar, and apple rolled in a tortilla with a little mustard. A crunchy sweet-and-savory lunch.",
+   ings:[{item:"Flour tortillas",qty:"1",use:0.3,pkg:"10-count pack",pkgCost:2.99,cat:"Grains & Bread"},{item:"Deli turkey",qty:"3 slices",use:1.0,pkg:"8 oz package",pkgCost:3.49,cat:"Meat & Fish"},{item:"Shredded cheddar cheese",qty:"1 slice",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Apple",qty:"¼",use:0.6,pkg:"3 lb bag",pkgCost:4.49,cat:"Produce"},{item:"Dijon or yellow mustard",qty:"1 tsp",use:0.08,pkg:"12 oz bottle",pkgCost:1.99,cat:"Pantry & Spices"}],
+   steps:["Spread mustard over the tortilla.","Layer turkey, cheddar, and thin apple slices.","Roll tightly and slice in half."]},
+
+  {id:"l136",type:"Lunch",name:"Chicken Caesar Naan",budget:2,effort:1,prepTime:"8 min",tags:["American","Mediterranean"],
+   desc:"Mini naan topped with rotisserie chicken, Caesar-style dressing, and Parmesan. A fast flatbread lunch.",
+   ings:[{item:"Mini naan",qty:"1",use:0.87,pkg:"4-count pack",pkgCost:3.49,cat:"Grains & Bread"},{item:"Rotisserie chicken (shredded)",qty:"½ cup",use:2.25,pkg:"1 whole chicken",pkgCost:7.99,cat:"Meat & Fish"},{item:"Mayonnaise",qty:"1 tbsp",use:0.2,pkg:"15 oz jar",pkgCost:3.49,cat:"Pantry & Spices"},{item:"Grated Parmesan",qty:"2 tbsp",use:0.45,pkg:"5 oz tub",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Baby spinach",qty:"handful",use:0.45,pkg:"5 oz bag",pkgCost:2.49,cat:"Produce"}],
+   steps:["Mix mayonnaise with lemon juice, garlic powder, and pepper for a quick dressing.","Spread over naan and add chicken and spinach.","Top with Parmesan and warm briefly in a toaster oven or skillet."]},
+
+  {id:"l137",type:"Lunch",name:"Microwave Black Bean Rice Cup",budget:2,effort:1,prepTime:"6 min",tags:["Vegan","Vegetarian","Mexican"],
+   desc:"Microwave rice mixed with black beans, salsa, and lime. A no-fuss lunch from shelf-stable ingredients.",
+   ings:[{item:"Microwave rice pouch",qty:"1 pouch",use:1.49,pkg:"8.8 oz pouch",pkgCost:1.49,cat:"Grains & Bread"},{item:"Black beans",qty:"½ can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Salsa",qty:"2 tbsp",use:0.45,pkg:"16 oz jar",pkgCost:3.99,cat:"Canned & Jarred"},{item:"Lime",qty:"¼",use:0.3,pkg:"Each",pkgCost:0.59,cat:"Produce"}],
+   steps:["Heat rice according to its package.","Drain and rinse beans, then microwave until hot.","Mix with rice, salsa, and lime juice."]},
+
+  {id:"l138",type:"Lunch",name:"Creamy Tomato White Bean Bowl",budget:1,effort:1,prepTime:"8 min",tags:["Vegetarian","Italian"],
+   desc:"White beans warmed with marinara and Parmesan for a quick soup-like lunch. Serve with toast.",
+   ings:[{item:"Cannellini beans",qty:"½ can",use:1.09,pkg:"15 oz can",pkgCost:1.09,cat:"Canned & Jarred"},{item:"Marinara sauce",qty:"¼ cup",use:0.65,pkg:"24 oz jar",pkgCost:2.49,cat:"Canned & Jarred"},{item:"Grated Parmesan",qty:"2 tbsp",use:0.45,pkg:"5 oz tub",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Bread",qty:"1 slice",use:0.3,pkg:"20-slice loaf",pkgCost:2.99,cat:"Grains & Bread"}],
+   steps:["Drain and rinse beans.","Warm beans with marinara in a small pot or microwave-safe bowl.","Top with Parmesan and serve with toast."]},
+
+  {id:"l139",type:"Lunch",name:"Ham & Swiss-Style Pita Melt",budget:1,effort:1,prepTime:"8 min",tags:["American"],
+   desc:"A pita stuffed with ham and cheese, then toasted until the outside is crisp and the middle is melty.",
+   ings:[{item:"Pita bread",qty:"1",use:0.58,pkg:"6-count pack",pkgCost:3.49,cat:"Grains & Bread"},{item:"Deli ham",qty:"2 slices",use:0.85,pkg:"8 oz package",pkgCost:3.49,cat:"Meat & Fish"},{item:"Shredded cheddar cheese",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Dijon or yellow mustard",qty:"1 tsp",use:0.08,pkg:"12 oz bottle",pkgCost:1.99,cat:"Pantry & Spices"}],
+   steps:["Cut a pocket into the pita.","Spread mustard inside and add ham and cheese.","Toast in a skillet or toaster oven until warmed through and melty."]},
+
+  {id:"l140",type:"Lunch",name:"Tuna Pesto Pasta Salad",budget:1,effort:2,prepTime:"12 min",tags:["Italian"],
+   desc:"Cold pasta tossed with tuna and pesto for a simple meal-prep lunch. It tastes good warm or chilled.",
+   ings:[{item:"Pasta",qty:"2 oz",use:0.5,pkg:"1 lb box",pkgCost:1.99,cat:"Grains & Bread"},{item:"Canned tuna",qty:"½ can",use:1.19,pkg:"5 oz can",pkgCost:1.19,cat:"Canned & Jarred"},{item:"Basil pesto",qty:"1 tbsp",use:0.55,pkg:"6.5 oz jar",pkgCost:3.49,cat:"Canned & Jarred"},{item:"Cherry tomatoes",qty:"¼ cup",use:0.65,pkg:"1 pint",pkgCost:2.99,cat:"Produce"}],
+   steps:["Cook pasta according to the package and rinse briefly with cool water.","Drain tuna and halve the tomatoes.","Toss pasta with pesto, tuna, and tomatoes."]},
+
+  {id:"l141",type:"Lunch",name:"Microwave Nacho Lunch Bowl",budget:1,effort:1,prepTime:"6 min",tags:["Mexican","American"],
+   desc:"Tortilla chips covered with beans, cheese, salsa, and sour cream. A fast lunch when you want something warm.",
+   ings:[{item:"Black beans",qty:"½ can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Shredded cheddar cheese",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Salsa",qty:"2 tbsp",use:0.45,pkg:"16 oz jar",pkgCost:3.99,cat:"Canned & Jarred"},{item:"Sour cream",qty:"1 tbsp",use:0.25,pkg:"16 oz tub",pkgCost:2.49,cat:"Dairy & Eggs"},{item:"Corn tortillas",qty:"2",use:0.2,pkg:"30-count pack",pkgCost:2.99,cat:"Grains & Bread"}],
+   steps:["Warm beans in the microwave.","Arrange tortilla chips or crisped tortilla pieces on a plate and add beans and cheese.","Microwave briefly until cheese melts; finish with salsa and sour cream."]},
+
+  {id:"l142",type:"Lunch",name:"Turkey Pesto English Muffin",budget:1,effort:1,prepTime:"6 min",tags:["American","Italian"],
+   desc:"An English muffin sandwich with turkey, pesto, and mozzarella. Great toasted or cold.",
+   ings:[{item:"English muffins",qty:"1",use:0.5,pkg:"6-count pack",pkgCost:2.99,cat:"Grains & Bread"},{item:"Deli turkey",qty:"2 slices",use:1.0,pkg:"8 oz package",pkgCost:3.49,cat:"Meat & Fish"},{item:"Basil pesto",qty:"1 tsp",use:0.55,pkg:"6.5 oz jar",pkgCost:3.49,cat:"Canned & Jarred"},{item:"Shredded mozzarella",qty:"2 tbsp",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Split and toast the English muffin.","Spread pesto on each half.","Add turkey and mozzarella, then warm briefly until the cheese melts."]},
+
+  {id:"l143",type:"Lunch",name:"Chickpea Avocado Smash Sandwich",budget:1,effort:1,prepTime:"6 min",tags:["Vegan","Vegetarian","American"],
+   desc:"Mashed chickpeas and avocado make a creamy sandwich filling without cooking.",
+   ings:[{item:"Chickpeas",qty:"½ can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Avocado",qty:"½",use:1.0,pkg:"Each",pkgCost:1.29,cat:"Produce"},{item:"Bread",qty:"2 slices",use:0.3,pkg:"20-slice loaf",pkgCost:2.99,cat:"Grains & Bread"},{item:"Lemon",qty:"¼",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"}],
+   steps:["Drain chickpeas and mash with avocado and lemon juice.","Season with salt and pepper.","Spread on bread and close the sandwich."]},
+
+  {id:"l144",type:"Lunch",name:"Quick Tomato Mozzarella Couscous",budget:1,effort:1,prepTime:"9 min",tags:["Vegetarian","Mediterranean"],
+   desc:"Couscous tossed with tomato, mozzarella, and olive oil. A quick lunch that can be eaten warm or cold.",
+   ings:[{item:"Couscous",qty:"½ cup",use:0.55,pkg:"10 oz box",pkgCost:2.49,cat:"Grains & Bread"},{item:"Tomato",qty:"½",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Shredded mozzarella",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Olive oil",qty:"1 tsp",use:0.1,pkg:"33.8 oz bottle",pkgCost:7.99,cat:"Pantry & Spices",owned:true}],
+   steps:["Prepare couscous with boiling water and fluff with a fork.","Dice tomato and mozzarella.","Toss with couscous, olive oil, salt, and pepper."]},
+
+  {id:"l145",type:"Lunch",name:"Ranch Chickpea Snack Wrap",budget:1,effort:1,prepTime:"6 min",tags:["Vegetarian","American"],
+   desc:"Chickpeas and crunchy vegetables in a tortilla with a quick creamy ranch-style sauce.",
+   ings:[{item:"Chickpeas",qty:"½ can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Flour tortillas",qty:"1",use:0.3,pkg:"10-count pack",pkgCost:2.99,cat:"Grains & Bread"},{item:"Coleslaw mix",qty:"¼ cup",use:0.55,pkg:"14 oz bag",pkgCost:1.99,cat:"Produce"},{item:"Mayonnaise",qty:"1 tbsp",use:0.2,pkg:"15 oz jar",pkgCost:3.49,cat:"Pantry & Spices"}],
+   steps:["Drain and rinse chickpeas.","Mix mayonnaise with a little garlic powder, dill, and pepper.","Add chickpeas, coleslaw, and sauce to a tortilla and roll up."]},
+
+  {id:"l146",type:"Lunch",name:"Microwave Broccoli Cheddar Rice",budget:1,effort:1,prepTime:"7 min",tags:["Vegetarian","American"],
+   desc:"Microwave rice stirred with broccoli and cheddar. A warm one-bowl lunch with almost no dishes.",
+   ings:[{item:"Microwave rice pouch",qty:"1 pouch",use:1.49,pkg:"8.8 oz pouch",pkgCost:1.49,cat:"Grains & Bread"},{item:"Frozen broccoli",qty:"½ cup",use:0.65,pkg:"12 oz bag",pkgCost:1.99,cat:"Produce"},{item:"Shredded cheddar cheese",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Milk",qty:"1 tbsp",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"}],
+   steps:["Microwave broccoli until tender.","Heat rice according to the package.","Stir broccoli, cheddar, and a splash of milk into the hot rice until creamy."]},
+
+  {id:"l147",type:"Lunch",name:"Lemon Chickpea Pita Salad",budget:1,effort:1,prepTime:"7 min",tags:["Vegetarian","Mediterranean"],
+   desc:"Chickpeas tossed with lemon and cucumber in a pita pocket. Fresh, filling, and inexpensive.",
+   ings:[{item:"Chickpeas",qty:"½ can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Pita bread",qty:"1",use:0.58,pkg:"6-count pack",pkgCost:3.49,cat:"Grains & Bread"},{item:"Cucumber",qty:"¼",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Lemon",qty:"¼",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Feta cheese",qty:"1 tbsp",use:0.55,pkg:"6 oz block",pkgCost:3.49,cat:"Dairy & Eggs"},{item:"Olive oil",qty:"1 tsp",use:0.1,pkg:"33.8 oz bottle",pkgCost:7.99,cat:"Pantry & Spices",owned:true}],
+   steps:["Drain and rinse chickpeas.","Toss with chopped cucumber, lemon juice, olive oil, and pepper.","Spoon into pita and sprinkle with feta if using."]},
+
+  {id:"l148",type:"Lunch",name:"Warm Salsa Verde-Style Bean Wrap",budget:1,effort:1,prepTime:"7 min",tags:["Vegetarian","Mexican"],
+   desc:"Beans and cheese warmed inside a tortilla with salsa. Use regular salsa if salsa verde is not available.",
+   ings:[{item:"Flour tortillas",qty:"1",use:0.3,pkg:"10-count pack",pkgCost:2.99,cat:"Grains & Bread"},{item:"Pinto beans",qty:"½ can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Shredded cheddar cheese",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Salsa",qty:"2 tbsp",use:0.45,pkg:"16 oz jar",pkgCost:3.99,cat:"Canned & Jarred"}],
+   steps:["Drain beans and warm them with a spoonful of salsa.","Add beans and cheese to a tortilla.","Fold and toast in a skillet until crisp and melty."]},
+
+  {id:"l149",type:"Lunch",name:"Chicken & Hummus Lunch Plate",budget:2,effort:1,prepTime:"5 min",tags:["Mediterranean"],
+   desc:"Ready-cooked chicken with hummus, pita, cucumber, and carrots. A no-cook lunch plate with very little cleanup.",
+   ings:[{item:"Rotisserie chicken (shredded)",qty:"½ cup",use:2.25,pkg:"1 whole chicken",pkgCost:7.99,cat:"Meat & Fish"},{item:"Pita bread",qty:"1",use:0.58,pkg:"6-count pack",pkgCost:3.49,cat:"Grains & Bread"},{item:"Cucumber",qty:"¼",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Baby carrots",qty:"¼ cup",use:0.25,pkg:"1 lb bag",pkgCost:1.49,cat:"Produce"}],
+   steps:["Warm pita if desired and cut into wedges.","Add hummus to a plate with shredded chicken.","Serve with sliced cucumber and carrots."]},
+
+  {id:"l150",type:"Lunch",name:"Simple Egg & Avocado Sandwich",budget:1,effort:1,prepTime:"7 min",tags:["Vegetarian","American"],
+   desc:"A fried egg with avocado on toast. A filling lunch made with just a few ingredients.",
+   ings:[{item:"Bread",qty:"2 slices",use:0.3,pkg:"20-slice loaf",pkgCost:2.99,cat:"Grains & Bread"},{item:"Eggs",qty:"1",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Avocado",qty:"½",use:1.0,pkg:"Each",pkgCost:1.29,cat:"Produce"},{item:"Lemon",qty:"¼",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"}],
+   steps:["Toast bread.","Fry the egg in a lightly oiled skillet.","Mash avocado with lemon and spread on toast; add the egg."]},
+
+  {id:"l151",type:"Lunch",name:"Pesto Tomato Grilled Cheese",budget:1,effort:1,prepTime:"8 min",tags:["Vegetarian","Italian"],
+   desc:"Grilled cheese made better with pesto and tomato. Crisp outside, gooey inside, and very simple.",
+   ings:[{item:"Bread",qty:"2 slices",use:0.3,pkg:"20-slice loaf",pkgCost:2.99,cat:"Grains & Bread"},{item:"Shredded mozzarella",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Tomato",qty:"½",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Basil pesto",qty:"1 tsp",use:0.55,pkg:"6.5 oz jar",pkgCost:3.49,cat:"Canned & Jarred"},{item:"Butter",qty:"1 tsp",use:0.2,pkg:"1 lb (4 sticks)",pkgCost:4.99,cat:"Dairy & Eggs"}],
+   steps:["Spread pesto on the inside of the bread.","Add mozzarella and tomato slices.","Butter the outside and cook in a skillet until golden and melted."]},
+
+  {id:"l152",type:"Lunch",name:"Quick Chicken & Corn Quesadilla",budget:2,effort:1,prepTime:"8 min",tags:["Mexican"],
+   desc:"Rotisserie chicken, corn, and cheese in a crispy tortilla. Serve with salsa for an easy lunch.",
+   ings:[{item:"Flour tortillas",qty:"1",use:0.3,pkg:"10-count pack",pkgCost:2.99,cat:"Grains & Bread"},{item:"Rotisserie chicken (shredded)",qty:"⅓ cup",use:2.25,pkg:"1 whole chicken",pkgCost:7.99,cat:"Meat & Fish"},{item:"Canned corn",qty:"¼ cup",use:0.3,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Shredded cheddar cheese",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Salsa",qty:"1 tbsp",use:0.45,pkg:"16 oz jar",pkgCost:3.99,cat:"Canned & Jarred"}],
+   steps:["Mix chicken and corn.","Add mixture and cheese to half of the tortilla and fold.","Toast in a skillet until crisp and the cheese melts; serve with salsa."]},
+
+  {id:"l153",type:"Lunch",name:"Cottage Cheese & Tomato Pita",budget:1,effort:1,prepTime:"5 min",tags:["Vegetarian","Mediterranean"],
+   desc:"Pita stuffed with cottage cheese, tomato, and black pepper. A quick no-cook lunch.",
+   ings:[{item:"Pita bread",qty:"1",use:0.58,pkg:"6-count pack",pkgCost:3.49,cat:"Grains & Bread"},{item:"Cottage cheese",qty:"½ cup",use:0.75,pkg:"16 oz tub",pkgCost:2.99,cat:"Dairy & Eggs"},{item:"Tomato",qty:"½",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Baby spinach",qty:"handful",use:0.45,pkg:"5 oz bag",pkgCost:2.49,cat:"Produce"}],
+   steps:["Warm pita slightly and cut open.","Fill with cottage cheese and spinach.","Add chopped tomato, salt, and plenty of black pepper."]},
+
+  {id:"l154",type:"Lunch",name:"Easy Canned Bean Salad Wrap",budget:1,effort:1,prepTime:"8 min",tags:["Vegan","Vegetarian","American"],
+   desc:"A no-cook wrap with beans, corn, salsa, and lime. Easy to make ahead for lunch.",
+   ings:[{item:"Black beans",qty:"½ can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Canned corn",qty:"¼ cup",use:0.3,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Salsa",qty:"2 tbsp",use:0.45,pkg:"16 oz jar",pkgCost:3.99,cat:"Canned & Jarred"},{item:"Flour tortillas",qty:"1",use:0.3,pkg:"10-count pack",pkgCost:2.99,cat:"Grains & Bread"},{item:"Lime",qty:"¼",use:0.3,pkg:"Each",pkgCost:0.59,cat:"Produce"}],
+   steps:["Drain and rinse beans.","Mix beans with corn, salsa, and lime juice.","Spoon into a tortilla and roll tightly."]},
+
+  {id:"l155",type:"Lunch",name:"Creamy Chickpea Crackers Plate",budget:1,effort:1,prepTime:"5 min",tags:["Vegetarian","American"],
+   desc:"Mashed chickpeas with mayonnaise and mustard served as a dip with crackers and carrots.",
+   ings:[{item:"Chickpeas",qty:"½ can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Mayonnaise",qty:"1 tbsp",use:0.2,pkg:"15 oz jar",pkgCost:3.49,cat:"Pantry & Spices"},{item:"Dijon or yellow mustard",qty:"1 tsp",use:0.08,pkg:"12 oz bottle",pkgCost:1.99,cat:"Pantry & Spices"},{item:"Crackers",qty:"1 handful",use:0.45,pkg:"13 oz box",pkgCost:3.49,cat:"Grains & Bread"},{item:"Baby carrots",qty:"¼ cup",use:0.25,pkg:"1 lb bag",pkgCost:1.49,cat:"Produce"}],
+   steps:["Drain and rinse chickpeas, then mash roughly.","Stir in mayonnaise, mustard, salt, and pepper.","Serve with crackers and carrot sticks."]},
+
+  {id:"l156",type:"Lunch",name:"BBQ Chicken Pita",budget:2,effort:1,prepTime:"7 min",tags:["American"],
+   desc:"Rotisserie chicken tossed with barbecue sauce and stuffed into pita with crunchy coleslaw.",
+   ings:[{item:"Rotisserie chicken (shredded)",qty:"½ cup",use:2.25,pkg:"1 whole chicken",pkgCost:7.99,cat:"Meat & Fish"},{item:"BBQ sauce",qty:"1 tbsp",use:0.25,pkg:"18 oz bottle",pkgCost:2.49,cat:"Pantry & Spices"},{item:"Pita bread",qty:"1",use:0.58,pkg:"6-count pack",pkgCost:3.49,cat:"Grains & Bread"},{item:"Coleslaw mix",qty:"¼ cup",use:0.55,pkg:"14 oz bag",pkgCost:1.99,cat:"Produce"}],
+   steps:["Mix shredded chicken with barbecue sauce.","Warm pita and open the pocket.","Fill with chicken and coleslaw."]},
+
+  {id:"l157",type:"Lunch",name:"Easy Tomato Egg Rice Bowl",budget:1,effort:1,prepTime:"9 min",tags:["Asian"],
+   desc:"Microwave rice topped with a quickly cooked tomato and egg scramble. Simple ingredients with a savory finish.",
+   ings:[{item:"Microwave rice pouch",qty:"1 pouch",use:1.49,pkg:"8.8 oz pouch",pkgCost:1.49,cat:"Grains & Bread"},{item:"Eggs",qty:"2",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Tomato",qty:"½",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Soy sauce",qty:"1 tsp",use:0.15,pkg:"10 oz bottle",pkgCost:2.49,cat:"Pantry & Spices",owned:true}],
+   steps:["Heat the rice.","Dice tomato and cook briefly in a lightly oiled skillet.","Add beaten eggs and scramble until fully set; season with soy sauce and serve over rice."]},
+
+  {id:"l158",type:"Lunch",name:"Rotisserie Chicken Caesar Pita",budget:2,effort:1,prepTime:"7 min",tags:["American","Mediterranean"],
+   desc:"A pita stuffed with rotisserie chicken, spinach, Parmesan, and a quick creamy Caesar-style dressing.",
+   ings:[{item:"Rotisserie chicken (shredded)",qty:"½ cup",use:2.25,pkg:"1 whole chicken",pkgCost:7.99,cat:"Meat & Fish"},{item:"Pita bread",qty:"1",use:0.58,pkg:"6-count pack",pkgCost:3.49,cat:"Grains & Bread"},{item:"Baby spinach",qty:"handful",use:0.45,pkg:"5 oz bag",pkgCost:2.49,cat:"Produce"},{item:"Grated Parmesan",qty:"2 tbsp",use:0.45,pkg:"5 oz tub",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Mayonnaise",qty:"1 tbsp",use:0.2,pkg:"15 oz jar",pkgCost:3.49,cat:"Pantry & Spices"}],
+   steps:["Mix mayonnaise with lemon juice, garlic powder, and black pepper.","Add chicken and spinach to the pita.","Drizzle with dressing and sprinkle with Parmesan."]},
+
+  {id:"l159",type:"Lunch",name:"Turkey Hummus Pinwheels",budget:1,effort:1,prepTime:"6 min",tags:["American","Mediterranean"],
+   desc:"Turkey and hummus rolled in a tortilla and sliced into pinwheels. Easy to pack and eat cold.",
+   ings:[{item:"Flour tortillas",qty:"1",use:0.3,pkg:"10-count pack",pkgCost:2.99,cat:"Grains & Bread"},{item:"Deli turkey",qty:"3 slices",use:1.0,pkg:"8 oz package",pkgCost:3.49,cat:"Meat & Fish"},{item:"Hummus",qty:"2 tbsp",use:0.55,pkg:"10 oz tub",pkgCost:3.49,cat:"Canned & Jarred"},{item:"Baby spinach",qty:"handful",use:0.45,pkg:"5 oz bag",pkgCost:2.49,cat:"Produce"}],
+   steps:["Spread hummus over the tortilla.","Layer turkey and spinach over the hummus.","Roll tightly and slice into bite-sized pinwheels."]},
+
+  {id:"l160",type:"Lunch",name:"Chickpea Avocado Salad Bowl",budget:1,effort:1,prepTime:"8 min",tags:["Vegan","Vegetarian","Mediterranean"],
+   desc:"Chickpeas and avocado tossed with lemon and cucumber for a simple no-cook lunch bowl.",
+   ings:[{item:"Chickpeas",qty:"½ can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Avocado",qty:"½",use:1.0,pkg:"Each",pkgCost:1.29,cat:"Produce"},{item:"Cucumber",qty:"¼",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Lemon",qty:"¼",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Olive oil",qty:"1 tsp",use:0.1,pkg:"33.8 oz bottle",pkgCost:7.99,cat:"Pantry & Spices",owned:true}],
+   steps:["Drain and rinse chickpeas.","Dice avocado and cucumber.","Toss everything with lemon juice, olive oil, salt, and pepper."]},
+
+  {id:"l161",type:"Lunch",name:"Lemon Butter Pea Pasta",budget:1,effort:1,prepTime:"12 min",tags:["Vegetarian","Italian"],
+   desc:"Pasta tossed with butter, lemon, frozen peas, and Parmesan. Fast, inexpensive, and good warm or cold.",
+   ings:[{item:"Pasta",qty:"2 oz",use:0.5,pkg:"1 lb box",pkgCost:1.99,cat:"Grains & Bread"},{item:"Frozen peas",qty:"½ cup",use:0.35,pkg:"12 oz bag",pkgCost:1.99,cat:"Produce"},{item:"Butter",qty:"1 tbsp",use:0.2,pkg:"1 lb (4 sticks)",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Lemon",qty:"¼",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Grated Parmesan",qty:"1 tbsp",use:0.45,pkg:"5 oz tub",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Cook pasta and add peas during the final 2 minutes.","Drain, reserving a splash of pasta water.","Toss with butter, lemon juice, Parmesan, and pasta water."]},
+
+  {id:"l162",type:"Lunch",name:"Salsa Corn Rice Bowl",budget:2,effort:1,prepTime:"6 min",tags:["Vegan","Vegetarian","Mexican"],
+   desc:"Microwave rice mixed with black beans, corn, and salsa. A five-minute pantry lunch.",
+   ings:[{item:"Microwave rice pouch",qty:"1 pouch",use:1.49,pkg:"8.8 oz pouch",pkgCost:1.49,cat:"Grains & Bread"},{item:"Black beans",qty:"¼ can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Canned corn",qty:"¼ cup",use:0.3,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Salsa",qty:"2 tbsp",use:0.45,pkg:"16 oz jar",pkgCost:3.99,cat:"Canned & Jarred"}],
+   steps:["Heat rice according to the package.","Drain beans and warm with corn in the microwave.","Mix together with salsa and season with lime, salt, and pepper."]},
+
+  {id:"l163",type:"Lunch",name:"Tomato White Bean Soup Cup",budget:1,effort:1,prepTime:"8 min",tags:["Vegan","Vegetarian","Italian"],
+   desc:"A quick tomato and white bean soup made in one pot or a microwave-safe bowl.",
+   ings:[{item:"Cannellini beans",qty:"½ can",use:1.09,pkg:"15 oz can",pkgCost:1.09,cat:"Canned & Jarred"},{item:"Diced tomatoes",qty:"½ can",use:0.99,pkg:"14.5 oz can",pkgCost:0.99,cat:"Canned & Jarred"},{item:"Vegetable broth",qty:"½ cup",use:0.25,pkg:"32 oz carton",pkgCost:2.49,cat:"Canned & Jarred"},{item:"Italian seasoning",qty:"pinch",use:0.04,pkg:"1 oz jar",pkgCost:2.49,cat:"Pantry & Spices",owned:true}],
+   steps:["Drain and rinse beans.","Combine beans, tomatoes, broth, and Italian seasoning in a saucepan or large microwave-safe bowl.","Heat until bubbling and hot throughout; season to taste."]},
+
+  {id:"l164",type:"Lunch",name:"Ham Cheddar Apple Melt",budget:1,effort:1,prepTime:"8 min",tags:["American"],
+   desc:"A grilled sandwich with ham, cheddar, and thin apple slices for a sweet-and-savory twist.",
+   ings:[{item:"Bread",qty:"2 slices",use:0.3,pkg:"20-slice loaf",pkgCost:2.99,cat:"Grains & Bread"},{item:"Deli ham",qty:"2 slices",use:0.85,pkg:"8 oz package",pkgCost:3.49,cat:"Meat & Fish"},{item:"Shredded cheddar cheese",qty:"1 slice",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Apple",qty:"¼",use:0.6,pkg:"3 lb bag",pkgCost:4.49,cat:"Produce"},{item:"Butter",qty:"1 tsp",use:0.2,pkg:"1 lb (4 sticks)",pkgCost:4.99,cat:"Dairy & Eggs"}],
+   steps:["Layer ham, cheddar, and thin apple slices between bread.","Butter the outside of the sandwich.","Cook in a skillet over medium-low heat until golden and the cheese melts."]},
+
+  {id:"l165",type:"Lunch",name:"Creamy Cucumber Tuna Pita",budget:2,effort:1,prepTime:"7 min",tags:["American","Mediterranean"],
+   desc:"Tuna mixed with yogurt and cucumber tucked into a pita. A refreshing, protein-rich no-cook lunch.",
+   ings:[{item:"Canned tuna",qty:"1 can",use:1.19,pkg:"5 oz can",pkgCost:1.19,cat:"Canned & Jarred"},{item:"Greek yogurt",qty:"2 tbsp",use:0.75,pkg:"32 oz tub",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Cucumber",qty:"¼",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Pita bread",qty:"1",use:0.58,pkg:"6-count pack",pkgCost:3.49,cat:"Grains & Bread"},{item:"Lemon",qty:"¼",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"}],
+   steps:["Drain tuna and mix with Greek yogurt and lemon juice.","Stir in finely chopped cucumber.","Stuff into pita and season with pepper."]},
+
+  {id:"l166",type:"Lunch",name:"Broccoli Cheddar Quesadilla",budget:1,effort:1,prepTime:"8 min",tags:["Vegetarian","Mexican"],
+   desc:"Frozen broccoli and cheddar tucked into a crisp tortilla. A quick way to turn a vegetable into lunch.",
+   ings:[{item:"Flour tortillas",qty:"1",use:0.3,pkg:"10-count pack",pkgCost:2.99,cat:"Grains & Bread"},{item:"Frozen broccoli",qty:"½ cup",use:0.65,pkg:"12 oz bag",pkgCost:1.99,cat:"Produce"},{item:"Shredded cheddar cheese",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Sour cream",qty:"1 tbsp",use:0.25,pkg:"16 oz tub",pkgCost:2.49,cat:"Dairy & Eggs"}],
+   steps:["Microwave broccoli until tender and chop it small.","Scatter broccoli and cheddar over half the tortilla and fold.","Toast in a skillet until crisp and melty; serve with sour cream."]},
+
+  {id:"l167",type:"Lunch",name:"Mediterranean Hummus Naan",budget:1,effort:1,prepTime:"6 min",tags:["Vegetarian","Mediterranean"],
+   desc:"Naan topped with hummus, cucumber, tomato, and feta. A simple no-cook flatbread lunch.",
+   ings:[{item:"Mini naan",qty:"1",use:0.87,pkg:"4-count pack",pkgCost:3.49,cat:"Grains & Bread"},{item:"Hummus",qty:"2 tbsp",use:0.55,pkg:"10 oz tub",pkgCost:3.49,cat:"Canned & Jarred"},{item:"Cucumber",qty:"¼",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Tomato",qty:"½",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Feta cheese",qty:"1 tbsp",use:0.55,pkg:"6 oz block",pkgCost:3.49,cat:"Dairy & Eggs"}],
+   steps:["Spread hummus over the naan.","Top with chopped cucumber and tomato.","Sprinkle with feta, lemon juice, and black pepper."]},
+
+  {id:"l168",type:"Lunch",name:"Sweet Potato Black Bean Wrap",budget:1,effort:1,prepTime:"12 min",tags:["Vegan","Vegetarian","Mexican"],
+   desc:"Microwave sweet potato with black beans and salsa rolled into a tortilla. Filling and very budget friendly.",
+   ings:[{item:"Sweet potato",qty:"½ large",use:0.89,pkg:"Each",pkgCost:0.89,cat:"Produce"},{item:"Black beans",qty:"¼ can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Salsa",qty:"2 tbsp",use:0.45,pkg:"16 oz jar",pkgCost:3.99,cat:"Canned & Jarred"},{item:"Flour tortillas",qty:"1",use:0.3,pkg:"10-count pack",pkgCost:2.99,cat:"Grains & Bread"},{item:"Lime",qty:"¼",use:0.3,pkg:"Each",pkgCost:0.59,cat:"Produce"}],
+   steps:["Pierce sweet potato and microwave 4–6 minutes until soft.","Scoop out the flesh and mix with drained beans and salsa.","Spoon into a tortilla, squeeze lime over it, and roll tightly."]},
+
+  {id:"l169",type:"Lunch",name:"Pesto Mozzarella Tomato Sandwich",budget:1,effort:1,prepTime:"6 min",tags:["Vegetarian","Italian"],
+   desc:"A simple toasted sandwich with pesto, mozzarella, and tomato. Like a caprese panini without special equipment.",
+   ings:[{item:"Bread",qty:"2 slices",use:0.3,pkg:"20-slice loaf",pkgCost:2.99,cat:"Grains & Bread"},{item:"Basil pesto",qty:"1 tbsp",use:0.55,pkg:"6.5 oz jar",pkgCost:3.49,cat:"Canned & Jarred"},{item:"Shredded mozzarella",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Tomato",qty:"½",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Butter",qty:"1 tsp",use:0.2,pkg:"1 lb (4 sticks)",pkgCost:4.99,cat:"Dairy & Eggs"}],
+   steps:["Spread pesto on the inside of the bread.","Add mozzarella and tomato slices.","Butter the outside and toast in a skillet until golden and melted."]},
+
+  {id:"l170",type:"Lunch",name:"Quick Chicken Corn Salad",budget:2,effort:1,prepTime:"7 min",tags:["American"],
+   desc:"Rotisserie chicken tossed with corn, cucumber, and a quick lemon dressing. Eat as a bowl or stuff into pita.",
+   ings:[{item:"Rotisserie chicken (shredded)",qty:"½ cup",use:2.25,pkg:"1 whole chicken",pkgCost:7.99,cat:"Meat & Fish"},{item:"Canned corn",qty:"¼ cup",use:0.3,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Cucumber",qty:"¼",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Greek yogurt",qty:"1 tbsp",use:0.75,pkg:"32 oz tub",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Lemon",qty:"¼",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"}],
+   steps:["Shred chicken and place in a bowl.","Add corn and chopped cucumber.","Toss with yogurt, lemon juice, salt, and pepper."]},
+
+  {id:"l171",type:"Lunch",name:"Egg Salad & Crackers Box",budget:1,effort:2,prepTime:"12 min",tags:["Vegetarian","American"],
+   desc:"Chopped hard-boiled eggs mixed with mayonnaise and mustard, served with crackers and carrots.",
+   ings:[{item:"Eggs",qty:"2",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Mayonnaise",qty:"1 tbsp",use:0.2,pkg:"15 oz jar",pkgCost:3.49,cat:"Pantry & Spices"},{item:"Dijon or yellow mustard",qty:"1 tsp",use:0.08,pkg:"12 oz bottle",pkgCost:1.99,cat:"Pantry & Spices"},{item:"Crackers",qty:"1 handful",use:0.45,pkg:"13 oz box",pkgCost:3.49,cat:"Grains & Bread"},{item:"Baby carrots",qty:"¼ cup",use:0.25,pkg:"1 lb bag",pkgCost:1.49,cat:"Produce"}],
+   steps:["Boil eggs for 10–11 minutes, cool, and peel.","Chop eggs and mix with mayonnaise, mustard, salt, and pepper.","Serve with crackers and carrot sticks."]},
+
+  {id:"l172",type:"Lunch",name:"Spicy Peanut Cucumber Noodles",budget:1,effort:2,prepTime:"12 min",tags:["Asian","Vegetarian"],
+   desc:"Cold noodles tossed in a quick peanut-soy sauce with crunchy cucumber. Great warm or chilled.",
+   ings:[{item:"Pasta",qty:"2 oz",use:0.5,pkg:"1 lb box",pkgCost:1.99,cat:"Grains & Bread"},{item:"Peanut butter",qty:"1 tbsp",use:0.35,pkg:"16 oz jar",pkgCost:4.49,cat:"Pantry & Spices"},{item:"Soy sauce",qty:"1 tbsp",use:0.15,pkg:"10 oz bottle",pkgCost:2.49,cat:"Pantry & Spices",owned:true},{item:"Cucumber",qty:"¼",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Hot sauce",qty:"½ tsp",use:0.05,pkg:"5 oz bottle",pkgCost:1.99,cat:"Pantry & Spices"}],
+   steps:["Cook pasta according to the package and rinse under cool water.","Stir peanut butter, soy sauce, hot sauce, and a splash of warm water into a smooth sauce.","Toss noodles with sauce and top with chopped cucumber."]},
 
   /* ══ DINNER ══ */
   {id:"d1",type:"Dinner",name:"Pasta with Jarred Sauce",budget:1,effort:1,prepTime:"15 min",tags:["Vegan","Vegetarian","Italian"],
@@ -2436,5 +3218,363 @@ export const MEALS =
          {item:"Lemon",qty:"½",use:.40,pkg:"Each",pkgCost:.79,cat:"Produce"},
          {item:"White rice",qty:"½ cup dry",use:.25,pkg:"5 lb bag",pkgCost:3.99,cat:"Grains & Bread"}],
    steps:["Cook rice. Season chicken generously with salt and pepper.","Sear chicken in an oiled pan over medium-high heat, 5 min per side. Let rest on a plate.","In the same pan, melt butter and sauté garlic 1 min.","Add broth and lemon juice. Scrape up any bits. Simmer 2 min.","Slice chicken and pour the pan sauce over. Serve with rice."]}
+,
+
+  /* ══ ADDITIONAL DINNERS ══ */
+  {id:"d102",type:"Dinner",name:"Salsa Chicken & Rice Bowl",budget:3,effort:2,prepTime:"15 min",tags:["Mexican","American"],
+   desc:"Rotisserie chicken simmered with salsa and beans, served over microwave rice. A low-effort dinner with almost no prep.",
+   ings:[{item:"Rotisserie chicken (shredded)",qty:"¾ cup",use:2.25,pkg:"1 whole chicken",pkgCost:7.99,cat:"Meat & Fish"},{item:"Salsa",qty:"¼ cup",use:0.45,pkg:"16 oz jar",pkgCost:3.99,cat:"Canned & Jarred"},{item:"Black beans",qty:"¼ can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Microwave rice pouch",qty:"½ pouch",use:1.49,pkg:"8.8 oz pouch",pkgCost:1.49,cat:"Grains & Bread"},{item:"Shredded cheddar cheese",qty:"2 tbsp",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Heat chicken, salsa, and drained beans together in a small skillet until steaming hot.","Microwave rice according to the package.","Serve chicken mixture over rice and top with cheese."]},
+
+  {id:"d103",type:"Dinner",name:"Coconut Curry Chickpeas",budget:2,effort:2,prepTime:"15 min",tags:["Vegan","Vegetarian","Asian"],
+   desc:"Chickpeas simmered in coconut milk and curry powder. Serve over rice for a cheap one-pan dinner.",
+   ings:[{item:"Chickpeas",qty:"1 can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Coconut milk",qty:"½ can",use:0.9,pkg:"13.5 oz can",pkgCost:1.79,cat:"Canned & Jarred"},{item:"Curry powder",qty:"1 tsp",use:0.08,pkg:"2 oz jar",pkgCost:2.49,cat:"Pantry & Spices",owned:true},{item:"Baby spinach",qty:"½ cup",use:0.45,pkg:"5 oz bag",pkgCost:2.49,cat:"Produce"},{item:"Microwave rice pouch",qty:"1 pouch",use:1.49,pkg:"8.8 oz pouch",pkgCost:1.49,cat:"Grains & Bread"}],
+   steps:["Drain chickpeas and add to a skillet with coconut milk and curry powder.","Simmer 8–10 minutes until creamy; stir in spinach until wilted.","Serve over hot microwave rice."]},
+
+  {id:"d104",type:"Dinner",name:"Easy Chickpea Coconut Curry",budget:2,effort:2,prepTime:"18 min",tags:["Vegan","Vegetarian","Asian"],
+   desc:"Chickpeas simmered in a quick coconut curry sauce. A comforting pantry meal that needs only one saucepan.",
+   ings:[{item:"Chickpeas",qty:"½ can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Coconut milk",qty:"½ can",use:0.9,pkg:"13.5 oz can",pkgCost:1.79,cat:"Canned & Jarred"},{item:"Curry powder",qty:"1 tsp",use:0.08,pkg:"2 oz jar",pkgCost:2.49,cat:"Pantry & Spices",owned:true},{item:"Diced tomatoes",qty:"½ can",use:0.99,pkg:"14.5 oz can",pkgCost:0.99,cat:"Canned & Jarred"},{item:"White rice",qty:"½ cup dry",use:0.25,pkg:"5 lb bag",pkgCost:3.99,cat:"Grains & Bread"}],
+   steps:["Cook rice according to package directions.","Combine drained chickpeas, coconut milk, tomatoes, and curry powder in a saucepan.","Simmer 10 minutes, stirring occasionally, and serve over rice."]},
+
+  {id:"d105",type:"Dinner",name:"One-Pot Taco Pasta",budget:2,effort:2,prepTime:"18 min",tags:["Mexican","American"],
+   desc:"Pasta cooked with taco seasoning, beans, salsa, and cheese. A one-pot dinner that tastes like a cheesy taco.",
+   ings:[{item:"Pasta",qty:"3 oz",use:0.5,pkg:"1 lb box",pkgCost:1.99,cat:"Grains & Bread"},{item:"Black beans",qty:"¼ can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Salsa",qty:"¼ cup",use:0.45,pkg:"16 oz jar",pkgCost:3.99,cat:"Canned & Jarred"},{item:"Taco seasoning",qty:"½ packet",use:0.99,pkg:"1 oz packet",pkgCost:0.99,cat:"Pantry & Spices"},{item:"Shredded cheddar cheese",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Add pasta to a saucepan with enough water to cover and cook until nearly tender.","Stir in drained beans, salsa, and taco seasoning; simmer until the pasta is done.","Add cheese and stir until melted."]},
+
+  {id:"d106",type:"Dinner",name:"Skillet Tomato Tortellini",budget:2,effort:2,prepTime:"15 min",tags:["Italian"],
+   desc:"Cheese tortellini simmered in marinara with spinach. A quick dinner that tastes more involved than it is.",
+   ings:[{item:"Refrigerated cheese tortellini",qty:"1 cup",use:1.75,pkg:"9 oz package",pkgCost:3.49,cat:"Grains & Bread"},{item:"Marinara sauce",qty:"½ cup",use:0.65,pkg:"24 oz jar",pkgCost:2.49,cat:"Canned & Jarred"},{item:"Baby spinach",qty:"½ cup",use:0.45,pkg:"5 oz bag",pkgCost:2.49,cat:"Produce"},{item:"Grated Parmesan",qty:"2 tbsp",use:0.45,pkg:"5 oz tub",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Cook tortellini according to package directions and drain.","Warm marinara in a skillet and stir in spinach until wilted.","Add tortellini and Parmesan; toss until coated."]},
+
+  {id:"d107",type:"Dinner",name:"Gnocchi with Marinara & Cheese",budget:1,effort:2,prepTime:"12 min",tags:["Italian","Vegetarian"],
+   desc:"Shelf-stable gnocchi tossed in marinara and mozzarella. One pan, a few ingredients, and dinner is ready.",
+   ings:[{item:"Shelf-stable potato gnocchi",qty:"1 cup",use:1.25,pkg:"16 oz package",pkgCost:2.49,cat:"Grains & Bread"},{item:"Marinara sauce",qty:"½ cup",use:0.65,pkg:"24 oz jar",pkgCost:2.49,cat:"Canned & Jarred"},{item:"Shredded mozzarella",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Italian seasoning",qty:"pinch",use:0.04,pkg:"1 oz jar",pkgCost:2.49,cat:"Pantry & Spices",owned:true}],
+   steps:["Boil gnocchi according to the package; drain when they float.","Warm marinara in a skillet and add gnocchi.","Top with mozzarella and cover briefly until melted."]},
+
+  {id:"d108",type:"Dinner",name:"Sausage Tortellini Skillet",budget:2,effort:2,prepTime:"18 min",tags:["Italian"],
+   desc:"Cheese tortellini with sliced smoked sausage and marinara in one skillet. Filling and easy to scale up.",
+   ings:[{item:"Refrigerated cheese tortellini",qty:"1 cup",use:1.75,pkg:"9 oz package",pkgCost:3.49,cat:"Grains & Bread"},{item:"Smoked kielbasa",qty:"½ link",use:1.25,pkg:"14 oz package",pkgCost:3.49,cat:"Meat & Fish"},{item:"Marinara sauce",qty:"½ cup",use:0.65,pkg:"24 oz jar",pkgCost:2.49,cat:"Canned & Jarred"},{item:"Grated Parmesan",qty:"2 tbsp",use:0.45,pkg:"5 oz tub",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Cook tortellini according to package directions.","Slice kielbasa and brown in a skillet.","Add marinara and drained tortellini; simmer 2 minutes and finish with Parmesan."]},
+
+  {id:"d109",type:"Dinner",name:"Garlic Butter Parmesan Pasta",budget:1,effort:2,prepTime:"15 min",tags:["Vegetarian","Italian"],
+   desc:"A simple garlic butter pasta finished with Parmesan and lemon. Quick, inexpensive, and satisfying.",
+   ings:[{item:"Pasta",qty:"3 oz",use:0.5,pkg:"1 lb box",pkgCost:1.99,cat:"Grains & Bread"},{item:"Butter",qty:"1 tbsp",use:0.2,pkg:"1 lb (4 sticks)",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Minced garlic",qty:"1 tsp",use:0.08,pkg:"8 oz jar",pkgCost:2.49,cat:"Produce"},{item:"Grated Parmesan",qty:"2 tbsp",use:0.45,pkg:"5 oz tub",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Lemon",qty:"¼",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"}],
+   steps:["Cook pasta according to the package and reserve a splash of pasta water.","Melt butter and garlic in a skillet for 30 seconds.","Toss in pasta, Parmesan, lemon juice, and enough pasta water to coat."]},
+
+  {id:"d110",type:"Dinner",name:"Creamy Lemon Tuna Pasta",budget:1,effort:2,prepTime:"15 min",tags:["Italian"],
+   desc:"Pasta with canned tuna, lemon, and a quick creamy sauce. A cheap pantry dinner with minimal chopping.",
+   ings:[{item:"Pasta",qty:"3 oz",use:0.5,pkg:"1 lb box",pkgCost:1.99,cat:"Grains & Bread"},{item:"Canned tuna",qty:"½ can",use:1.19,pkg:"5 oz can",pkgCost:1.19,cat:"Canned & Jarred"},{item:"Milk",qty:"¼ cup",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"},{item:"Grated Parmesan",qty:"2 tbsp",use:0.45,pkg:"5 oz tub",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Lemon",qty:"¼",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"}],
+   steps:["Cook pasta and reserve ¼ cup pasta water.","Warm milk with Parmesan and lemon in the same pot over low heat.","Stir in drained tuna and pasta, adding pasta water until creamy."]},
+
+  {id:"d111",type:"Dinner",name:"Cheesy Broccoli Rice Skillet",budget:1,effort:2,prepTime:"15 min",tags:["Vegetarian","American"],
+   desc:"Rice, frozen broccoli, and cheddar cooked together into a one-pan comfort-food dinner.",
+   ings:[{item:"White rice",qty:"½ cup dry",use:0.25,pkg:"5 lb bag",pkgCost:3.99,cat:"Grains & Bread"},{item:"Frozen broccoli",qty:"½ cup",use:0.65,pkg:"12 oz bag",pkgCost:1.99,cat:"Produce"},{item:"Vegetable broth",qty:"1 cup",use:0.25,pkg:"32 oz carton",pkgCost:2.49,cat:"Canned & Jarred"},{item:"Shredded cheddar cheese",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Milk",qty:"2 tbsp",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"}],
+   steps:["Add rice and broth to a saucepan and cook according to the rice package.","Stir in broccoli for the final 5 minutes.","Mix in milk and cheddar until creamy; season with salt and pepper."]},
+
+  {id:"d112",type:"Dinner",name:"Microwave Loaded Sweet Potato",budget:1,effort:1,prepTime:"10 min",tags:["Vegetarian","American"],
+   desc:"A microwave sweet potato loaded with black beans, salsa, and cheese. Filling, affordable, and almost no cleanup.",
+   ings:[{item:"Sweet potato",qty:"1 large",use:0.89,pkg:"Each",pkgCost:0.89,cat:"Produce"},{item:"Black beans",qty:"½ can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Salsa",qty:"2 tbsp",use:0.45,pkg:"16 oz jar",pkgCost:3.99,cat:"Canned & Jarred"},{item:"Shredded cheddar cheese",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Pierce sweet potato several times with a fork and microwave 6–9 minutes, turning halfway, until tender.","Heat drained black beans in the microwave.","Split potato and top with beans, salsa, and cheese."]},
+
+  {id:"d113",type:"Dinner",name:"Cheeseburger Rice Skillet",budget:2,effort:2,prepTime:"18 min",tags:["American"],
+   desc:"Ground turkey, rice, tomato sauce, and cheddar make a quick cheeseburger-inspired skillet.",
+   ings:[{item:"Ground turkey",qty:"½ lb",use:2.5,pkg:"1 lb pack",pkgCost:4.99,cat:"Meat & Fish"},{item:"White rice",qty:"½ cup dry",use:0.25,pkg:"5 lb bag",pkgCost:3.99,cat:"Grains & Bread"},{item:"Vegetable broth",qty:"1 cup",use:0.25,pkg:"32 oz carton",pkgCost:2.49,cat:"Canned & Jarred"},{item:"Diced tomatoes",qty:"½ can",use:0.99,pkg:"14.5 oz can",pkgCost:0.99,cat:"Canned & Jarred"},{item:"Shredded cheddar cheese",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Brown ground turkey in a skillet and drain any excess liquid.","Add rice, broth, and tomatoes; cover and simmer until rice is tender, adding water if needed.","Stir in cheddar until melted and serve hot."]},
+
+  {id:"d114",type:"Dinner",name:"Chicken Broccoli Alfredo Rice",budget:3,effort:2,prepTime:"15 min",tags:["American","Italian"],
+   desc:"Microwave rice mixed with rotisserie chicken, broccoli, and a little Alfredo-style creamy sauce.",
+   ings:[{item:"Microwave rice pouch",qty:"1 pouch",use:1.49,pkg:"8.8 oz pouch",pkgCost:1.49,cat:"Grains & Bread"},{item:"Rotisserie chicken (shredded)",qty:"½ cup",use:2.25,pkg:"1 whole chicken",pkgCost:7.99,cat:"Meat & Fish"},{item:"Frozen broccoli",qty:"½ cup",use:0.65,pkg:"12 oz bag",pkgCost:1.99,cat:"Produce"},{item:"Cream cheese",qty:"1 tbsp",use:0.44,pkg:"8 oz block",pkgCost:3.49,cat:"Dairy & Eggs"},{item:"Milk",qty:"2 tbsp",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"}],
+   steps:["Microwave rice and broccoli until hot.","Warm chicken with cream cheese and milk in a small pan until creamy.","Stir in rice and broccoli and season with pepper and Parmesan."]},
+
+  {id:"d115",type:"Dinner",name:"Chicken Pesto Gnocchi",budget:2,effort:2,prepTime:"15 min",tags:["Italian"],
+   desc:"Gnocchi tossed with pesto and ready-cooked chicken. A quick skillet dinner with only a few ingredients.",
+   ings:[{item:"Shelf-stable potato gnocchi",qty:"1 cup",use:1.25,pkg:"16 oz package",pkgCost:2.49,cat:"Grains & Bread"},{item:"Rotisserie chicken (shredded)",qty:"½ cup",use:2.25,pkg:"1 whole chicken",pkgCost:7.99,cat:"Meat & Fish"},{item:"Basil pesto",qty:"1 tbsp",use:0.55,pkg:"6.5 oz jar",pkgCost:3.49,cat:"Canned & Jarred"},{item:"Baby spinach",qty:"½ cup",use:0.45,pkg:"5 oz bag",pkgCost:2.49,cat:"Produce"},{item:"Grated Parmesan",qty:"1 tbsp",use:0.45,pkg:"5 oz tub",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Cook gnocchi according to package directions and drain.","Warm chicken in a skillet, then add pesto and spinach.","Toss in gnocchi until coated and finish with Parmesan."]},
+
+  {id:"d116",type:"Dinner",name:"Teriyaki Chickpea Rice Bowl",budget:2,effort:1,prepTime:"12 min",tags:["Vegan","Vegetarian","Asian"],
+   desc:"Chickpeas glazed with teriyaki sauce over microwave rice. An inexpensive pantry dinner with almost no prep.",
+   ings:[{item:"Chickpeas",qty:"1 can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Teriyaki sauce",qty:"2 tbsp",use:0.25,pkg:"12 oz bottle",pkgCost:2.99,cat:"Pantry & Spices"},{item:"Microwave rice pouch",qty:"1 pouch",use:1.49,pkg:"8.8 oz pouch",pkgCost:1.49,cat:"Grains & Bread"},{item:"Frozen broccoli",qty:"½ cup",use:0.65,pkg:"12 oz bag",pkgCost:1.99,cat:"Produce"}],
+   steps:["Drain and rinse chickpeas.","Warm chickpeas with teriyaki sauce in a small skillet.","Microwave rice and broccoli; serve chickpeas over the top."]},
+
+  {id:"d117",type:"Dinner",name:"Honey Garlic Sausage Rice",budget:2,effort:2,prepTime:"15 min",tags:["American","Asian"],
+   desc:"Smoked sausage browned with a quick honey-garlic glaze and served over rice. Fast, sweet, and savory.",
+   ings:[{item:"Smoked kielbasa",qty:"½ link",use:1.25,pkg:"14 oz package",pkgCost:3.49,cat:"Meat & Fish"},{item:"Honey",qty:"1 tbsp",use:0.25,pkg:"12 oz bottle",pkgCost:5.99,cat:"Pantry & Spices",owned:true},{item:"Soy sauce",qty:"1 tbsp",use:0.15,pkg:"10 oz bottle",pkgCost:2.49,cat:"Pantry & Spices",owned:true},{item:"Minced garlic",qty:"1 tsp",use:0.08,pkg:"8 oz jar",pkgCost:2.49,cat:"Produce"},{item:"Microwave rice pouch",qty:"1 pouch",use:1.49,pkg:"8.8 oz pouch",pkgCost:1.49,cat:"Grains & Bread"}],
+   steps:["Slice kielbasa and brown in a skillet.","Stir in honey, soy sauce, and garlic; simmer until glossy.","Serve over hot microwave rice."]},
+
+  {id:"d118",type:"Dinner",name:"One-Pot Chili Mac",budget:1,effort:2,prepTime:"20 min",tags:["American"],
+   desc:"Macaroni simmered with beans, tomatoes, and chili seasoning, then finished with cheese. Easy comfort food in one pot.",
+   ings:[{item:"Pasta",qty:"3 oz",use:0.5,pkg:"1 lb box",pkgCost:1.99,cat:"Grains & Bread"},{item:"Black beans",qty:"½ can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Diced tomatoes",qty:"½ can",use:0.99,pkg:"14.5 oz can",pkgCost:0.99,cat:"Canned & Jarred"},{item:"Chili powder",qty:"½ tsp",use:0.04,pkg:"2.5 oz jar",pkgCost:2.49,cat:"Pantry & Spices",owned:true},{item:"Shredded cheddar cheese",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Add pasta, drained beans, tomatoes, chili powder, and enough water to cover to a saucepan.","Simmer, stirring often, until pasta is tender and most liquid is absorbed.","Stir in cheddar until melted; add a splash of water if needed."]},
+
+  {id:"d119",type:"Dinner",name:"Creamy Tomato Tortellini Soup",budget:2,effort:2,prepTime:"18 min",tags:["Italian","Vegetarian"],
+   desc:"Cheese tortellini in creamy tomato broth. A cozy one-pot dinner that takes very little effort.",
+   ings:[{item:"Refrigerated cheese tortellini",qty:"1 cup",use:1.75,pkg:"9 oz package",pkgCost:3.49,cat:"Grains & Bread"},{item:"Crushed tomatoes",qty:"½ cup",use:0.75,pkg:"28 oz can",pkgCost:1.49,cat:"Canned & Jarred"},{item:"Vegetable broth",qty:"1 cup",use:0.25,pkg:"32 oz carton",pkgCost:2.49,cat:"Canned & Jarred"},{item:"Milk",qty:"¼ cup",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"},{item:"Italian seasoning",qty:"pinch",use:0.04,pkg:"1 oz jar",pkgCost:2.49,cat:"Pantry & Spices",owned:true}],
+   steps:["Bring broth and crushed tomatoes to a gentle simmer.","Add tortellini and cook according to package directions.","Stir in milk and Italian seasoning; warm gently without boiling."]},
+
+  {id:"d120",type:"Dinner",name:"Chicken Enchilada Skillet",budget:2,effort:2,prepTime:"15 min",tags:["Mexican"],
+   desc:"Rotisserie chicken, beans, salsa, and tortillas make a fast deconstructed enchilada dinner.",
+   ings:[{item:"Rotisserie chicken (shredded)",qty:"½ cup",use:2.25,pkg:"1 whole chicken",pkgCost:7.99,cat:"Meat & Fish"},{item:"Black beans",qty:"¼ can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Salsa",qty:"¼ cup",use:0.45,pkg:"16 oz jar",pkgCost:3.99,cat:"Canned & Jarred"},{item:"Flour tortillas",qty:"1",use:0.3,pkg:"10-count pack",pkgCost:2.99,cat:"Grains & Bread"},{item:"Shredded cheddar cheese",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Warm chicken, drained beans, and salsa in a skillet.","Cut tortilla into strips and stir into the mixture.","Top with cheese, cover, and cook until melted."]},
+
+  {id:"d121",type:"Dinner",name:"Ranch Chicken Quesadilla",budget:2,effort:1,prepTime:"10 min",tags:["American","Mexican"],
+   desc:"Chicken and cheese folded into a crisp tortilla with a little ranch-style seasoning.",
+   ings:[{item:"Flour tortillas",qty:"1",use:0.3,pkg:"10-count pack",pkgCost:2.99,cat:"Grains & Bread"},{item:"Rotisserie chicken (shredded)",qty:"½ cup",use:2.25,pkg:"1 whole chicken",pkgCost:7.99,cat:"Meat & Fish"},{item:"Shredded cheddar cheese",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Mayonnaise",qty:"1 tsp",use:0.2,pkg:"15 oz jar",pkgCost:3.49,cat:"Pantry & Spices"}],
+   steps:["Mix chicken with a little mayonnaise, garlic powder, and pepper.","Spread chicken and cheese over half the tortilla and fold.","Toast in a skillet until golden on both sides and hot throughout."]},
+
+  {id:"d122",type:"Dinner",name:"Pesto White Bean Rice Bowl",budget:2,effort:1,prepTime:"12 min",tags:["Vegetarian","Italian"],
+   desc:"White beans warmed with pesto and spooned over rice. An easy meatless dinner from pantry ingredients.",
+   ings:[{item:"Cannellini beans",qty:"½ can",use:1.09,pkg:"15 oz can",pkgCost:1.09,cat:"Canned & Jarred"},{item:"Basil pesto",qty:"1 tbsp",use:0.55,pkg:"6.5 oz jar",pkgCost:3.49,cat:"Canned & Jarred"},{item:"Microwave rice pouch",qty:"1 pouch",use:1.49,pkg:"8.8 oz pouch",pkgCost:1.49,cat:"Grains & Bread"},{item:"Baby spinach",qty:"½ cup",use:0.45,pkg:"5 oz bag",pkgCost:2.49,cat:"Produce"},{item:"Grated Parmesan",qty:"1 tbsp",use:0.45,pkg:"5 oz tub",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Heat rice according to the package.","Warm drained beans with pesto and spinach until the spinach wilts.","Serve over rice and top with Parmesan."]},
+
+  {id:"d123",type:"Dinner",name:"Spanish Rice & Eggs",budget:2,effort:2,prepTime:"18 min",tags:["Vegetarian","Mexican"],
+   desc:"Tomato-seasoned rice topped with eggs. Use microwave rice to make this even faster.",
+   ings:[{item:"Microwave rice pouch",qty:"1 pouch",use:1.49,pkg:"8.8 oz pouch",pkgCost:1.49,cat:"Grains & Bread"},{item:"Diced tomatoes",qty:"¼ can",use:0.99,pkg:"14.5 oz can",pkgCost:0.99,cat:"Canned & Jarred"},{item:"Eggs",qty:"2",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Shredded cheddar cheese",qty:"2 tbsp",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Taco seasoning",qty:"¼ packet",use:0.99,pkg:"1 oz packet",pkgCost:0.99,cat:"Pantry & Spices"}],
+   steps:["Warm rice with tomatoes and taco seasoning in a skillet.","Fry or scramble the eggs in a separate pan.","Serve eggs over the tomato rice with cheese."]},
+
+  {id:"d124",type:"Dinner",name:"Lemon Chickpea Couscous",budget:1,effort:1,prepTime:"12 min",tags:["Vegetarian","Mediterranean"],
+   desc:"Couscous and chickpeas tossed with lemon and olive oil. A quick, inexpensive dinner with almost no chopping.",
+   ings:[{item:"Couscous",qty:"½ cup",use:0.55,pkg:"10 oz box",pkgCost:2.49,cat:"Grains & Bread"},{item:"Chickpeas",qty:"½ can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Lemon",qty:"½",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Feta cheese",qty:"1 tbsp",use:0.55,pkg:"6 oz block",pkgCost:3.49,cat:"Dairy & Eggs"},{item:"Baby spinach",qty:"handful",use:0.45,pkg:"5 oz bag",pkgCost:2.49,cat:"Produce"},{item:"Olive oil",qty:"1 tsp",use:0.1,pkg:"33.8 oz bottle",pkgCost:7.99,cat:"Pantry & Spices",owned:true}],
+   steps:["Prepare couscous with boiling water according to the package.","Drain chickpeas and stir into hot couscous with spinach.","Finish with lemon juice, olive oil, and feta."]},
+
+  {id:"d125",type:"Dinner",name:"Greek Chicken Pita Bowl",budget:2,effort:2,prepTime:"15 min",tags:["Mediterranean"],
+   desc:"Rotisserie chicken, cucumber, tomato, and pita with a quick yogurt sauce. A simple dinner with fresh flavor.",
+   ings:[{item:"Rotisserie chicken (shredded)",qty:"½ cup",use:2.25,pkg:"1 whole chicken",pkgCost:7.99,cat:"Meat & Fish"},{item:"Pita bread",qty:"1",use:0.58,pkg:"6-count pack",pkgCost:3.49,cat:"Grains & Bread"},{item:"Cucumber",qty:"¼",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Tomato",qty:"½",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Greek yogurt",qty:"2 tbsp",use:0.75,pkg:"32 oz tub",pkgCost:4.99,cat:"Dairy & Eggs"}],
+   steps:["Mix yogurt with lemon juice, salt, and pepper.","Warm pita and cut into wedges.","Serve chicken with chopped cucumber, tomato, pita, and yogurt sauce."]},
+
+  {id:"d126",type:"Dinner",name:"Salsa Verde-Style Bean Skillet",budget:1,effort:1,prepTime:"12 min",tags:["Vegetarian","Mexican"],
+   desc:"Beans simmered with salsa and green chiles, then served with tortillas. A cheap one-pan dinner.",
+   ings:[{item:"Pinto beans",qty:"1 can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Diced green chiles",qty:"½ can",use:0.45,pkg:"4 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Salsa",qty:"¼ cup",use:0.45,pkg:"16 oz jar",pkgCost:3.99,cat:"Canned & Jarred"},{item:"Corn tortillas",qty:"3",use:0.2,pkg:"30-count pack",pkgCost:2.99,cat:"Grains & Bread"},{item:"Shredded cheddar cheese",qty:"2 tbsp",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Drain beans and add to a skillet with green chiles and salsa.","Simmer 6–8 minutes until hot and thickened.","Serve with warmed tortillas and optional cheese."]},
+
+  {id:"d127",type:"Dinner",name:"Cajun Sausage Pasta",budget:1,effort:2,prepTime:"18 min",tags:["American"],
+   desc:"Smoked sausage and pasta tossed with a creamy paprika-style sauce. Easy to make in one pot.",
+   ings:[{item:"Pasta",qty:"3 oz",use:0.5,pkg:"1 lb box",pkgCost:1.99,cat:"Grains & Bread"},{item:"Smoked kielbasa",qty:"½ link",use:1.25,pkg:"14 oz package",pkgCost:3.49,cat:"Meat & Fish"},{item:"Milk",qty:"¼ cup",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"},{item:"Grated Parmesan",qty:"2 tbsp",use:0.45,pkg:"5 oz tub",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Chili powder",qty:"pinch",use:0.04,pkg:"2.5 oz jar",pkgCost:2.49,cat:"Pantry & Spices",owned:true}],
+   steps:["Cook pasta according to package directions and drain.","Brown sliced kielbasa in the same pot.","Add milk, Parmesan, and a pinch of chili powder or Cajun seasoning; toss with pasta."]},
+
+  {id:"d128",type:"Dinner",name:"Cheesy Ravioli-Style Skillet",budget:1,effort:2,prepTime:"15 min",tags:["Italian","Vegetarian"],
+   desc:"Cheese-filled pasta warmed in marinara with mozzarella. Use refrigerated tortellini or ravioli for the easiest version.",
+   ings:[{item:"Refrigerated cheese tortellini",qty:"1 cup",use:1.75,pkg:"9 oz package",pkgCost:3.49,cat:"Grains & Bread"},{item:"Marinara sauce",qty:"½ cup",use:0.65,pkg:"24 oz jar",pkgCost:2.49,cat:"Canned & Jarred"},{item:"Shredded mozzarella",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Italian seasoning",qty:"pinch",use:0.04,pkg:"1 oz jar",pkgCost:2.49,cat:"Pantry & Spices",owned:true}],
+   steps:["Cook tortellini according to package directions.","Warm marinara in a skillet and add the drained pasta.","Top with mozzarella, cover until melted, and sprinkle with Italian seasoning."]},
+
+  {id:"d129",type:"Dinner",name:"Peanut Curry Ramen",budget:1,effort:1,prepTime:"10 min",tags:["Asian","Vegetarian"],
+   desc:"Instant noodles in a creamy peanut-curry broth. A five-minute sauce makes basic ramen feel like a real dinner.",
+   ings:[{item:"Instant ramen",qty:"1 pack",use:0.49,pkg:"6-pack",pkgCost:2.79,cat:"Grains & Bread"},{item:"Peanut butter",qty:"1 tbsp",use:0.35,pkg:"16 oz jar",pkgCost:4.49,cat:"Pantry & Spices"},{item:"Curry powder",qty:"½ tsp",use:0.08,pkg:"2 oz jar",pkgCost:2.49,cat:"Pantry & Spices",owned:true},{item:"Milk",qty:"¼ cup",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"},{item:"Soy sauce",qty:"1 tsp",use:0.15,pkg:"10 oz bottle",pkgCost:2.49,cat:"Pantry & Spices",owned:true}],
+   steps:["Cook ramen noodles in water, using only part of the seasoning packet.","Whisk peanut butter, curry powder, milk, soy sauce, and a little hot noodle water in a bowl.","Drain most of the noodles, toss with sauce, and warm together briefly."]},
+
+  {id:"d130",type:"Dinner",name:"Kielbasa & Potato Skillet",budget:1,effort:2,prepTime:"18 min",tags:["American"],
+   desc:"Smoked sausage and microwave-softened potatoes browned together in one skillet. Cheap, filling, and easy to customize.",
+   ings:[{item:"Smoked kielbasa",qty:"½ link",use:1.25,pkg:"14 oz package",pkgCost:3.49,cat:"Meat & Fish"},{item:"Russet potato",qty:"1 medium",use:0.45,pkg:"5 lb bag",pkgCost:3.99,cat:"Produce"},{item:"Bell pepper",qty:"¼",use:0.45,pkg:"Each",pkgCost:0.89,cat:"Produce"},{item:"Olive oil",qty:"1 tsp",use:0.1,pkg:"33.8 oz bottle",pkgCost:7.99,cat:"Pantry & Spices",owned:true}],
+   steps:["Dice potato and microwave in a covered bowl with a splash of water for 4–5 minutes until nearly tender.","Slice kielbasa and pepper.","Brown everything together in an oiled skillet until the potatoes are golden and sausage is hot."]},
+
+  {id:"d131",type:"Dinner",name:"Easy Salmon Cakes",budget:2,effort:2,prepTime:"18 min",tags:["American"],
+   desc:"Canned salmon mixed with egg and crumbs, then pan-fried into simple patties. Serve with rice or salad.",
+   ings:[{item:"Canned salmon",qty:"1 can",use:1.75,pkg:"6 oz can",pkgCost:3.49,cat:"Canned & Jarred"},{item:"Eggs",qty:"1",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Crackers",qty:"¼ cup crushed",use:0.45,pkg:"13 oz box",pkgCost:3.49,cat:"Grains & Bread"},{item:"Mayonnaise",qty:"1 tbsp",use:0.2,pkg:"15 oz jar",pkgCost:3.49,cat:"Pantry & Spices"},{item:"Lemon",qty:"¼",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"}],
+   steps:["Drain salmon and remove any large bones or skin if desired.","Mix salmon with egg, crushed crackers, mayonnaise, lemon, salt, and pepper.","Shape into two patties and pan-fry in a little oil for 3–4 minutes per side until browned and hot."]},
+
+  {id:"d132",type:"Dinner",name:"Tuna Melt Pasta",budget:1,effort:2,prepTime:"15 min",tags:["American"],
+   desc:"A warm pasta bowl with tuna, cheddar, and a little milk. Like a tuna melt in easy dinner form.",
+   ings:[{item:"Pasta",qty:"3 oz",use:0.5,pkg:"1 lb box",pkgCost:1.99,cat:"Grains & Bread"},{item:"Canned tuna",qty:"½ can",use:1.19,pkg:"5 oz can",pkgCost:1.19,cat:"Canned & Jarred"},{item:"Shredded cheddar cheese",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Milk",qty:"¼ cup",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"},{item:"Frozen peas",qty:"¼ cup",use:0.35,pkg:"12 oz bag",pkgCost:1.99,cat:"Produce"}],
+   steps:["Cook pasta and peas together during the last 2 minutes; drain.","Stir in drained tuna, milk, and cheddar over low heat.","Cook until creamy and the cheese melts; season with pepper."]},
+
+  {id:"d133",type:"Dinner",name:"Tomato Spinach Orzo",budget:1,effort:2,prepTime:"18 min",tags:["Vegetarian","Mediterranean"],
+   desc:"Orzo simmered with tomato and broth, finished with spinach and Parmesan. One pot and very little chopping.",
+   ings:[{item:"Orzo",qty:"⅓ cup",use:0.55,pkg:"1 lb box",pkgCost:2.49,cat:"Grains & Bread"},{item:"Vegetable broth",qty:"1 cup",use:0.25,pkg:"32 oz carton",pkgCost:2.49,cat:"Canned & Jarred"},{item:"Diced tomatoes",qty:"½ can",use:0.99,pkg:"14.5 oz can",pkgCost:0.99,cat:"Canned & Jarred"},{item:"Baby spinach",qty:"½ cup",use:0.45,pkg:"5 oz bag",pkgCost:2.49,cat:"Produce"},{item:"Grated Parmesan",qty:"2 tbsp",use:0.45,pkg:"5 oz tub",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Add orzo, broth, and tomatoes to a saucepan.","Simmer, stirring often, until orzo is tender and most liquid is absorbed.","Stir in spinach and Parmesan until the spinach wilts."]},
+
+  {id:"d134",type:"Dinner",name:"Creamy Mushroom Butter Noodles",budget:1,effort:2,prepTime:"15 min",tags:["Vegetarian","American"],
+   desc:"Pasta tossed with buttery mushrooms and a splash of milk. A simple one-pan comfort meal.",
+   ings:[{item:"Pasta",qty:"3 oz",use:0.5,pkg:"1 lb box",pkgCost:1.99,cat:"Grains & Bread"},{item:"Sliced mushrooms",qty:"½ cup",use:0.75,pkg:"8 oz package",pkgCost:1.99,cat:"Produce"},{item:"Butter",qty:"1 tbsp",use:0.2,pkg:"1 lb (4 sticks)",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Milk",qty:"2 tbsp",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"},{item:"Grated Parmesan",qty:"2 tbsp",use:0.45,pkg:"5 oz tub",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Cook pasta according to package directions.","Sauté mushrooms in butter until browned.","Add milk, Parmesan, and pasta; toss until coated."]},
+
+  {id:"d135",type:"Dinner",name:"Cheesy Bean Enchilada Bake",budget:1,effort:2,prepTime:"20 min",tags:["Vegetarian","Mexican"],
+   desc:"Tortilla pieces layered with beans, salsa, and cheese in a small baking dish. Easy enchilada flavor without rolling anything.",
+   ings:[{item:"Flour tortillas",qty:"2",use:0.3,pkg:"10-count pack",pkgCost:2.99,cat:"Grains & Bread"},{item:"Black beans",qty:"½ can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Salsa",qty:"½ cup",use:0.45,pkg:"16 oz jar",pkgCost:3.99,cat:"Canned & Jarred"},{item:"Shredded cheddar cheese",qty:"½ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Sour cream",qty:"1 tbsp",use:0.25,pkg:"16 oz tub",pkgCost:2.49,cat:"Dairy & Eggs"}],
+   steps:["Heat oven to 375°F. Cut tortillas into strips.","Layer tortilla strips, drained beans, salsa, and cheese in a small baking dish.","Bake 12–15 minutes until hot and bubbly; top with sour cream."]},
+
+  {id:"d136",type:"Dinner",name:"Buffalo Chicken Rice Bowl",budget:2,effort:1,prepTime:"12 min",tags:["American"],
+   desc:"Rotisserie chicken tossed in hot sauce over microwave rice with a creamy drizzle. A quick spicy dinner.",
+   ings:[{item:"Rotisserie chicken (shredded)",qty:"¾ cup",use:2.25,pkg:"1 whole chicken",pkgCost:7.99,cat:"Meat & Fish"},{item:"Hot sauce",qty:"1 tbsp",use:0.05,pkg:"5 oz bottle",pkgCost:1.99,cat:"Pantry & Spices"},{item:"Microwave rice pouch",qty:"1 pouch",use:1.49,pkg:"8.8 oz pouch",pkgCost:1.49,cat:"Grains & Bread"},{item:"Greek yogurt",qty:"2 tbsp",use:0.75,pkg:"32 oz tub",pkgCost:4.99,cat:"Dairy & Eggs"}],
+   steps:["Microwave rice according to the package.","Warm chicken in a skillet with hot sauce until steaming.","Serve over rice with yogurt on top to cool the heat."]},
+
+  {id:"d137",type:"Dinner",name:"Fajita Veggie Tacos",budget:1,effort:2,prepTime:"15 min",tags:["Vegan","Vegetarian","Mexican"],
+   desc:"Peppers and onions cooked with taco seasoning and tucked into warm tortillas. Add beans for extra protein.",
+   ings:[{item:"Bell pepper",qty:"1",use:0.45,pkg:"Each",pkgCost:0.89,cat:"Produce"},{item:"Yellow onion",qty:"½",use:0.25,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Black beans",qty:"½ can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Corn tortillas",qty:"3",use:0.2,pkg:"30-count pack",pkgCost:2.99,cat:"Grains & Bread"},{item:"Taco seasoning",qty:"½ packet",use:0.99,pkg:"1 oz packet",pkgCost:0.99,cat:"Pantry & Spices"},{item:"Olive oil",qty:"1 tsp",use:0.1,pkg:"33.8 oz bottle",pkgCost:7.99,cat:"Pantry & Spices",owned:true}],
+   steps:["Slice pepper and onion.","Cook in a lightly oiled skillet with taco seasoning until softened.","Warm drained beans and tortillas; fill tortillas with vegetables and beans."]},
+
+  {id:"d138",type:"Dinner",name:"Crispy Chickpea Pita Gyros",budget:1,effort:2,prepTime:"15 min",tags:["Vegetarian","Mediterranean"],
+   desc:"Chickpeas browned with seasoning and served in pita with a quick yogurt sauce and cucumber.",
+   ings:[{item:"Chickpeas",qty:"1 can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Pita bread",qty:"1",use:0.58,pkg:"6-count pack",pkgCost:3.49,cat:"Grains & Bread"},{item:"Cucumber",qty:"¼",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Greek yogurt",qty:"2 tbsp",use:0.75,pkg:"32 oz tub",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Garlic powder",qty:"pinch",use:0.04,pkg:"3.4 oz jar",pkgCost:2.49,cat:"Pantry & Spices",owned:true},{item:"Olive oil",qty:"1 tsp",use:0.1,pkg:"33.8 oz bottle",pkgCost:7.99,cat:"Pantry & Spices",owned:true}],
+   steps:["Drain chickpeas and pan-fry with oil, garlic powder, and paprika until browned.","Mix yogurt with cucumber, lemon, salt, and pepper.","Stuff pita with chickpeas and sauce."]},
+
+  {id:"d139",type:"Dinner",name:"BBQ Beans on Garlic Toast",budget:1,effort:1,prepTime:"10 min",tags:["Vegetarian","American"],
+   desc:"Warm beans in barbecue sauce served over buttery garlic toast. A very cheap pantry dinner.",
+   ings:[{item:"Black beans",qty:"1 can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"BBQ sauce",qty:"2 tbsp",use:0.25,pkg:"18 oz bottle",pkgCost:2.49,cat:"Pantry & Spices"},{item:"Bread",qty:"2 slices",use:0.3,pkg:"20-slice loaf",pkgCost:2.99,cat:"Grains & Bread"},{item:"Butter",qty:"1 tsp",use:0.2,pkg:"1 lb (4 sticks)",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Garlic powder",qty:"pinch",use:0.04,pkg:"3.4 oz jar",pkgCost:2.49,cat:"Pantry & Spices",owned:true}],
+   steps:["Drain beans and warm in a small saucepan with barbecue sauce.","Toast bread and spread with butter and garlic powder.","Spoon hot beans over the toast."]},
+
+  {id:"d140",type:"Dinner",name:"Loaded Nacho Potato Wedges",budget:1,effort:2,prepTime:"20 min",tags:["Mexican","American"],
+   desc:"Microwave-softened potato wedges crisped in a skillet and topped with beans, salsa, and cheese.",
+   ings:[{item:"Russet potato",qty:"1 large",use:0.45,pkg:"5 lb bag",pkgCost:3.99,cat:"Produce"},{item:"Black beans",qty:"¼ can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Shredded cheddar cheese",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Salsa",qty:"2 tbsp",use:0.45,pkg:"16 oz jar",pkgCost:3.99,cat:"Canned & Jarred"},{item:"Sour cream",qty:"1 tbsp",use:0.25,pkg:"16 oz tub",pkgCost:2.49,cat:"Dairy & Eggs"}],
+   steps:["Cut potato into wedges and microwave 4 minutes to soften.","Pan-fry or air-fry wedges until golden and cooked through.","Top with warm beans, cheese, salsa, and sour cream."]},
+
+  {id:"d141",type:"Dinner",name:"Sausage Gnocchi Skillet",budget:2,effort:2,prepTime:"15 min",tags:["Italian"],
+   desc:"Gnocchi and smoked sausage cooked together with marinara. A filling one-pan meal with very few ingredients.",
+   ings:[{item:"Shelf-stable potato gnocchi",qty:"1 cup",use:1.25,pkg:"16 oz package",pkgCost:2.49,cat:"Grains & Bread"},{item:"Smoked kielbasa",qty:"½ link",use:1.25,pkg:"14 oz package",pkgCost:3.49,cat:"Meat & Fish"},{item:"Marinara sauce",qty:"½ cup",use:0.65,pkg:"24 oz jar",pkgCost:2.49,cat:"Canned & Jarred"},{item:"Grated Parmesan",qty:"1 tbsp",use:0.45,pkg:"5 oz tub",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Slice kielbasa and brown in a skillet.","Add gnocchi and marinara with a splash of water.","Cover and simmer until gnocchi are tender, stirring occasionally; finish with Parmesan."]},
+
+  {id:"d142",type:"Dinner",name:"Ground Turkey Teriyaki Bowl",budget:2,effort:2,prepTime:"18 min",tags:["Asian"],
+   desc:"Ground turkey cooked with teriyaki sauce and served over rice. An easy skillet dinner with familiar ingredients.",
+   ings:[{item:"Ground turkey",qty:"½ lb",use:2.5,pkg:"1 lb pack",pkgCost:4.99,cat:"Meat & Fish"},{item:"Teriyaki sauce",qty:"2 tbsp",use:0.25,pkg:"12 oz bottle",pkgCost:2.99,cat:"Pantry & Spices"},{item:"Microwave rice pouch",qty:"1 pouch",use:1.49,pkg:"8.8 oz pouch",pkgCost:1.49,cat:"Grains & Bread"},{item:"Frozen broccoli",qty:"½ cup",use:0.65,pkg:"12 oz bag",pkgCost:1.99,cat:"Produce"}],
+   steps:["Brown ground turkey in a skillet until fully cooked, breaking it up as it cooks.","Stir in teriyaki sauce and simmer 2 minutes.","Microwave rice and broccoli and serve the turkey over the top."]},
+
+  {id:"d143",type:"Dinner",name:"Chicken Taco Pasta",budget:2,effort:2,prepTime:"18 min",tags:["Mexican","American"],
+   desc:"Pasta tossed with rotisserie chicken, salsa, beans, and cheddar for a fast taco-inspired dinner.",
+   ings:[{item:"Pasta",qty:"3 oz",use:0.5,pkg:"1 lb box",pkgCost:1.99,cat:"Grains & Bread"},{item:"Rotisserie chicken (shredded)",qty:"½ cup",use:2.25,pkg:"1 whole chicken",pkgCost:7.99,cat:"Meat & Fish"},{item:"Salsa",qty:"¼ cup",use:0.45,pkg:"16 oz jar",pkgCost:3.99,cat:"Canned & Jarred"},{item:"Black beans",qty:"¼ can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Shredded cheddar cheese",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Cook pasta according to the package and drain.","Warm chicken, drained beans, and salsa in a skillet.","Toss with pasta and cheese until the cheese melts."]},
+
+  {id:"d144",type:"Dinner",name:"Lemon Butter Chicken Pasta",budget:2,effort:2,prepTime:"18 min",tags:["Italian","American"],
+   desc:"Ready-cooked chicken tossed with pasta, lemon, butter, and Parmesan. Bright, simple, and fast.",
+   ings:[{item:"Pasta",qty:"3 oz",use:0.5,pkg:"1 lb box",pkgCost:1.99,cat:"Grains & Bread"},{item:"Rotisserie chicken (shredded)",qty:"½ cup",use:2.25,pkg:"1 whole chicken",pkgCost:7.99,cat:"Meat & Fish"},{item:"Butter",qty:"1 tbsp",use:0.2,pkg:"1 lb (4 sticks)",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Lemon",qty:"¼",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Grated Parmesan",qty:"2 tbsp",use:0.45,pkg:"5 oz tub",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Cook pasta and reserve a little pasta water.","Warm chicken in butter with lemon juice.","Toss with pasta, Parmesan, and enough pasta water to create a light sauce."]},
+
+  {id:"d145",type:"Dinner",name:"Pesto Pea Pasta",budget:1,effort:2,prepTime:"15 min",tags:["Vegetarian","Italian"],
+   desc:"Pasta with pesto and frozen peas. The peas cook in the pasta water, making this a low-dish dinner.",
+   ings:[{item:"Pasta",qty:"3 oz",use:0.5,pkg:"1 lb box",pkgCost:1.99,cat:"Grains & Bread"},{item:"Frozen peas",qty:"½ cup",use:0.35,pkg:"12 oz bag",pkgCost:1.99,cat:"Produce"},{item:"Basil pesto",qty:"1 tbsp",use:0.55,pkg:"6.5 oz jar",pkgCost:3.49,cat:"Canned & Jarred"},{item:"Grated Parmesan",qty:"1 tbsp",use:0.45,pkg:"5 oz tub",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Cook pasta according to the package.","Add peas during the final 2 minutes of cooking, then drain.","Stir in pesto and Parmesan with a splash of pasta water."]},
+
+  {id:"d146",type:"Dinner",name:"Creamy Mushroom Pasta",budget:1,effort:2,prepTime:"18 min",tags:["Vegetarian","Italian"],
+   desc:"Pasta with sautéed mushrooms and a simple cream-cheese sauce. Comfort food without complicated steps.",
+   ings:[{item:"Pasta",qty:"3 oz",use:0.5,pkg:"1 lb box",pkgCost:1.99,cat:"Grains & Bread"},{item:"Sliced mushrooms",qty:"½ cup",use:0.75,pkg:"8 oz package",pkgCost:1.99,cat:"Produce"},{item:"Cream cheese",qty:"1 tbsp",use:0.44,pkg:"8 oz block",pkgCost:3.49,cat:"Dairy & Eggs"},{item:"Milk",qty:"¼ cup",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"},{item:"Grated Parmesan",qty:"1 tbsp",use:0.45,pkg:"5 oz tub",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Cook pasta according to the package.","Sauté mushrooms in a little oil until soft.","Stir in cream cheese and milk until smooth, then toss with pasta and Parmesan."]},
+
+  {id:"d147",type:"Dinner",name:"Sausage & Cabbage Skillet",budget:1,effort:2,prepTime:"18 min",tags:["American"],
+   desc:"Smoked sausage and coleslaw mix cooked together in a skillet. A cheap, quick meal with built-in vegetables.",
+   ings:[{item:"Smoked kielbasa",qty:"½ link",use:1.25,pkg:"14 oz package",pkgCost:3.49,cat:"Meat & Fish"},{item:"Coleslaw mix",qty:"1 cup",use:0.55,pkg:"14 oz bag",pkgCost:1.99,cat:"Produce"},{item:"Butter",qty:"1 tsp",use:0.2,pkg:"1 lb (4 sticks)",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Soy sauce",qty:"1 tsp",use:0.15,pkg:"10 oz bottle",pkgCost:2.49,cat:"Pantry & Spices",owned:true}],
+   steps:["Slice kielbasa and brown in a skillet.","Add coleslaw mix and butter; cook 5–7 minutes until softened.","Season with soy sauce and black pepper."]},
+
+  {id:"d148",type:"Dinner",name:"Creamy White Bean Tomato Skillet",budget:1,effort:2,prepTime:"15 min",tags:["Vegetarian","Italian"],
+   desc:"White beans simmered in marinara with spinach and Parmesan. Eat alone or with toast for a fast meatless dinner.",
+   ings:[{item:"Cannellini beans",qty:"1 can",use:1.09,pkg:"15 oz can",pkgCost:1.09,cat:"Canned & Jarred"},{item:"Marinara sauce",qty:"½ cup",use:0.65,pkg:"24 oz jar",pkgCost:2.49,cat:"Canned & Jarred"},{item:"Baby spinach",qty:"½ cup",use:0.45,pkg:"5 oz bag",pkgCost:2.49,cat:"Produce"},{item:"Grated Parmesan",qty:"2 tbsp",use:0.45,pkg:"5 oz tub",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Bread",qty:"1 slice",use:0.3,pkg:"20-slice loaf",pkgCost:2.99,cat:"Grains & Bread"}],
+   steps:["Drain and rinse beans.","Simmer beans with marinara for 6–8 minutes.","Stir in spinach until wilted and top with Parmesan; serve with toast."]},
+
+  {id:"d149",type:"Dinner",name:"Easy Chicken & Corn Chowder Bowl",budget:2,effort:2,prepTime:"18 min",tags:["American"],
+   desc:"Rotisserie chicken, corn, broth, and milk make a quick creamy soup. Minimal chopping and one pot.",
+   ings:[{item:"Rotisserie chicken (shredded)",qty:"½ cup",use:2.25,pkg:"1 whole chicken",pkgCost:7.99,cat:"Meat & Fish"},{item:"Canned corn",qty:"½ can",use:0.3,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Vegetable broth",qty:"1 cup",use:0.25,pkg:"32 oz carton",pkgCost:2.49,cat:"Canned & Jarred"},{item:"Milk",qty:"¼ cup",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"},{item:"Russet potato",qty:"½",use:0.45,pkg:"5 lb bag",pkgCost:3.99,cat:"Produce"}],
+   steps:["Dice potato small and simmer in broth until tender, about 8–10 minutes.","Stir in corn, chicken, and milk.","Heat until steaming, season with salt and pepper, and lightly mash some potato to thicken."]},
+
+  {id:"d150",type:"Dinner",name:"Simple Chickpea Tomato Curry",budget:2,effort:2,prepTime:"15 min",tags:["Vegetarian","Asian"],
+   desc:"Chickpeas simmered with tomatoes and curry powder for a simple sauce. Serve with rice or naan.",
+   ings:[{item:"Chickpeas",qty:"1 can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Crushed tomatoes",qty:"½ cup",use:0.75,pkg:"28 oz can",pkgCost:1.49,cat:"Canned & Jarred"},{item:"Curry powder",qty:"1 tsp",use:0.08,pkg:"2 oz jar",pkgCost:2.49,cat:"Pantry & Spices",owned:true},{item:"Coconut milk",qty:"¼ can",use:0.9,pkg:"13.5 oz can",pkgCost:1.79,cat:"Canned & Jarred"},{item:"Mini naan",qty:"1",use:0.87,pkg:"4-count pack",pkgCost:3.49,cat:"Grains & Bread"}],
+   steps:["Drain chickpeas and add to a saucepan with tomatoes, curry powder, and coconut milk.","Simmer 10 minutes, stirring occasionally.","Warm naan and serve alongside."]},
+
+  {id:"d151",type:"Dinner",name:"Cheesy Chicken & Rice Bowl",budget:2,effort:1,prepTime:"12 min",tags:["American"],
+   desc:"Rotisserie chicken, microwave rice, and cheddar become a warm, filling dinner in one bowl.",
+   ings:[{item:"Rotisserie chicken (shredded)",qty:"½ cup",use:2.25,pkg:"1 whole chicken",pkgCost:7.99,cat:"Meat & Fish"},{item:"Microwave rice pouch",qty:"1 pouch",use:1.49,pkg:"8.8 oz pouch",pkgCost:1.49,cat:"Grains & Bread"},{item:"Shredded cheddar cheese",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Canned corn",qty:"¼ cup",use:0.3,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"}],
+   steps:["Heat rice according to the package.","Microwave chicken and corn until steaming hot.","Stir together with cheddar until melted; season to taste."]},
+
+  {id:"d152",type:"Dinner",name:"Quick White Bean Garlic Pasta",budget:1,effort:2,prepTime:"15 min",tags:["Vegan","Vegetarian","Italian"],
+   desc:"Pasta tossed with white beans, garlic, olive oil, and lemon. Cheap pantry ingredients make a satisfying meal.",
+   ings:[{item:"Pasta",qty:"3 oz",use:0.5,pkg:"1 lb box",pkgCost:1.99,cat:"Grains & Bread"},{item:"Cannellini beans",qty:"½ can",use:1.09,pkg:"15 oz can",pkgCost:1.09,cat:"Canned & Jarred"},{item:"Minced garlic",qty:"1 tsp",use:0.08,pkg:"8 oz jar",pkgCost:2.49,cat:"Produce"},{item:"Olive oil",qty:"1 tbsp",use:0.1,pkg:"33.8 oz bottle",pkgCost:7.99,cat:"Pantry & Spices",owned:true},{item:"Lemon",qty:"¼",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"}],
+   steps:["Cook pasta and reserve a little pasta water.","Warm garlic gently in olive oil, then add drained beans.","Toss in pasta, lemon juice, and pasta water; season with salt and pepper."]},
+
+  {id:"d153",type:"Dinner",name:"Simple Chicken Naan Pizza",budget:2,effort:1,prepTime:"12 min",tags:["American","Italian"],
+   desc:"Naan topped with marinara, rotisserie chicken, and mozzarella for a quick personal pizza dinner.",
+   ings:[{item:"Mini naan",qty:"1",use:0.87,pkg:"4-count pack",pkgCost:3.49,cat:"Grains & Bread"},{item:"Marinara sauce",qty:"2 tbsp",use:0.65,pkg:"24 oz jar",pkgCost:2.49,cat:"Canned & Jarred"},{item:"Rotisserie chicken (shredded)",qty:"⅓ cup",use:2.25,pkg:"1 whole chicken",pkgCost:7.99,cat:"Meat & Fish"},{item:"Shredded mozzarella",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Spread marinara over naan.","Add chicken and mozzarella.","Bake or toaster-oven toast at 400°F for 6–8 minutes until hot and golden."]},
+
+  {id:"d154",type:"Dinner",name:"Microwave Chili Cheese Potato",budget:1,effort:1,prepTime:"10 min",tags:["American"],
+   desc:"A baked potato topped with canned chili and cheddar. One of the easiest hot dinners you can make.",
+   ings:[{item:"Russet potato",qty:"1 large",use:0.45,pkg:"5 lb bag",pkgCost:3.99,cat:"Produce"},{item:"Canned chili",qty:"½ can",use:1.49,pkg:"15 oz can",pkgCost:1.49,cat:"Canned & Jarred"},{item:"Shredded cheddar cheese",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Sour cream",qty:"1 tbsp",use:0.25,pkg:"16 oz tub",pkgCost:2.49,cat:"Dairy & Eggs"}],
+   steps:["Pierce potato several times and microwave 6–9 minutes until tender.","Heat canned chili in a separate microwave-safe bowl.","Split potato and top with hot chili and cheddar."]},
+
+  {id:"d155",type:"Dinner",name:"Simple Tomato Butter Beans & Toast",budget:1,effort:1,prepTime:"12 min",tags:["Vegetarian","Mediterranean"],
+   desc:"White beans warmed with tomatoes, butter, and herbs, served with toast. A very low-effort meatless meal.",
+   ings:[{item:"Cannellini beans",qty:"1 can",use:1.09,pkg:"15 oz can",pkgCost:1.09,cat:"Canned & Jarred"},{item:"Diced tomatoes",qty:"½ can",use:0.99,pkg:"14.5 oz can",pkgCost:0.99,cat:"Canned & Jarred"},{item:"Butter",qty:"1 tsp",use:0.2,pkg:"1 lb (4 sticks)",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Italian seasoning",qty:"pinch",use:0.04,pkg:"1 oz jar",pkgCost:2.49,cat:"Pantry & Spices",owned:true},{item:"Bread",qty:"2 slices",use:0.3,pkg:"20-slice loaf",pkgCost:2.99,cat:"Grains & Bread"}],
+   steps:["Drain beans and add to a small saucepan with tomatoes and Italian seasoning.","Simmer 8 minutes until hot and slightly thickened; stir in butter.","Serve over toast."]},
+
+  {id:"d156",type:"Dinner",name:"Chicken Parmesan Gnocchi",budget:2,effort:2,prepTime:"15 min",tags:["Italian"],
+   desc:"Gnocchi and rotisserie chicken simmered in marinara and topped with mozzarella. A fast one-pan take on chicken Parmesan.",
+   ings:[{item:"Shelf-stable potato gnocchi",qty:"1 cup",use:1.25,pkg:"16 oz package",pkgCost:2.49,cat:"Grains & Bread"},{item:"Rotisserie chicken (shredded)",qty:"½ cup",use:2.25,pkg:"1 whole chicken",pkgCost:7.99,cat:"Meat & Fish"},{item:"Marinara sauce",qty:"½ cup",use:0.65,pkg:"24 oz jar",pkgCost:2.49,cat:"Canned & Jarred"},{item:"Shredded mozzarella",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Cook gnocchi according to package directions and drain.","Warm chicken and marinara in a skillet.","Add gnocchi, top with mozzarella, cover until melted, and serve."]},
+
+  {id:"d157",type:"Dinner",name:"Creamy Chickpea Spinach Curry",budget:2,effort:2,prepTime:"15 min",tags:["Vegan","Vegetarian","Asian"],
+   desc:"Chickpeas and spinach simmered in coconut milk and curry powder. Serve over microwave rice for an easy meatless dinner.",
+   ings:[{item:"Chickpeas",qty:"1 can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Baby spinach",qty:"1 cup",use:0.45,pkg:"5 oz bag",pkgCost:2.49,cat:"Produce"},{item:"Coconut milk",qty:"½ can",use:0.9,pkg:"13.5 oz can",pkgCost:1.79,cat:"Canned & Jarred"},{item:"Curry powder",qty:"1 tsp",use:0.08,pkg:"2 oz jar",pkgCost:2.49,cat:"Pantry & Spices",owned:true},{item:"Microwave rice pouch",qty:"1 pouch",use:1.49,pkg:"8.8 oz pouch",pkgCost:1.49,cat:"Grains & Bread"}],
+   steps:["Drain chickpeas and add to a skillet with coconut milk and curry powder.","Simmer 8 minutes, then stir in spinach until wilted.","Serve over hot microwave rice."]},
+
+  {id:"d158",type:"Dinner",name:"Lemon Garlic White Bean Couscous",budget:1,effort:1,prepTime:"12 min",tags:["Vegan","Vegetarian","Mediterranean"],
+   desc:"White beans and couscous tossed with lemon and garlic. A one-bowl pantry dinner with very little prep.",
+   ings:[{item:"Couscous",qty:"½ cup",use:0.55,pkg:"10 oz box",pkgCost:2.49,cat:"Grains & Bread"},{item:"Cannellini beans",qty:"½ can",use:1.09,pkg:"15 oz can",pkgCost:1.09,cat:"Canned & Jarred"},{item:"Lemon",qty:"½",use:0.4,pkg:"Each",pkgCost:0.79,cat:"Produce"},{item:"Minced garlic",qty:"1 tsp",use:0.08,pkg:"8 oz jar",pkgCost:2.49,cat:"Produce"},{item:"Baby spinach",qty:"handful",use:0.45,pkg:"5 oz bag",pkgCost:2.49,cat:"Produce"}],
+   steps:["Prepare couscous with boiling water according to the package.","Warm drained white beans with garlic and a splash of olive oil.","Fold beans and spinach into couscous and finish with lemon juice."]},
+
+  {id:"d159",type:"Dinner",name:"Turkey Taco Sweet Potato",budget:3,effort:2,prepTime:"15 min",tags:["Mexican"],
+   desc:"A microwave sweet potato topped with seasoned ground turkey, salsa, and cheese. Filling without needing an oven.",
+   ings:[{item:"Sweet potato",qty:"1 large",use:0.89,pkg:"Each",pkgCost:0.89,cat:"Produce"},{item:"Ground turkey",qty:"¼ lb",use:2.5,pkg:"1 lb pack",pkgCost:4.99,cat:"Meat & Fish"},{item:"Taco seasoning",qty:"¼ packet",use:0.99,pkg:"1 oz packet",pkgCost:0.99,cat:"Pantry & Spices"},{item:"Salsa",qty:"2 tbsp",use:0.45,pkg:"16 oz jar",pkgCost:3.99,cat:"Canned & Jarred"},{item:"Shredded cheddar cheese",qty:"2 tbsp",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Pierce sweet potato and microwave 6–9 minutes until soft.","Brown turkey in a skillet until fully cooked; add taco seasoning and a splash of water.","Split potato and top with turkey, salsa, and cheese."]},
+
+  {id:"d160",type:"Dinner",name:"Ground Turkey Quesadilla Skillet",budget:2,effort:2,prepTime:"15 min",tags:["Mexican"],
+   desc:"Ground turkey, beans, salsa, and cheese served over crisp tortilla wedges. All the quesadilla flavors without careful folding.",
+   ings:[{item:"Ground turkey",qty:"¼ lb",use:2.5,pkg:"1 lb pack",pkgCost:4.99,cat:"Meat & Fish"},{item:"Black beans",qty:"¼ can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Salsa",qty:"¼ cup",use:0.45,pkg:"16 oz jar",pkgCost:3.99,cat:"Canned & Jarred"},{item:"Shredded cheddar cheese",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"},{item:"Flour tortillas",qty:"1",use:0.3,pkg:"10-count pack",pkgCost:2.99,cat:"Grains & Bread"}],
+   steps:["Brown turkey in a skillet until fully cooked.","Add drained beans and salsa; simmer 3 minutes.","Cut tortilla into wedges and toast in a dry skillet; serve the turkey mixture over them with cheese."]},
+
+  {id:"d161",type:"Dinner",name:"Tomato Sausage Rice",budget:1,effort:2,prepTime:"18 min",tags:["American"],
+   desc:"Smoked sausage and rice simmered with tomatoes and broth in one pot. A cheap, satisfying skillet dinner.",
+   ings:[{item:"Smoked kielbasa",qty:"½ link",use:1.25,pkg:"14 oz package",pkgCost:3.49,cat:"Meat & Fish"},{item:"White rice",qty:"½ cup dry",use:0.25,pkg:"5 lb bag",pkgCost:3.99,cat:"Grains & Bread"},{item:"Diced tomatoes",qty:"½ can",use:0.99,pkg:"14.5 oz can",pkgCost:0.99,cat:"Canned & Jarred"},{item:"Vegetable broth",qty:"¾ cup",use:0.25,pkg:"32 oz carton",pkgCost:2.49,cat:"Canned & Jarred"},{item:"Italian seasoning",qty:"pinch",use:0.04,pkg:"1 oz jar",pkgCost:2.49,cat:"Pantry & Spices",owned:true}],
+   steps:["Slice kielbasa and brown in a saucepan.","Stir in rice, tomatoes, broth, and Italian seasoning.","Cover and simmer until rice is tender, adding a little water if needed."]},
+
+  {id:"d162",type:"Dinner",name:"Chicken Pot Pie Biscuit Skillet",budget:2,effort:2,prepTime:"20 min",tags:["American"],
+   desc:"Rotisserie chicken, frozen vegetables, and creamy soup topped with quick biscuits. A shortcut comfort-food dinner.",
+   ings:[{item:"Rotisserie chicken (shredded)",qty:"½ cup",use:2.25,pkg:"1 whole chicken",pkgCost:7.99,cat:"Meat & Fish"},{item:"Frozen mixed vegetables",qty:"½ cup",use:0.45,pkg:"12 oz bag",pkgCost:1.99,cat:"Produce"},{item:"Cream of mushroom soup",qty:"½ can",use:0.75,pkg:"10.5 oz can",pkgCost:1.49,cat:"Canned & Jarred"},{item:"Milk",qty:"¼ cup",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"},{item:"Refrigerated biscuit dough",qty:"2",use:0.5,pkg:"8-count tube",pkgCost:1.99,cat:"Grains & Bread"}],
+   steps:["Heat oven to the biscuit package temperature.","Mix chicken, vegetables, cream soup, and milk in a small oven-safe skillet or dish.","Top with biscuit pieces and bake according to biscuit directions until golden and the filling is bubbling."]},
+
+  {id:"d163",type:"Dinner",name:"Cheesy Spinach Tortellini",budget:2,effort:2,prepTime:"15 min",tags:["Italian","Vegetarian"],
+   desc:"Cheese tortellini tossed with spinach, cream cheese, and Parmesan. Creamy comfort food in one pot.",
+   ings:[{item:"Refrigerated cheese tortellini",qty:"1 cup",use:1.75,pkg:"9 oz package",pkgCost:3.49,cat:"Grains & Bread"},{item:"Baby spinach",qty:"1 cup",use:0.45,pkg:"5 oz bag",pkgCost:2.49,cat:"Produce"},{item:"Cream cheese",qty:"1 tbsp",use:0.44,pkg:"8 oz block",pkgCost:3.49,cat:"Dairy & Eggs"},{item:"Milk",qty:"¼ cup",use:0.25,pkg:"½ gallon",pkgCost:2.99,cat:"Dairy & Eggs"},{item:"Grated Parmesan",qty:"1 tbsp",use:0.45,pkg:"5 oz tub",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Cook tortellini according to the package and drain.","Return to the pot with milk and cream cheese over low heat.","Stir until creamy, fold in spinach until wilted, and top with Parmesan."]},
+
+  {id:"d164",type:"Dinner",name:"Quick Peanut Soy Noodles",budget:1,effort:2,prepTime:"12 min",tags:["Asian","Vegetarian"],
+   desc:"A simple peanut butter and soy sauce noodle bowl that tastes great with frozen vegetables. No special sauces required.",
+   ings:[{item:"Instant ramen",qty:"1 pack",use:0.49,pkg:"6-pack",pkgCost:2.79,cat:"Grains & Bread"},{item:"Peanut butter",qty:"1 tbsp",use:0.35,pkg:"16 oz jar",pkgCost:4.49,cat:"Pantry & Spices"},{item:"Soy sauce",qty:"1 tbsp",use:0.15,pkg:"10 oz bottle",pkgCost:2.49,cat:"Pantry & Spices",owned:true},{item:"Frozen mixed vegetables",qty:"½ cup",use:0.45,pkg:"12 oz bag",pkgCost:1.99,cat:"Produce"},{item:"Hot sauce",qty:"½ tsp",use:0.05,pkg:"5 oz bottle",pkgCost:1.99,cat:"Pantry & Spices"}],
+   steps:["Cook ramen noodles and frozen vegetables together; drain most of the water.","Mix peanut butter, soy sauce, hot sauce, and a spoonful of hot noodle water.","Toss noodles and vegetables with the sauce."]},
+
+  {id:"d165",type:"Dinner",name:"Mexican Bean Stuffed Sweet Potato",budget:1,effort:1,prepTime:"12 min",tags:["Vegan","Vegetarian","Mexican"],
+   desc:"A microwave sweet potato stuffed with black beans, corn, salsa, and lime. An easy, inexpensive meatless dinner.",
+   ings:[{item:"Sweet potato",qty:"1 large",use:0.89,pkg:"Each",pkgCost:0.89,cat:"Produce"},{item:"Black beans",qty:"½ can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Canned corn",qty:"¼ cup",use:0.3,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Salsa",qty:"2 tbsp",use:0.45,pkg:"16 oz jar",pkgCost:3.99,cat:"Canned & Jarred"},{item:"Lime",qty:"¼",use:0.3,pkg:"Each",pkgCost:0.59,cat:"Produce"}],
+   steps:["Pierce sweet potato several times and microwave 6–9 minutes until tender.","Heat drained beans and corn in the microwave.","Split potato and fill with beans, corn, salsa, and lime juice."]},
+
+  {id:"d166",type:"Dinner",name:"Broccoli Pesto Pasta",budget:1,effort:2,prepTime:"15 min",tags:["Vegetarian","Italian"],
+   desc:"Pasta with broccoli and pesto for an easy dinner that uses one pot. Add Parmesan at the end.",
+   ings:[{item:"Pasta",qty:"3 oz",use:0.5,pkg:"1 lb box",pkgCost:1.99,cat:"Grains & Bread"},{item:"Frozen broccoli",qty:"½ cup",use:0.65,pkg:"12 oz bag",pkgCost:1.99,cat:"Produce"},{item:"Basil pesto",qty:"1 tbsp",use:0.55,pkg:"6.5 oz jar",pkgCost:3.49,cat:"Canned & Jarred"},{item:"Grated Parmesan",qty:"2 tbsp",use:0.45,pkg:"5 oz tub",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Cook pasta according to the package and add broccoli for the final 3 minutes.","Drain, reserving a little pasta water.","Stir in pesto and Parmesan with enough pasta water to coat."]},
+
+  {id:"d167",type:"Dinner",name:"One-Pan Tomato Egg Orzo",budget:2,effort:2,prepTime:"18 min",tags:["Vegetarian","Mediterranean"],
+   desc:"Orzo cooked in tomato broth and finished with eggs and cheese. A simple shakshuka-inspired one-pan dinner.",
+   ings:[{item:"Orzo",qty:"⅓ cup",use:0.55,pkg:"1 lb box",pkgCost:2.49,cat:"Grains & Bread"},{item:"Diced tomatoes",qty:"½ can",use:0.99,pkg:"14.5 oz can",pkgCost:0.99,cat:"Canned & Jarred"},{item:"Vegetable broth",qty:"¾ cup",use:0.25,pkg:"32 oz carton",pkgCost:2.49,cat:"Canned & Jarred"},{item:"Eggs",qty:"2",use:0.83,pkg:"1 dozen",pkgCost:4.99,cat:"Dairy & Eggs"},{item:"Feta cheese",qty:"2 tbsp",use:0.55,pkg:"6 oz block",pkgCost:3.49,cat:"Dairy & Eggs"}],
+   steps:["Simmer orzo with tomatoes and broth, stirring often, until nearly tender.","Make two small wells and crack in the eggs.","Cover and cook gently until egg whites are set; finish with feta."]},
+
+  {id:"d168",type:"Dinner",name:"Maple Dijon Sausage & Veggies",budget:1,effort:2,prepTime:"18 min",tags:["American"],
+   desc:"Smoked sausage and frozen vegetables tossed with a quick maple-mustard glaze. A one-pan dinner with minimal prep.",
+   ings:[{item:"Smoked kielbasa",qty:"½ link",use:1.25,pkg:"14 oz package",pkgCost:3.49,cat:"Meat & Fish"},{item:"Frozen mixed vegetables",qty:"1 cup",use:0.45,pkg:"12 oz bag",pkgCost:1.99,cat:"Produce"},{item:"Maple syrup",qty:"1 tbsp",use:0.5,pkg:"12 oz bottle",pkgCost:5.49,cat:"Pantry & Spices"},{item:"Dijon or yellow mustard",qty:"1 tsp",use:0.08,pkg:"12 oz bottle",pkgCost:1.99,cat:"Pantry & Spices"},{item:"Olive oil",qty:"1 tsp",use:0.1,pkg:"33.8 oz bottle",pkgCost:7.99,cat:"Pantry & Spices",owned:true}],
+   steps:["Slice sausage and brown in a skillet.","Add frozen vegetables and cook until hot and tender.","Stir maple syrup and mustard together, pour into the skillet, and toss until coated."]},
+
+  {id:"d169",type:"Dinner",name:"Garlic Parmesan Beans & Rice",budget:2,effort:1,prepTime:"12 min",tags:["Vegetarian","American"],
+   desc:"Beans and microwave rice tossed with garlic, olive oil, and Parmesan. Fast pantry comfort food.",
+   ings:[{item:"Cannellini beans",qty:"½ can",use:1.09,pkg:"15 oz can",pkgCost:1.09,cat:"Canned & Jarred"},{item:"Microwave rice pouch",qty:"1 pouch",use:1.49,pkg:"8.8 oz pouch",pkgCost:1.49,cat:"Grains & Bread"},{item:"Minced garlic",qty:"1 tsp",use:0.08,pkg:"8 oz jar",pkgCost:2.49,cat:"Produce"},{item:"Olive oil",qty:"1 tsp",use:0.1,pkg:"33.8 oz bottle",pkgCost:7.99,cat:"Pantry & Spices",owned:true},{item:"Grated Parmesan",qty:"2 tbsp",use:0.45,pkg:"5 oz tub",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Heat rice according to package directions.","Warm drained beans with garlic and olive oil in a skillet.","Fold in rice and Parmesan, season with pepper, and serve."]},
+
+  {id:"d170",type:"Dinner",name:"Marinara White Bean Gnocchi",budget:2,effort:2,prepTime:"15 min",tags:["Vegetarian","Italian"],
+   desc:"Gnocchi and white beans simmered in marinara with Parmesan. A satisfying meatless one-pan dinner.",
+   ings:[{item:"Shelf-stable potato gnocchi",qty:"1 cup",use:1.25,pkg:"16 oz package",pkgCost:2.49,cat:"Grains & Bread"},{item:"Cannellini beans",qty:"½ can",use:1.09,pkg:"15 oz can",pkgCost:1.09,cat:"Canned & Jarred"},{item:"Marinara sauce",qty:"½ cup",use:0.65,pkg:"24 oz jar",pkgCost:2.49,cat:"Canned & Jarred"},{item:"Grated Parmesan",qty:"2 tbsp",use:0.45,pkg:"5 oz tub",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Cook gnocchi according to the package and drain.","Warm marinara and drained white beans in a skillet.","Stir in gnocchi and Parmesan; simmer 2 minutes until hot."]},
+
+  {id:"d171",type:"Dinner",name:"Cheesy Taco Rice Skillet",budget:2,effort:2,prepTime:"15 min",tags:["Mexican","American"],
+   desc:"Microwave rice mixed with seasoned beans, salsa, and cheddar. A quick taco-night dinner in one bowl.",
+   ings:[{item:"Microwave rice pouch",qty:"1 pouch",use:1.49,pkg:"8.8 oz pouch",pkgCost:1.49,cat:"Grains & Bread"},{item:"Black beans",qty:"½ can",use:0.89,pkg:"15 oz can",pkgCost:0.89,cat:"Canned & Jarred"},{item:"Taco seasoning",qty:"½ packet",use:0.99,pkg:"1 oz packet",pkgCost:0.99,cat:"Pantry & Spices"},{item:"Salsa",qty:"¼ cup",use:0.45,pkg:"16 oz jar",pkgCost:3.99,cat:"Canned & Jarred"},{item:"Shredded cheddar cheese",qty:"¼ cup",use:0.35,pkg:"8 oz bag",pkgCost:3.99,cat:"Dairy & Eggs"}],
+   steps:["Heat rice according to package directions.","Warm drained beans with taco seasoning and a splash of water.","Mix beans into rice with salsa and cheddar until hot and melted."]},
+
+  {id:"d172",type:"Dinner",name:"Teriyaki Chicken Noodle Bowl",budget:2,effort:2,prepTime:"15 min",tags:["Asian"],
+   desc:"Rotisserie chicken and noodles tossed with teriyaki sauce and frozen vegetables. A fast takeout-style dinner.",
+   ings:[{item:"Instant ramen",qty:"1 pack",use:0.49,pkg:"6-pack",pkgCost:2.79,cat:"Grains & Bread"},{item:"Rotisserie chicken (shredded)",qty:"½ cup",use:2.25,pkg:"1 whole chicken",pkgCost:7.99,cat:"Meat & Fish"},{item:"Teriyaki sauce",qty:"2 tbsp",use:0.25,pkg:"12 oz bottle",pkgCost:2.99,cat:"Pantry & Spices"},{item:"Frozen mixed vegetables",qty:"½ cup",use:0.45,pkg:"12 oz bag",pkgCost:1.99,cat:"Produce"}],
+   steps:["Cook ramen noodles and frozen vegetables together; drain well.","Warm chicken with teriyaki sauce in a skillet.","Toss noodles and vegetables with the chicken until coated and hot."]},
+
 
 ];
