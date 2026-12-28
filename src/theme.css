@@ -342,9 +342,9 @@ html{-webkit-tap-highlight-color:transparent}
 .ing-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin-bottom:8px;align-items:end}.ing-grid>*{min-width:0}
 @media(max-width:767px){.ing-grid{grid-template-columns:1fr 1fr}.ing-grid>:first-child{grid-column:1/-1}}
 .merge-box select{background-color:var(--card)!important;color:var(--ink)!important}
-.slide-panel .wam{margin:0 10px 8px!important}
+.slide-panel .wam{margin:0!important}
 .slide-panel .wam>button,.panel-btn{width:100%;min-height:42px;border-radius:12px;border:1px solid var(--acc-panel-border);background:#ffffff14;color:#fff;font:700 13px inherit;cursor:pointer}
-.panel-btn+.panel-btn{margin-top:8px}
+.panel-btn+.panel-btn{margin-top:8px}.wk-top{display:flex;flex-direction:column;gap:8px;padding:12px 10px;border-bottom:1px solid var(--acc-panel-border)}.wk-top .panel-btn{margin:0}
 .ptools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.ptools .search{flex:1;min-width:220px;padding:9px 14px;font-size:14px}.ptools .abtn{min-height:42px}
 .pg-help{display:none}
 @media(max-width:767px){h2.pg{display:none}.pg-help{display:inline-block;margin-left:6px;vertical-align:middle}.ptools .search{flex-basis:100%}.ptools .abtn{flex:1 0 auto;padding-inline:10px}}
@@ -359,5 +359,8 @@ html{-webkit-tap-highlight-color:transparent}
 .mf-x{width:30px;height:30px;flex:none;border:1px solid var(--line);border-radius:10px;background:var(--card);color:#dc2626;cursor:pointer}
 .aisle{position:relative;isolation:isolate;padding-bottom:8px}
 .aisle-tab{height:34px;margin-bottom:0;border-radius:14px 22px 0 0}
-.aisle::before{content:"";position:absolute;inset:33px 0 0;z-index:-1;border:1.5px solid color-mix(in srgb,var(--acc) 35%,transparent);border-radius:0 16px 16px 16px;background:color-mix(in srgb,var(--acc) 6%,transparent)}
+.aisle::before{content:"";position:absolute;inset:33px 0 0;z-index:-1;border:1.5px solid color-mix(in srgb,var(--acc) 12%,transparent);border-radius:0 16px 16px 16px;background:color-mix(in srgb,var(--acc) 2%,transparent)}
 .aisle>:not(.aisle-tab){margin:8px 8px 0!important}
+.m-header button:not(.m-daylist){width:40px!important;height:40px!important;margin:0!important;padding:0!important;flex:none;border-radius:12px!important;display:flex;align-items:center;justify-content:center}
+.m-header button.m-daylist{height:40px!important;min-height:40px;margin:0!important;border-radius:12px!important}
+@media(max-width:767px){.rec-first{margin-top:-6px}}

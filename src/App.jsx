@@ -1661,7 +1661,7 @@ function FavoritesView({favorites,dislikes,owned,customMeals,ingOverrides,onTogg
       <h2 className="pg" style={{fontFamily:"'Manrope',sans-serif",fontSize:26,fontWeight:800,color:"var(--text-primary)",marginBottom:4}}>Recipes <Help>Save favorites, create your own meals, and manage dislikes all in one place.</Help></h2>
 
       {/* My Custom Meals */}
-      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:8}}>
+      <div className="rec-first" style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:8}}>
         <div style={{fontSize:13,fontWeight:700,color:"var(--text-muted)"}}><Icon n="bulb"/> My custom meals ({customMeals.length}) {fold("c")}</div>
         <button className="abtn pri" onClick={onCreateCustom} style={{fontSize:12,padding:"6px 13px"}}>+ Create Meal</button>
       </div>
@@ -3278,8 +3278,8 @@ export default function App({ session }) {
                 borderRadius:6,width:30,height:30,fontSize:18,cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center"}}>×</button>
           </div>
           {/* Week switcher */}
-          <div style={{padding:"10px 12px 8px",borderBottom:"1px solid var(--acc-panel-border)"}}>
-            <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:weekOff!==0?8:0}}>
+          <div className="wk-top">
+            <div style={{display:"flex",alignItems:"center",justifyContent:"space-between"}}>
               <button onClick={()=>setWeekOff(w=>w-1)}
                 style={{border:"none",background:"transparent",color:"rgba(255,255,255,.5)",fontSize:18,cursor:"pointer",padding:"4px 8px",borderRadius:5}}>←</button>
               <div style={{textAlign:"center"}}>
@@ -3289,9 +3289,7 @@ export default function App({ session }) {
               <button onClick={()=>setWeekOff(w=>w+1)}
                 style={{border:"none",background:"transparent",color:"rgba(255,255,255,.5)",fontSize:18,cursor:"pointer",padding:"4px 8px",borderRadius:5}}>→</button>
             </div>
-            {weekOff!==0&&<button onClick={()=>{setWeekOff(0);setSelDay(tIdx);}}
-              style={{width:"100%",padding:"5px 0",border:"none",background:"var(--tint)",color:"var(--acc)",
-                borderRadius:5,fontSize:11.5,fontWeight:700,cursor:"pointer",fontFamily:"'Manrope',sans-serif"}}>
+            {weekOff!==0&&<button className="panel-btn" onClick={()=>{setWeekOff(0);setSelDay(tIdx);}}>
               <Icon n="undo"/> Jump to Today
             </button>}
             <WeekActionsMenu onCopyPrevious={copyPreviousWeek} onRepeatDay={()=>repeatDayAllWeek(selDay)} selDayLabel={dayLabels[selDay]}
