@@ -1292,7 +1292,9 @@ function MealCard({meal,type,dayIdx,weekOff,swapFirst,onView,onPick,onSwap,onTog
   return (
     <div className={`meal-card${left?" card-leftover":""}${isSel?" swap-sel":""}`} data-type={type} onClick={moving?onSwap:undefined}>
       <div className="mc-top">
-        <MTag type={type}/><small><Icon n="clock"/> {meal.prepTime}</small><span className="mc-tools">{btn(isFav?"heartfill":"heart",isFav?"Liked":"Like",onToggleFav,!!isFav)}{btn(locked?"lock":"unlock",locked?"Locked":"Lock",onToggleLock,!!locked)}</span>
+        <MTag type={type}/><small><Icon n="clock"/> {meal.prepTime}</small><span className="mc-tools">{btn(isFav?"heartfill":"heart",isFav?"Liked":"Like",onToggleFav,!!isFav)}{locked
+          ? <button className="abtn lock-icon-only" aria-label="Unlock meal" title="Unlock meal" aria-pressed={true} onClick={e=>{e.stopPropagation();onToggleLock();}}><Icon n="lock"/></button>
+          : btn("unlock","Lock",onToggleLock,false)}</span>
       </div>
       <div className="mc-body">
       <button className="mc-main" onClick={e=>{if(!moving){e.stopPropagation();onView();}}}>
@@ -1686,7 +1688,6 @@ function CalendarView({allPlans,eatenMeals,currentWeekOff,weekStart,onNav}) {
   return (
     <div className="fade-up cal">
       <h2>Meal Calendar</h2>
-      <p className="cal-sub">Tap a day to open its meals.</p>
       <div className="cal-card">
       <div className="cal-head">
         <button aria-label="Previous month" onClick={()=>move(-1)}><Icon n="left"/></button>
