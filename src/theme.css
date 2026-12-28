@@ -404,9 +404,14 @@ html{-webkit-tap-highlight-color:transparent}
 @media(max-width:430px){.m-header:has(.m-today):has([title^="Undo"]) .app-logo{display:none!important}}
 @media(max-width:340px){.m-header:has(.m-today) .app-logo{display:none!important}}
 
-/* meal cards: the colored bar is the top border itself, so nothing can show above it */
-.meal-card{border-top:4px solid var(--c)!important;padding-top:15px;background-image:linear-gradient(180deg,color-mix(in srgb,var(--c) 7%,var(--card)),var(--card) 45%)!important;background-size:100% 100%!important;box-shadow:0 2px 2px color-mix(in srgb,var(--sh) 10%,transparent),0 16px 22px -16px color-mix(in srgb,var(--sh) 55%,transparent)}
-.meal-card.card-leftover{--c:#b8925a;background-image:none!important}
+/* meal cards: a straight gradient bar, trimmed by the rounded corners, with nothing above it */
+.meal-card{border-top:0!important;padding-top:19px;background-image:linear-gradient(90deg,color-mix(in srgb,var(--c) 68%,#fff),var(--c) 45%,color-mix(in srgb,var(--c) 76%,#000)),linear-gradient(180deg,color-mix(in srgb,var(--c) 7%,var(--card)),var(--card) 45%)!important;background-size:100% 4px,100% 100%!important;background-origin:border-box;box-shadow:0 2px 2px color-mix(in srgb,var(--sh) 10%,transparent),0 16px 22px -16px color-mix(in srgb,var(--sh) 55%,transparent)}
+/* redraws the bar over the 1px side borders so they don't cut into its ends */
+.meal-card::before{content:"";position:absolute;top:0;left:-1px;right:-1px;height:max(var(--r,18px),4px);border-radius:var(--r,18px) var(--r,18px) 0 0;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 68%,#fff),var(--c) 45%,color-mix(in srgb,var(--c) 76%,#000)) top/100% 4px no-repeat;pointer-events:none}
+.meal-card.card-leftover{--c:#b8925a;background-image:linear-gradient(90deg,color-mix(in srgb,var(--c) 68%,#fff),var(--c) 45%,color-mix(in srgb,var(--c) 76%,#000))!important}
+
+/* selected recipe-type tab: same straight bar */
+.meal-tabs button[aria-selected=true]{border-top:0;padding-top:13px;box-shadow:none;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 68%,#fff),var(--c) 45%,color-mix(in srgb,var(--c) 76%,#000)) border-box top/100% 4px no-repeat,var(--surface)}
 
 /* iOS draws time boxes wider than their column unless the native styling is off */
 .st-card.notif{grid-template-columns:minmax(0,1fr)}
