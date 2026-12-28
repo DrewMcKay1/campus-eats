@@ -1855,6 +1855,7 @@ const MEAL_NOTIFICATION_DEFAULTS = {
 };
 
 const VAPID_PUBLIC_KEY = import.meta.env?.VITE_VAPID_PUBLIC_KEY || "";
+const APP_BASE_URL = import.meta.env.BASE_URL || "/";
 
 function vapidKeyBytes(value) {
   const padding = "=".repeat((4 - value.length % 4) % 4);
@@ -1917,7 +1918,7 @@ function DailyMealNotificationsSettings({prefs,onSave,userId}) {
     if (!userId) { setPushState("signed-out"); return; }
     (async()=>{
       try {
-        const registration = await navigator.serviceWorker.register("/sw.js",{scope:"/"});
+        const registration = await navigator.serviceWorker.register(`${APP_BASE_URL}sw.js`,{scope:APP_BASE_URL});
         const ready = await navigator.serviceWorker.ready;
         const sub = await (ready || registration).pushManager.getSubscription();
         if (!alive) return;
@@ -1966,7 +1967,7 @@ function DailyMealNotificationsSettings({prefs,onSave,userId}) {
           ? "Notifications are blocked in your browser settings. Allow them for Campus Eats, then try again."
           : "Allow notifications to receive meal reminders.");
       }
-      const registration = await navigator.serviceWorker.register("/sw.js",{scope:"/"});
+      const registration = await navigator.serviceWorker.register(`${APP_BASE_URL}sw.js`,{scope:APP_BASE_URL});
       await navigator.serviceWorker.ready;
       let subscription = await registration.pushManager.getSubscription();
       if (!subscription) {
@@ -1991,7 +1992,7 @@ function DailyMealNotificationsSettings({prefs,onSave,userId}) {
     setNotice("");
     setBusy(true);
     try {
-      const registration = await navigator.serviceWorker.getRegistration("/");
+      const registration = await navigator.serviceWorker.getRegistration(APP_BASE_URL);
       const subscription = await registration?.pushManager.getSubscription();
       if (subscription) {
         const {error} = await supabase.from("push_subscriptions").delete()

@@ -1,0 +1,23 @@
+{
+  "name": "Campus Eats",
+  "short_name": "Campus Eats",
+  "start_url": "/campus-eats/",
+  "scope": "/campus-eats/",
+  "display": "standalone",
+  "background_color": "#13261E",
+  "theme_color": "#13261E",
+  "icons": [
+    {
+      "src": "/campus-eats/icons/campus-eats-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/campus-eats/icons/campus-eats-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
