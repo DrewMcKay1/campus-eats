@@ -120,7 +120,20 @@ const DIETARY  = ["Vegetarian","Vegan","Dairy-Free","Gluten-Free","No Pork","No 
 const CUISINES = ["American","Italian","Mexican","Asian","Mediterranean"];
 const BUDGETS  = [{v:1,l:"Budget",s:"< $3 / meal"},{v:2,l:"Moderate",s:"$3–5 / meal"},{v:3,l:"Flexible",s:"$5+ / meal"}];
 const EFFORTS  = [{v:1,l:"Quick",s:"< 10 min"},{v:2,l:"Easy",s:"10–20 min"},{v:3,l:"Any",s:"up to 30 min"}];
-const DEFAULT_PREFS = {dietary:[],cuisine:[],maxBudget:3,maxEffort:3,avoid:[],pantryPriority:false,weekStart:1,darkMode:false,showLowStock:true};
+function getLocalTimeZone() {
+  try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "America/Denver"; }
+  catch { return "America/Denver"; }
+}
+const DEFAULT_PREFS = {
+  dietary:[],cuisine:[],maxBudget:3,maxEffort:3,avoid:[],pantryPriority:false,
+  weekStart:1,darkMode:false,showLowStock:true,
+  mealNotifications:{
+    timeZone:getLocalTimeZone(),
+    breakfast:{enabled:true,time:"07:30"},
+    lunch:{enabled:true,time:"11:30"},
+    dinner:{enabled:true,time:"17:30"}
+  }
+};
 
 // Day-of-week labels rotated to start on the person's preferred day.
 // weekStart follows JS Date.getDay() convention: 0=Sunday ... 6=Saturday.
@@ -1834,6 +1847,226 @@ function InsightsView({top, allPlans,prefs,dislikes,owned,customMeals,mealStatus
   );
 }
 
+const MEAL_NOTIFICATION_DEFAULTS = {
+  timeZone: getLocalTimeZone(),
+  breakfast: { enabled: true, time: "07:30" },
+  lunch: { enabled: true, time: "11:30" },
+  dinner: { enabled: true, time: "17:30" },
+};
+
+const VAPID_PUBLIC_KEY = import.meta.env?.VITE_VAPID_PUBLIC_KEY || "";
+
+function vapidKeyBytes(value) {
+  const padding = "=".repeat((4 - value.length % 4) % 4);
+  const base64 = (value + padding).replace(/-/g, "+").replace(/_/g, "/");
+  const raw = atob(base64);
+  return Uint8Array.from(raw, c => c.charCodeAt(0));
+}
+
+function isAppleMobileDevice() {
+  return /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+}
+
+function isStandaloneApp() {
+  return !!(window.navigator.standalone || window.matchMedia?.("(display-mode: standalone)").matches);
+}
+
+function DailyMealNotificationsSettings({prefs,onSave,userId}) {
+  const saved = prefs.mealNotifications || {};
+  const config = {
+    ...MEAL_NOTIFICATION_DEFAULTS,
+    ...saved,
+    breakfast: {...MEAL_NOTIFICATION_DEFAULTS.breakfast,...(saved.breakfast||{})},
+    lunch: {...MEAL_NOTIFICATION_DEFAULTS.lunch,...(saved.lunch||{})},
+    dinner: {...MEAL_NOTIFICATION_DEFAULTS.dinner,...(saved.dinner||{})},
+  };
+  const [pushState,setPushState] = useState("checking");
+  const [notice,setNotice] = useState("");
+  const [busy,setBusy] = useState(false);
+  const iosNeedsHomeScreen = isAppleMobileDevice() && !isStandaloneApp();
+  const supported = typeof window !== "undefined" && "serviceWorker" in navigator &&
+    "PushManager" in window && "Notification" in window;
+
+  const update = patch => {
+    onSave({mealNotifications:{...config,...patch,timeZone:getLocalTimeZone()}});
+    setNotice("");
+  };
+  const updateMeal = (mealType,patch) => update({[mealType]:{...config[mealType],...patch}});
+
+  const saveSubscription = async subscription => {
+    if (!userId) throw new Error("Sign in to enable notifications for your account.");
+    const sub = subscription.toJSON();
+    if (!sub.endpoint || !sub.keys?.p256dh || !sub.keys?.auth) {
+      throw new Error("Your browser returned an incomplete push subscription. Please try again.");
+    }
+    const {error} = await supabase.from("push_subscriptions").upsert({
+      user_id:userId,
+      endpoint:sub.endpoint,
+      p256dh:sub.keys.p256dh,
+      auth:sub.keys.auth,
+      user_agent:navigator.userAgent.slice(0,500),
+      updated_at:new Date().toISOString(),
+    },{onConflict:"user_id,endpoint"});
+    if (error) throw error;
+  };
+
+  useEffect(()=>{
+    let alive = true;
+    if (!supported) { setPushState("unsupported"); return; }
+    if (!userId) { setPushState("signed-out"); return; }
+    (async()=>{
+      try {
+        const registration = await navigator.serviceWorker.register("/sw.js",{scope:"/"});
+        const ready = await navigator.serviceWorker.ready;
+        const sub = await (ready || registration).pushManager.getSubscription();
+        if (!alive) return;
+        if (Notification.permission === "granted" && sub) {
+          await saveSubscription(sub);
+          if (alive) setPushState("enabled");
+        } else if (Notification.permission === "denied") {
+          setPushState("denied");
+        } else {
+          setPushState("off");
+        }
+      } catch (error) {
+        if (alive) {
+          setPushState("error");
+          setNotice(error?.message || "Could not prepare browser notifications.");
+        }
+      }
+    })();
+    return ()=>{alive=false;};
+  },[userId]);
+
+  const enablePush = async () => {
+    setNotice("");
+    if (!supported) {
+      setNotice("This browser does not support web push notifications. Try a current version of Safari, Chrome, or Edge over HTTPS.");
+      return;
+    }
+    if (!userId) {
+      setNotice("Sign in before enabling notifications.");
+      return;
+    }
+    if (iosNeedsHomeScreen) {
+      setNotice("On iPhone or iPad, add Campus Eats to your Home Screen and open it from that icon before enabling push notifications.");
+      return;
+    }
+    if (!VAPID_PUBLIC_KEY) {
+      setNotice("The public push key is not configured yet. Add VITE_VAPID_PUBLIC_KEY to your frontend environment and restart the app.");
+      return;
+    }
+    setBusy(true);
+    try {
+      const permission = await Notification.requestPermission();
+      if (permission !== "granted") {
+        setPushState(permission === "denied" ? "denied" : "off");
+        throw new Error(permission === "denied"
+          ? "Notifications are blocked in your browser settings. Allow them for Campus Eats, then try again."
+          : "Allow notifications to receive meal reminders.");
+      }
+      const registration = await navigator.serviceWorker.register("/sw.js",{scope:"/"});
+      await navigator.serviceWorker.ready;
+      let subscription = await registration.pushManager.getSubscription();
+      if (!subscription) {
+        subscription = await registration.pushManager.subscribe({
+          userVisibleOnly:true,
+          applicationServerKey:vapidKeyBytes(VAPID_PUBLIC_KEY),
+        });
+      }
+      await saveSubscription(subscription);
+      setPushState("enabled");
+      update({timeZone:getLocalTimeZone()});
+      setNotice("Notifications are enabled on this device.");
+    } catch (error) {
+      setPushState(Notification.permission === "granted" ? "error" : "off");
+      setNotice(error?.message || "Could not enable notifications. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const disableThisDevice = async () => {
+    setNotice("");
+    setBusy(true);
+    try {
+      const registration = await navigator.serviceWorker.getRegistration("/");
+      const subscription = await registration?.pushManager.getSubscription();
+      if (subscription) {
+        const {error} = await supabase.from("push_subscriptions").delete()
+          .eq("user_id",userId).eq("endpoint",subscription.endpoint);
+        if (error) throw error;
+        await subscription.unsubscribe();
+      }
+      setPushState("off");
+      setNotice("Notifications are disabled on this device.");
+    } catch (error) {
+      setNotice(error?.message || "Could not disable notifications on this device.");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const mealRows = [
+    ["breakfast","Breakfast","07:30"],
+    ["lunch","Lunch","11:30"],
+    ["dinner","Dinner","17:30"],
+  ];
+
+  return (
+    <section style={{background:"var(--surface)",border:"1.5px solid var(--border)",borderRadius:12,padding:18,marginTop:16,display:"grid",gap:14}}>
+      <div>
+        <h2 style={{fontSize:18,fontWeight:800,color:"var(--text-primary)",marginBottom:4}}>Meal notifications</h2>
+        <p style={{fontSize:13,color:"var(--text-secondary)",lineHeight:1.5}}>
+          Get a notification at each meal time with the meal on your plan. Notifications can arrive even when Campus Eats is closed.
+        </p>
+      </div>
+
+      {mealRows.map(([key,label])=>(
+        <div key={key} style={{display:"grid",gridTemplateColumns:"minmax(0,1fr) minmax(112px,150px)",alignItems:"center",gap:12,padding:"10px 0",borderTop:"1px solid var(--border)"}}>
+          <label style={{display:"flex",alignItems:"center",gap:9,fontSize:13,fontWeight:700,color:"var(--text-primary)"}}>
+            <input type="checkbox" checked={!!config[key].enabled} onChange={e=>updateMeal(key,{enabled:e.target.checked})} style={{width:17,height:17,accentColor:"var(--acc)"}}/>
+            {label}
+          </label>
+          <input aria-label={`${label} notification time`} type="time" value={config[key].time} onChange={e=>updateMeal(key,{time:e.target.value})}
+            style={{width:"100%",minHeight:40,padding:"7px 9px",border:"1px solid var(--border-strong)",borderRadius:9,background:"var(--surface)",color:"var(--text-primary)"}}/>
+        </div>
+      ))}
+      <p style={{fontSize:11.5,color:"var(--text-muted)",marginTop:-8}}>
+        Times use your device's time zone: {config.timeZone || getLocalTimeZone()}.
+      </p>
+
+      <div style={{display:"flex",flexWrap:"wrap",alignItems:"center",gap:10}}>
+        {pushState === "enabled" ? (
+          <>
+            <span style={{fontSize:12,fontWeight:700,color:"var(--text-secondary)"}}>Notifications enabled on this device</span>
+            <button className="abtn" type="button" disabled={busy} onClick={disableThisDevice}>{busy?"Please wait…":"Disable on this device"}</button>
+          </>
+        ) : (
+          <button className="abtn pri" type="button" disabled={busy} onClick={enablePush}>
+            {busy?"Please wait…":"Enable push notifications"}
+          </button>
+        )}
+      </div>
+
+      {iosNeedsHomeScreen&&<p style={{fontSize:12,color:"var(--text-secondary)",lineHeight:1.5}}>
+        On iPhone or iPad, first add Campus Eats to your Home Screen, then open it from that icon and enable notifications here.
+      </p>}
+      {pushState === "denied"&&<p role="alert" style={{fontSize:12,color:"#B45309"}}>
+        Notifications are blocked by your browser. Change the notification permission for this website in your browser or device settings, then return here.
+      </p>}
+      {!supported&&<p role="alert" style={{fontSize:12,color:"#B45309"}}>
+        This browser does not support push notifications. Use a supported browser over HTTPS.
+      </p>}
+      {notice&&<p role="status" style={{fontSize:12,color:"var(--text-secondary)",lineHeight:1.5}}>{notice}</p>}
+      <p style={{fontSize:11.5,color:"var(--text-muted)",lineHeight:1.5}}>
+        Notifications are delivered by your browser and operating system. No phone number, SMS plan, or personal SIM is needed.
+      </p>
+    </section>
+  );
+}
+
 /* ─── APP ─── */
 export default function App({ session }) {
   useEffect(()=>{
@@ -1993,7 +2226,23 @@ export default function App({ session }) {
           if (d.addedToList) setAddedToList(d.addedToList);
         }
 
-        if (d.prefs)          setPrefs({...DEFAULT_PREFS,...d.prefs});
+        if (d.prefs) {
+          const savedPrefs = {...d.prefs};
+          // Drop the retired SMS settings from the in-app preferences. Push
+          // notifications no longer use a phone number or SMS consent record.
+          delete savedPrefs.dailyMealText;
+          setPrefs({
+            ...DEFAULT_PREFS,
+            ...savedPrefs,
+            mealNotifications:{
+              ...DEFAULT_PREFS.mealNotifications,
+              ...(d.prefs.mealNotifications||{}),
+              breakfast:{...DEFAULT_PREFS.mealNotifications.breakfast,...(d.prefs.mealNotifications?.breakfast||{})},
+              lunch:{...DEFAULT_PREFS.mealNotifications.lunch,...(d.prefs.mealNotifications?.lunch||{})},
+              dinner:{...DEFAULT_PREFS.mealNotifications.dinner,...(d.prefs.mealNotifications?.dinner||{})}
+            }
+          });
+        }
         if (d.owned)          setOwned(d.owned);
         if (d.favorites)      setFavorites(d.favorites);
         if (d.dislikes)       setDislikes(d.dislikes);
@@ -2601,7 +2850,10 @@ export default function App({ session }) {
       {view==="pantry" && <PantryView owned={owned} onToggle={toggleOwned} onSetAll={setAllOwned} ownedQty={ownedQty} onQtyChange={changeOwnedQty} bank={ingredientBankList} onAddToShoppingList={addExtraItem} showLowStock={prefs.showLowStock}/>}
       
       {view==="insights" && <InsightsView top={<TastePanel model={taste()} excluded={[...R,...customMeals].filter(r=>prefs.tasteExclude?.[r.id])} onToggle={toggleExclude}/>} allPlans={allPlans} prefs={prefs} dislikes={dislikes} owned={owned} customMeals={customMeals} mealStatus={mealStatus} eaten={eaten} weekOff={0} weekStart={prefs.weekStart}/>}
-      {view==="settings" && <Settings prefs={prefs} setPrefs={setPrefs} pages={NAV_ITEMS} opts={{DIETARY,CUISINES,BUDGETS,EFFORTS,DAYS:DOW_FULL}} onSave={c=>saveSettingsOnly({...prefs,...c})} onSignOut={()=>supabase.auth.signOut()}/>}
+      {view==="settings" && <>
+        <Settings prefs={prefs} setPrefs={setPrefs} pages={NAV_ITEMS} opts={{DIETARY,CUISINES,BUDGETS,EFFORTS,DAYS:DOW_FULL}} onSave={c=>saveSettingsOnly({...prefs,...c})} onSignOut={()=>supabase.auth.signOut()}/>
+        <DailyMealNotificationsSettings prefs={prefs} userId={session?.user?.id} onSave={c=>saveSettingsOnly({...prefs,...c})}/>
+      </>}
       {view==="favs" && <FavoritesView favorites={favorites} dislikes={dislikes} owned={owned}
         customMeals={customMeals} ingOverrides={ingOverrides}
         onToggleFav={toggleFav} onToggleDislike={toggleDislike}
@@ -2915,7 +3167,10 @@ export default function App({ session }) {
               {view==="pantry" && <PantryView owned={owned} onToggle={toggleOwned} onSetAll={setAllOwned} ownedQty={ownedQty} onQtyChange={changeOwnedQty} bank={ingredientBankList} onAddToShoppingList={addExtraItem} showLowStock={prefs.showLowStock}/>}
               
       {view==="insights" && <InsightsView top={<TastePanel model={taste()} excluded={[...R,...customMeals].filter(r=>prefs.tasteExclude?.[r.id])} onToggle={toggleExclude}/>} allPlans={allPlans} prefs={prefs} dislikes={dislikes} owned={owned} customMeals={customMeals} mealStatus={mealStatus} eaten={eaten} weekOff={0} weekStart={prefs.weekStart}/>}
-      {view==="settings" && <Settings prefs={prefs} setPrefs={setPrefs} pages={NAV_ITEMS} opts={{DIETARY,CUISINES,BUDGETS,EFFORTS,DAYS:DOW_FULL}} onSave={c=>saveSettingsOnly({...prefs,...c})} onSignOut={()=>supabase.auth.signOut()}/>}
+      {view==="settings" && <>
+        <Settings prefs={prefs} setPrefs={setPrefs} pages={NAV_ITEMS} opts={{DIETARY,CUISINES,BUDGETS,EFFORTS,DAYS:DOW_FULL}} onSave={c=>saveSettingsOnly({...prefs,...c})} onSignOut={()=>supabase.auth.signOut()}/>
+        <DailyMealNotificationsSettings prefs={prefs} userId={session?.user?.id} onSave={c=>saveSettingsOnly({...prefs,...c})}/>
+      </>}
               {view==="favs" && <FavoritesView favorites={favorites} dislikes={dislikes} owned={owned}
                 customMeals={customMeals} ingOverrides={ingOverrides}
                 onToggleFav={toggleFav} onToggleDislike={toggleDislike}
