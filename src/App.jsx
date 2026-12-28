@@ -3048,9 +3048,7 @@ export default function App({ session }) {
       <div style={{fontFamily:"'Manrope',sans-serif",background:"var(--page-bg)",height:"100dvh",overflow:"hidden"}}>
 
         {/* Mobile Header */}
-        <header className="m-header" style={{top: isStandalone
-          ? ((stripCollapsed && view==="plan") ? -56 : 88)
-          : ((stripCollapsed && view==="plan") ? -56 : 0)}}>
+        <header className="m-header" style={{top: (stripCollapsed && view==="plan") ? -56 : 0}}>
           <div style={{display:"flex",alignItems:"center",gap:10}}>
             <div className="app-logo" style={{width:32,height:32,background:"var(--acc)",borderRadius:7,display:"flex",alignItems:"center",justifyContent:"center",fontSize:16,flexShrink:0}}><Icon n="utensils"/></div>
             {view==="plan" ? (
@@ -3101,9 +3099,7 @@ export default function App({ session }) {
 
         {/* Mobile Content */}
         <div className="m-content" ref={mContentRef}
-          style={{top: isStandalone
-            ? ((stripCollapsed && view==="plan") ? 88 : 144)
-            : ((stripCollapsed && view==="plan") ? 0 : 56)}}
+          style={{top: (stripCollapsed && view==="plan") ? 0 : 56}}
           onTouchStart={view==="plan"?onTouchStart:undefined}
           onTouchEnd={view==="plan"?onTouchEnd:undefined}>
 
