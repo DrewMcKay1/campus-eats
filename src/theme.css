@@ -1,5 +1,5 @@
-:root:not([data-theme="dark"]){--acc:#1f7a4d;--on:#fff;--ink:#0f1f17;--mut:#54685d;--line:#cbd8d0;--card:#fff;--page-bg:#eef4f0;--surface:#fff;--surface-alt:color-mix(in srgb,var(--acc) 4%,#f5f7fa);--tint:color-mix(in srgb,var(--acc) 12%,#fff);--acc-panel:color-mix(in srgb,var(--acc) 38%,#111827);--acc-panel-border:color-mix(in srgb,var(--acc) 48%,#263244);--text-primary:#0f1f17;--text-secondary:#54685d;--text-muted:#72857a;--border:#d5e0d9;--border-strong:#cbd8d0}
-:root[data-theme="dark"]{--acc:#6fd3a0;--on:#08140e;--ink:#e8f2ec;--mut:#93a89c;--line:#26392f;--card:#16221c;--page-bg:#0d1410;--surface:#16221c;--surface-alt:color-mix(in srgb,var(--acc) 8%,#1a202b);--tint:color-mix(in srgb,var(--acc) 17%,#16202b);--acc-panel:color-mix(in srgb,var(--acc) 38%,#111827);--acc-panel-border:color-mix(in srgb,var(--acc) 48%,#263244);--text-primary:#e8f2ec;--text-secondary:#a9bcb1;--text-muted:#7f9388;--border:#26392f;--border-strong:#31493d}
+:root:not([data-theme="dark"]){--acc:#2563eb;--on:#fff;--ink:#172033;--mut:#5e6b80;--line:#d9e0ea;--card:#fff;--page-bg:#f3f5f9;--surface:#fff;--surface-alt:color-mix(in srgb,var(--acc) 4%,#f5f7fb);--tint:color-mix(in srgb,var(--acc) 10%,#fff);--acc-panel:color-mix(in srgb,var(--acc) 16%,#202b3b);--acc-panel-border:color-mix(in srgb,var(--acc) 28%,#3a4658);--text-primary:#172033;--text-secondary:#5e6b80;--text-muted:#8792a5;--border:#dce2eb;--border-strong:#cbd4e0}
+:root[data-theme="dark"]{--acc:#8bb0ff;--on:#081326;--ink:#e7ecf4;--mut:#a3afc2;--line:#303b4d;--card:#1a2332;--page-bg:#101722;--surface:#1a2332;--surface-alt:color-mix(in srgb,var(--acc) 8%,#222d3e);--tint:color-mix(in srgb,var(--acc) 16%,#1b2636);--acc-panel:color-mix(in srgb,var(--acc) 18%,#111a29);--acc-panel-border:color-mix(in srgb,var(--acc) 32%,#34445c);--text-primary:#e7ecf4;--text-secondary:#aab5c7;--text-muted:#8491a5;--border:#303b4d;--border-strong:#3c4960}
 body{font:15px/1.45 Manrope,system-ui,sans-serif}
 .ico{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}
 .rail{width:232px;flex:none;display:flex;flex-direction:column;gap:4px;padding:26px 14px;border-right:1px solid var(--line)}
@@ -69,11 +69,11 @@ main>*,.m-page,.m-content>div:not([class]){zoom:var(--zoom,1)}
 .picks>button[aria-current=true]{border-color:var(--acc);background:var(--tint)}.picks small,.picks em{color:var(--mut);font-style:normal}.picks span{display:flex;justify-content:space-between;margin-top:auto}
 @media(max-width:767px){.tabs{display:flex;padding:0 22px 8px}.two{grid-template-columns:1fr}.two[data-tab=ings] .method,.two[data-tab=method] .ings{display:none}}
 /* depth and color, after Tally */
-:root{--hi:#ffffffd9;--sh:#0b2a1a}
+:root{--hi:#ffffffd9;--sh:#172033}
 :root[data-theme=dark]{--hi:#ffffff14;--sh:#000}
-:root,:root:not([data-theme=dark]){--page-bg:color-mix(in srgb,var(--acc) 11%,#f6f8f7)}
-:root[data-theme=dark]{--page-bg:color-mix(in srgb,var(--acc) 8%,#0c110e)}
-body,.m-content,.shell-bg{background-color:var(--page-bg);background-image:radial-gradient(900px 500px at 100% 0,color-mix(in srgb,var(--acc) 18%,transparent),transparent),radial-gradient(700px 500px at 0 100%,#f59e0b24,transparent),radial-gradient(color-mix(in srgb,var(--ink) 9%,transparent) 1px,transparent 1.4px);background-size:auto,auto,20px 20px}
+:root,:root:not([data-theme=dark]){--page-bg:color-mix(in srgb,var(--acc) 7%,#f4f6fa)}
+:root[data-theme=dark]{--page-bg:color-mix(in srgb,var(--acc) 7%,#101722)}
+body,.m-content,.shell-bg{background-color:var(--page-bg);background-image:radial-gradient(900px 500px at 100% 0,color-mix(in srgb,var(--acc) 18%,transparent),transparent),radial-gradient(700px 500px at 0 100%,color-mix(in srgb,var(--acc) 8%,transparent),transparent),radial-gradient(color-mix(in srgb,var(--ink) 9%,transparent) 1px,transparent 1.4px);background-size:auto,auto,20px 20px}
 main{background:transparent}
 .meal-card,.taste,.board button,.settings section,.rows>*,.picks>button,.costs div{border:1px solid var(--line)!important;border-bottom-color:color-mix(in srgb,var(--line) 65%,var(--ink) 22%)!important;background-color:var(--card);background-image:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 90%,var(--acc)));box-shadow:inset 0 1px 0 var(--hi),0 2px 2px color-mix(in srgb,var(--sh) 10%,transparent),0 16px 22px -16px color-mix(in srgb,var(--sh) 55%,transparent)}
 .meal-card{--c:#d97706}.meal-card[style*="rgb(2, 132, 199)"]{--c:#0284c7}.meal-card[style*="rgb(109, 40, 217)"]{--c:#7c3aed}

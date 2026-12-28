@@ -11,14 +11,14 @@ const GLOBAL_CSS = `
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 :root{
-  --page-bg:#E8EDE4; --surface:#fff; --surface-alt:#F8FAFC;
-  --text-primary:#13261E; --text-secondary:#64748B; --text-muted:#94A3B8;
-  --border:#E8EBF0; --border-strong:#E2E8F0;
+  --page-bg:#F3F5F9; --surface:#fff; --surface-alt:#F4F6FA;
+  --text-primary:#172033; --text-secondary:#5E6B80; --text-muted:#8792A5;
+  --border:#DCE2EB; --border-strong:#CBD4E0;
 }
 [data-theme="dark"]{
-  --page-bg:#12151C; --surface:#1B2029; --surface-alt:#20262F;
-  --text-primary:#EDEFF3; --text-secondary:#A3ACBE; --text-muted:#7A8496;
-  --border:#2B3140; --border-strong:#343B4C;
+  --page-bg:#101722; --surface:#1A2332; --surface-alt:#222D3D;
+  --text-primary:#E7ECF4; --text-secondary:#AAB5C7; --text-muted:#8491A5;
+  --border:#303B4D; --border-strong:#3C4960;
 }
 body{font-family:'Manrope',sans-serif;font-size:14px;line-height:1.55;background:var(--page-bg);color:var(--text-primary);-webkit-font-smoothing:antialiased;transition:background .15s;}
 h1,h2,h3,h4{font-family:'Manrope',sans-serif;}
