@@ -1,4 +1,10 @@
-/* Campus Eats Web Push service worker. Keep this file at the site root as /sw.js. */
+/* Campus Eats Web Push service worker. Source: public/sw.js (served from the app's folder). */
+// Resolve every path inside the app (/campus-eats/ on GitHub Pages), even ones starting with "/".
+const inApp = path => new URL(String(path || "./").replace(/^\/+/, ""), self.registration.scope).href;
+
+self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("activate", event => event.waitUntil(self.clients.claim()));
+
 self.addEventListener("push", event => {
   let payload = {};
   try {
@@ -6,32 +12,32 @@ self.addEventListener("push", event => {
   } catch {
     payload = { body: event.data ? event.data.text() : "You have a meal reminder." };
   }
-
-  const title = payload.title || "Campus Eats";
-  const options = {
+  event.waitUntil(self.registration.showNotification(payload.title || "Campus Eats", {
     body: payload.body || "Check today's meal in your plan.",
-    icon: payload.icon || "/icons/campus-eats-192.png",
-    badge: payload.badge || "/icons/campus-eats-192.png",
+    icon: inApp(payload.icon || "icons/campus-eats-192.png"),
+    badge: inApp(payload.badge || "icons/campus-eats-192.png"),
     tag: payload.tag || "campus-eats-meal-reminder",
     renotify: false,
-    data: { url: payload.url || "/" },
-  };
-  event.waitUntil(self.registration.showNotification(title, options));
+    data: { url: payload.url || "./" },
+  }));
 });
 
 self.addEventListener("notificationclick", event => {
   event.notification.close();
-  const requested = event.notification.data?.url || "/";
-  const target = new URL(requested, self.location.origin).href;
-
+  const target = inApp(event.notification.data?.url || "./");
   event.waitUntil((async () => {
     const windows = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-    for (const client of windows) {
-      if ("focus" in client) {
-        if (client.url !== target && "navigate" in client) await client.navigate(target);
-        return client.focus();
+    const open = windows.find(c => c.url.startsWith(self.registration.scope));
+    if (open) {
+      try {
+        if (open.url !== target && "navigate" in open) {
+          await open.navigate(target);
+        }
+        return await open.focus();
+      } catch {
+        /* fall through and open it */
       }
     }
-    if (self.clients.openWindow) return self.clients.openWindow(target);
+    return self.clients.openWindow(target);
   })());
 });
