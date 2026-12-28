@@ -29,6 +29,7 @@ h1,h2,h3,h4{font-family:'Manrope',sans-serif;}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes modalIn{from{opacity:0;transform:translate(-50%,-50%) scale(.95)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 .fade-up{animation:fadeUp .22s ease backwards}
+.fade-in{animation:fadeIn .2s ease both}
 button{font-family:'Manrope',sans-serif;cursor:pointer;}
 input,select,textarea{font-family:'Manrope',sans-serif;font-size:13.5px;}
 input:focus,select:focus,textarea:focus{outline:none;}
@@ -543,7 +544,8 @@ function Modal({onClose,children,width=560}) {
         borderRadius:12,
         boxShadow:"0 24px 64px rgba(0,0,0,.22)",
         overflow:"hidden",
-        animation:"modalIn .2s ease"
+        animation:"modalIn .2s ease both",
+        willChange:"transform, opacity"
       }}>
         {children}
       </div>
@@ -1297,6 +1299,7 @@ function ShoppingList({meals,owned,onClearList,checked,setChecked,hideOwned,setH
 function MealCard({meal,type,dayIdx,weekOff,swapFirst,onView,onPick,onSwap,onToggleEaten,isEaten,canEat,isFav,isDisliked,onToggleFav,onToggleDislike,isExcluded,onExclude,isOnList,onToggleList,locked,onToggleLock,status,statusNote,onSetStatus,onSetNote}) {
   const cost = useCost(meal||{ings:[]});
   const [open,setOpen] = useState(false);
+  const [tapped,setTapped] = useState(false); // animate only after a real tap, never on load
   const moving = !!swapFirst, isSel = swapFirst?.dayIdx===dayIdx&&swapFirst?.weekOff===weekOff&&swapFirst?.type===type;
   const btn = (icon,label,fn,on) => <button className={icon.startsWith("heart")?"abtn like":"abtn"} aria-pressed={on} onClick={e=>{e.stopPropagation();fn();}}><Icon n={icon}/> {label}</button>;
   if (!meal) return <div className="meal-card"><MTag type={type}/><p>No recipe fits your settings. Loosen a filter or add your own.</p></div>;
@@ -1315,7 +1318,13 @@ function MealCard({meal,type,dayIdx,weekOff,swapFirst,onView,onPick,onSwap,onTog
         <span>{out?"Not counted in cost or shopping":left?"Leftovers":price}</span>
         {!out&&<em>View recipe ›</em>}
       </button>
-      {canEat&&!out&&!moving&&<button className={`mc-eat${isEaten?" done":""}`} aria-pressed={!!isEaten} aria-label={isEaten?"Eaten. Tap to undo":"Mark as eaten"} onClick={onToggleEaten}><Icon n={isEaten?"check":"utensils"}/></button>}
+      {canEat&&!out&&!moving&&<button className={`mc-eat${isEaten?" done":""}${tapped?" tapped":""}`} aria-pressed={!!isEaten} aria-label={isEaten?"Eaten. Tap to undo":"Mark as eaten"}
+        onTouchStart={()=>{}} /* lets iOS Safari show the pressed state */
+        onClick={e=>{setTapped(true); if(!isEaten) navigator.vibrate?.(14); onToggleEaten(e);}}>
+        <span className="mc-face" aria-hidden="true"/>
+        <Icon n="utensils"/>
+        <svg className="mc-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" pathLength="1"/></svg>
+      </button>}
       </div>
       {left&&locked&&statusNote&&<p className="mc-note">{statusNote}</p>}
       {left&&!locked&&<input className="mc-note" value={statusNote||""} onClick={e=>e.stopPropagation()} onChange={e=>onSetNote(e.target.value)} placeholder="Leftovers from…"/>}
@@ -2966,11 +2975,11 @@ export default function App({ session }) {
       {/* Shopping: ingredient source popup */}
       {shopSourcePopup && (
         <>
-          <div onClick={()=>setShopSourcePopup(null)}
+          <div className="fade-in" onClick={()=>setShopSourcePopup(null)}
             style={{position:"fixed",inset:0,background:"rgba(15,23,42,.5)",zIndex:900}}/>
           <div style={{position:"fixed",top:"50%",left:"50%",transform:"translate(-50%,-50%)",
             zIndex:901,width:"min(420px,90vw)",maxHeight:"70vh",display:"flex",flexDirection:"column",
-            background:"var(--surface)",borderRadius:12,boxShadow:"0 24px 64px rgba(0,0,0,.3)",overflow:"hidden",animation:"modalIn .2s ease"}}>
+            background:"var(--surface)",borderRadius:12,boxShadow:"0 24px 64px rgba(0,0,0,.3)",overflow:"hidden",animation:"modalIn .2s ease both",willChange:"transform, opacity"}}>
             <div style={{padding:"16px 18px 12px",borderBottom:"1px solid var(--border)",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
               <div>
                 <h3 style={{fontFamily:"'Manrope',sans-serif",fontSize:16,fontWeight:800,color:"var(--text-primary)"}}>{shopSourcePopup.item}</h3>
@@ -3009,11 +3018,11 @@ export default function App({ session }) {
       {/* Shopping: Add to Pantry confirm */}
       {shopAddPantryItems && (
         <>
-          <div onClick={()=>setShopAddPantryItems(null)}
+          <div className="fade-in" onClick={()=>setShopAddPantryItems(null)}
             style={{position:"fixed",inset:0,background:"rgba(15,23,42,.5)",zIndex:900}}/>
           <div style={{position:"fixed",top:"50%",left:"50%",transform:"translate(-50%,-50%)",
             zIndex:901,width:"min(380px,88vw)",background:"var(--surface)",borderRadius:12,
-            boxShadow:"0 24px 64px rgba(0,0,0,.3)",padding:"22px 22px 18px",animation:"modalIn .2s ease"}}>
+            boxShadow:"0 24px 64px rgba(0,0,0,.3)",padding:"22px 22px 18px",animation:"modalIn .2s ease both",willChange:"transform, opacity"}}>
             <h3 style={{fontFamily:"'Manrope',sans-serif",fontSize:17,fontWeight:800,color:"var(--text-primary)",marginBottom:8}}>Add to Pantry?</h3>
             <p style={{fontSize:13.5,color:"var(--text-secondary)",lineHeight:1.65,marginBottom:6}}>
               This will mark all <strong>{shopAddPantryItems.length} checked item{shopAddPantryItems.length!==1?"s":""}</strong> as owned in your pantry:
