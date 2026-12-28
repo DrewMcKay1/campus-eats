@@ -397,7 +397,38 @@ html{-webkit-tap-highlight-color:transparent}
 .plan-foot{display:flex;flex-direction:column;gap:12px;margin-top:12px}
 .plan-foot .week-tools{margin:0;gap:12px}
 .m-content .plan-foot .week-fold{margin:0}
-.m-content .plan-foot .week-fold summary{min-height:0;padding:8px 0;line-height:20px;margin-top:-12px}
+.plan-foot .week-sum{display:block;width:100%;margin-top:-12px;padding:8px 0;border:0;background:none;color:var(--ink);font-weight:700;font-size:inherit;line-height:20px;text-align:left}
+.week-sum i{display:inline-block;margin-right:4px;font-style:normal;font-size:11px;transition:transform .32s}
+.week-sum[aria-expanded=true] i{transform:rotate(90deg)}
 /* with Undo showing, narrower phones drop the header logo so Today fits on the date row */
 @media(max-width:430px){.m-header:has(.m-today):has([title^="Undo"]) .app-logo{display:none!important}}
 @media(max-width:340px){.m-header:has(.m-today) .app-logo{display:none!important}}
+
+/* meal cards: the colored bar is the top border itself, so nothing can show above it */
+.meal-card{border-top:4px solid var(--c)!important;padding-top:15px;background-image:linear-gradient(180deg,color-mix(in srgb,var(--c) 7%,var(--card)),var(--card) 45%)!important;background-size:100% 100%!important;box-shadow:0 2px 2px color-mix(in srgb,var(--sh) 10%,transparent),0 16px 22px -16px color-mix(in srgb,var(--sh) 55%,transparent)}
+.meal-card.card-leftover{--c:#b8925a;background-image:none!important}
+
+/* iOS draws time boxes wider than their column unless the native styling is off */
+.st-card.notif{grid-template-columns:minmax(0,1fr)}
+.notif input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;text-align:center}
+.notif input[type=time]::-webkit-date-and-time-value{margin:0;text-align:center}
+
+/* shared open and close animation */
+.fold-box{display:grid;flex:none;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr;opacity:1;transition:grid-template-rows .32s cubic-bezier(.25,.8,.25,1),opacity .22s ease}
+.fold-box.shut{grid-template-rows:0fr;opacity:0;pointer-events:none}
+.fold-box>div{min-width:0;min-height:0;overflow:hidden}
+.fold-box.settled>div{overflow:visible}
+.pick-filters{padding:0 22px 10px}
+.browse>.fold-box{transition:grid-template-rows .32s cubic-bezier(.25,.8,.25,1),opacity .22s ease,margin-top .32s cubic-bezier(.25,.8,.25,1)}
+.browse>.fold-box.shut{margin-top:-10px}
+.browse-body{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+/* shopping rows carry their own spacing, so a row's gap closes along with it */
+.shop-rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(420px,100%),1fr));column-gap:8px;align-items:start}
+.shop-row{margin-bottom:8px;border:1px solid var(--line);border-radius:var(--r,18px);box-shadow:inset 0 1px 0 var(--hi),0 2px 2px color-mix(in srgb,var(--sh) 10%,transparent),0 16px 22px -16px color-mix(in srgb,var(--sh) 55%,transparent)}
+[data-density=compact] .shop-row{margin-bottom:4px}
+.aisle:has(>.shop-rows){padding-bottom:0}
+
+/* header: the logo's top and bottom line up with the day name and the week cost */
+.m-header .m-cost,.m-header button.m-today{box-sizing:border-box;display:inline-flex;align-items:center;height:20px}
+.m-header .app-logo{width:35px!important;height:35px!important;position:relative;top:1px}
+@media(max-width:374px){.m-header .app-logo{width:32px!important;height:32px!important}}

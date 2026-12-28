@@ -691,8 +691,8 @@ function RecipeModal({meal,type,owned,overrides,bank,note,onSaveNote,onToggleHid
             {base.map((ing,i)=>{const k=ing.item.toLowerCase(); return row(ing,i,hidden[k],<button className="abtn" onClick={()=>onToggleHide(k)}>{hidden[k]?"Unhide":"Hide"}</button>);})}
             {added.map((ing,i)=>row(ing,"a"+i,false,<button className="abtn" aria-label="Remove ingredient" onClick={()=>onRemoveAddedIngredient(i)}><Icon n="trash"/></button>))}
           </ul>
-          {adding?<AddIngRow bank={bank||[]} onAdd={i=>{onAddIngredient(i);setAdding(false);}} onCancel={()=>setAdding(false)}/>
-            :<button className="abtn" onClick={()=>setAdding(true)}>Add ingredient</button>}
+          <Collapse open={adding}><AddIngRow bank={bank||[]} onAdd={i=>{onAddIngredient(i);setAdding(false);}} onCancel={()=>setAdding(false)}/></Collapse>
+          <Collapse open={!adding}><button className="abtn" onClick={()=>setAdding(true)}>Add ingredient</button></Collapse>
         </div>
         <div className="method">
           {(meal.steps||[]).map((s,i)=><button key={i} className="step" aria-pressed={!!done[i]} onClick={()=>setDone(d=>({...d,[i]:!d[i]}))}><i>{done[i]?<Icon n="check"/>:i+1}</i><span>{s}</span></button>)}
@@ -729,13 +729,13 @@ function RecipePicker({mealType,prefs,currentId,dislikes,customMeals,ingOverride
           {chip("Quickest",sort==="quick",()=>setSort(sort==="quick"?"":"quick"))}
           {chip("Filters",open,()=>setOpen(!open))}
         </div>
-        {open&&<div className="filters">
+      </div>
+      <Collapse open={open}><div className="filters pick-filters">
           <div className="seg">{DIETARY.map(d=>chip(d,lp.dietary.includes(d),()=>tog("dietary",d)))}</div>
           <div className="seg">{CUISINES.map(c=>chip(c,lp.cuisine.includes(c),()=>tog("cuisine",c)))}</div>
           <div className="seg">{BUDGETS.map(b=>chip(b.l,lp.maxBudget===b.v,()=>setLp(p=>({...p,maxBudget:b.v}))))}</div>
           <div className="seg">{EFFORTS.map(e=>chip(e.l,lp.maxEffort===e.v,()=>setLp(p=>({...p,maxEffort:e.v}))))}</div>
-        </div>}
-      </div>
+      </div></Collapse>
       <div className="pop-body picks">
         {!pool.length&&<p>No recipes match. Try fewer filters.</p>}
         {pool.map(r=>(
@@ -981,8 +981,8 @@ function PantryView({merger,owned,onToggle,onSetAll,ownedQty,onQtyChange,bank,on
             <span style={{fontSize:11.5,fontWeight:700,letterSpacing:".07em",color:"var(--text-secondary)"}}>{cat.toUpperCase()}</span>
             <small>{shut[cat]?"Show":"Hide"}</small>
           </div>
-          <div className="rows" style={{background:"var(--surface)",border:"1.5px solid var(--border)",borderRadius:8,overflow:"hidden"}}>
-            {(shut[cat]?[]:grouped[cat]||[]).map((ing,i,arr)=>{
+          <Collapse open={!shut[cat]}><div className="rows" style={{background:"var(--surface)",border:"1.5px solid var(--border)",borderRadius:8,overflow:"hidden"}}>
+            {(grouped[cat]||[]).map((ing,i,arr)=>{
               const k = ing.item.toLowerCase();
               const have = owned[k];
               const q = ownedQty[k]||1;
@@ -1019,7 +1019,7 @@ function PantryView({merger,owned,onToggle,onSetAll,ownedQty,onQtyChange,bank,on
                 </div>
               );
             })}
-          </div>
+          </div></Collapse>
         </div>
       ))}
     </div>
@@ -1172,19 +1172,19 @@ function ShoppingList({meals,owned,onClearList,checked,setChecked,hideOwned,setH
         </div>
       )}
 
-      {hasMeals && CAT_ORDER.filter(c=>groups[c]?.some(i=>!removedMap[i.item.toLowerCase()]&&(!hideOwned||!owned[i.item.toLowerCase()]))).map(cat=>{
-        const items=(groups[cat]||[]).filter(i=>!removedMap[i.item.toLowerCase()]&&(!hideOwned||!owned[i.item.toLowerCase()]));
-        if(!items.length) return null;
+      {hasMeals && CAT_ORDER.filter(c=>groups[c]?.some(i=>!removedMap[i.item.toLowerCase()])).map(cat=>{
+        const items=(groups[cat]||[]).filter(i=>!removedMap[i.item.toLowerCase()]);
+        const visible=i=>!hideOwned||!owned[i.item.toLowerCase()];
         return (
-          <div key={cat} className="aisle">
+          <Collapse key={cat} open={items.some(visible)}><div className="aisle">
             <div className="aisle-tab">{CAT_ICON[cat]} {cat}</div>
-            <div className="rows" style={{background:"var(--surface)",border:"1.5px solid var(--border)",borderRadius:8,overflow:"hidden"}}>
-              {items.map((ing,i,arr)=>{
+            <div className="shop-rows">
+              {items.map(ing=>{
                 const k=ing.item.toLowerCase(), done=checked[k], have=owned[k], q=qty(k);
                 const sourceMeals = mealsByIng[k]||[];
                 return (
-                  <div key={i}
-                    style={{padding:"11px 15px",borderBottom:i<arr.length-1?"1px solid var(--border)":"none",
+                  <Collapse key={k} open={visible(ing)}><div className="shop-row"
+                    style={{padding:"11px 15px",
                       background:done?"var(--surface-alt)":have?"var(--tint)":"var(--surface)",transition:"background .1s"}}>
                     <div style={{display:"grid",gridTemplateColumns:"auto 1fr auto auto auto",alignItems:"center",gap:10}}>
                       <div onClick={()=>setChecked(p=>({...p,[k]:!p[k]}))}>
@@ -1224,11 +1224,11 @@ function ShoppingList({meals,owned,onClearList,checked,setChecked,hideOwned,setH
                           width:26,height:26,fontSize:12,cursor:"pointer",flexShrink:0,
                           display:"flex",alignItems:"center",justifyContent:"center"}}><Icon n="trash"/></button>
                     </div>
-                  </div>
+                  </div></Collapse>
                 );
               })}
             </div>
-          </div>
+          </div></Collapse>
         );
       })}
 
@@ -1253,7 +1253,7 @@ function ShoppingList({meals,owned,onClearList,checked,setChecked,hideOwned,setH
               cursor:"pointer",fontFamily:"'Manrope',sans-serif",padding:0}}>
             {showRemoved?"▾":"▸"} {removedItems.length} item{removedItems.length!==1?"s":""} removed from this list
           </button>
-          {showRemoved && (
+          <Collapse open={showRemoved}>
             <div style={{background:"var(--surface)",border:"1.5px solid var(--border)",borderRadius:8,overflow:"hidden",marginTop:8}}>
               {removedItems.map((ing,i)=>(
                 <div key={i} style={{display:"flex",alignItems:"center",justifyContent:"space-between",
@@ -1267,7 +1267,7 @@ function ShoppingList({meals,owned,onClearList,checked,setChecked,hideOwned,setH
                 </div>
               ))}
             </div>
-          )}
+          </Collapse>
         </div>
       )}
 
@@ -1370,7 +1370,7 @@ function RecipeBrowser({meals,favorites,onFav,onView}) {
   return (
     <section className="browse">
       <h2>All recipes <button className="fold" onClick={()=>setOpen(!open)}>{open?"Hide":"Show"}</button></h2>
-      {open&&<><div className="pick-bar"><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search recipes"/>
+      <Collapse open={open}><div className="browse-body"><div className="pick-bar"><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search recipes"/>
         <div className="seg">{MT.map(t=><button key={t} aria-pressed={t===type} onClick={()=>setType(t)}>{t}</button>)}</div></div>
       <div className="picks">{list.map(r=><div key={r.id} className="recipe-item">
         <button className="recipe-item-main" onClick={()=>onView(r)}>
@@ -1380,7 +1380,7 @@ function RecipeBrowser({meals,favorites,onFav,onView}) {
         <button className="recipe-item-fav" aria-label={favorites[r.id]?"Remove from favorites":"Add to favorites"} title={favorites[r.id]?"Remove from favorites":"Add to favorites"} aria-pressed={!!favorites[r.id]} onClick={()=>onFav(r.id)}>
           <Icon n={favorites[r.id]?"heartfill":"heart"}/>
         </button>
-      </div>)}</div></>}
+      </div>)}</div></div></Collapse>
     </section>
   );
 }
@@ -1666,30 +1666,30 @@ function FavoritesView({favorites,dislikes,owned,customMeals,ingOverrides,onTogg
         <div style={{fontSize:13,fontWeight:700,color:"var(--text-muted)"}}><Icon n="bulb"/> My custom meals ({customMeals.length}) {fold("c")}</div>
         <button className="abtn pri" onClick={onCreateCustom} style={{fontSize:12,padding:"6px 13px"}}>+ Create Meal</button>
       </div>
-      {shut.c?null:customMeals.length===0
+      <Collapse open={!shut.c}>{customMeals.length===0
         ?<EmptyState icon={<Icon n="utensils"/>} msg="You haven't created any custom meals yet. Hit + Create Meal to add your own recipe."/>
         :<div className="rows" style={{background:"var(--surface)",border:"1.5px solid var(--border)",borderRadius:8,overflow:"hidden",marginBottom:22}}>
           {customMeals.map(r=><MealRow key={r.id} r={r} isCustomSection={true}/>)}
         </div>
-      }
+      }</Collapse>
 
       {/* Favorites */}
       <div style={{fontSize:13,fontWeight:700,color:"var(--text-muted)",marginBottom:8}}><Icon n="heartfill"/> Favorites ({favRecipes.length}) {fold("f")}</div>
-      {shut.f?null:favRecipes.length===0
+      <Collapse open={!shut.f}>{favRecipes.length===0
         ?<EmptyState icon={<Icon n="heart"/>} msg="No favorites yet — tap on any meal card to save it here."/>
         :<div className="rows" style={{background:"var(--surface)",border:"1.5px solid var(--border)",borderRadius:8,overflow:"hidden",marginBottom:22}}>
           {favRecipes.map(r=><MealRow key={r.id} r={r} isFavSection={true}/>)}
         </div>
-      }
+      }</Collapse>
 
       {/* Dislikes */}
       <div style={{fontSize:13,fontWeight:700,color:"var(--text-muted)",marginBottom:8}}><Icon n="x"/> Dislikes ({dislikedRecipes.length}) {fold("d")}</div>
-      {shut.d?null:dislikedRecipes.length===0
+      <Collapse open={!shut.d}>{dislikedRecipes.length===0
         ?<EmptyState icon={<Icon n="thumb"/>} msg="No dislikes marked — tap the thumbs-down on a meal to exclude it from auto-picks."/>
         :<div className="rows" style={{background:"var(--surface)",border:"1.5px solid var(--border)",borderRadius:8,overflow:"hidden",marginBottom:20}}>
           {dislikedRecipes.map(r=><MealRow key={r.id} r={r} isFavSection={false}/>)}
         </div>
-      }
+      }</Collapse>
     </div>
   );
 }
@@ -1703,6 +1703,7 @@ function CalendarView({allPlans,eatenMeals,currentWeekOff,weekStart,onNav}) {
   const move = n => setV(d=>new Date(d.getFullYear(),d.getMonth()+n,1));
   return (
     <div className="fade-up cal">
+      <h2 className="pg" style={{fontFamily:"'Manrope',sans-serif",fontSize:26,fontWeight:800,color:"var(--text-primary)",marginBottom:14}}>Calendar <Help>Tap any day to open its meals.</Help></h2>
       <div className="cal-card">
       <div className="cal-head">
         <button aria-label="Previous month" onClick={()=>move(-1)}><Icon n="left"/></button>
@@ -1748,6 +1749,24 @@ function FitTitle({children}) {
     return ()=>ro.disconnect();
   },[children]);
   return <h3 ref={ref}>{children}</h3>;
+}
+
+// Smooth open and close. Closed content is removed once the animation ends, so it takes no space.
+function Collapse({open,children}) {
+  const [live,setLive] = useState(open), [shown,setShown] = useState(open), [settled,setSettled] = useState(open);
+  useEffect(()=>{
+    if (open) {
+      setLive(true);
+      let f = requestAnimationFrame(()=>{ f = requestAnimationFrame(()=>setShown(true)); });
+      const t = setTimeout(()=>setSettled(true),360); // then stop clipping, so shadows and dropdowns show
+      return ()=>{ cancelAnimationFrame(f); clearTimeout(t); };
+    }
+    setShown(false); setSettled(false);
+    const t = setTimeout(()=>setLive(false),340);
+    return ()=>clearTimeout(t);
+  },[open]);
+  if (!open && !live) return null;
+  return <div className={`fold-box${open&&shown?"":" shut"}${open&&settled?" settled":""}`}><div>{children}</div></div>;
 }
 
 function Help({children}) {
@@ -2147,6 +2166,8 @@ export default function App({ session }) {
   const [shopSourcePopup, setShopSourcePopup] = useState(null);
   const [shopAddPantryItems, setShopAddPantryItems] = useState(null);
   const [mDayPanel, setMDayPanel] = useState(false);
+  const [weekOpen, setWeekOpen] = useState(false);
+  const weekFold = useRef(null);
   const [slideDir, setSlideDir] = useState("right");
   const touchStartX = useRef(null);
   const touchStartY = useRef(null);
@@ -2158,6 +2179,7 @@ export default function App({ session }) {
   // Reset header/strip when switching tabs
   useEffect(()=>{
     setStripCollapsed(false);
+    setWeekOpen(false);
     if (mContentRef.current) mContentRef.current.scrollTop = 0;
     lastScrollY.current = 0;
   }, [view]);
@@ -2523,7 +2545,7 @@ export default function App({ session }) {
   // is carried forward untouched instead of being re-rolled.
   const board = (close) => <WeekBoard plan={weekPlan} labels={dayLabelsShort} dates={weekDates} selDay={selDay}
     status={(di,mt)=>mealStatus[listKey(weekOff,di,mt)]?.status} ate={(di,mt)=>eaten[listKey(weekOff,di,mt)]}
-    onDay={(di,e)=>{setSelDay(di); if(close){e.currentTarget.closest("details").open=false; mContentRef.current?.scrollTo({top:0,behavior:"smooth"});}}}/>;
+    onDay={(di,e)=>{setSelDay(di); if(close){setWeekOpen(false); mContentRef.current?.scrollTo({top:0,behavior:"smooth"});}}}/>;
 
   function rebuildWeek(np) {
     setUndoSnapshot({
@@ -3193,10 +3215,13 @@ export default function App({ session }) {
                   style={{width:"100%",minHeight:48,justifyContent:"center",fontSize:13,fontWeight:700}}>
                   <Icon n="cart"/> Add Whole Week to List
                 </button>
-                <details className="week-fold" onToggle={e=>{const d=e.currentTarget; if(d.open) d.scrollIntoView({behavior:"smooth",block:"start"});}}>
-                  <summary>Whole week · day ${dayCost(curDay,selDay).toFixed(2)}, week ${weekTotal.toFixed(2)}</summary>
-                  {board(true)}
-                </details>
+                <div className="week-fold" ref={weekFold}>
+                  <button className="week-sum" aria-expanded={weekOpen} onClick={()=>{
+                    setWeekOpen(!weekOpen);
+                    if(!weekOpen) setTimeout(()=>weekFold.current?.scrollIntoView({behavior:"smooth",block:"start"}),340);
+                  }}><i aria-hidden="true">▶</i> Whole week · day ${dayCost(curDay,selDay).toFixed(2)}, week ${weekTotal.toFixed(2)}</button>
+                  <Collapse open={weekOpen}>{board(true)}</Collapse>
+                </div>
                 </div>
               </div>
             </div>
