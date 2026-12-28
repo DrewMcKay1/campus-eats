@@ -1318,7 +1318,7 @@ function MealCard({meal,type,dayIdx,weekOff,swapFirst,onView,onPick,onSwap,onTog
     <div className={`meal-card${left?" card-leftover":""}${isSel?" swap-sel":""}`} data-type={type} onClick={moving?onSwap:undefined}>
       <div className="mc-top">
         <MTag type={type}/><small><Icon n="clock"/> {meal.prepTime}</small>{meal.why&&<small style={{color:"var(--acc)",fontWeight:800}}>{meal.why==="new"?"New to try":"Wildcard"}</small>}<span className="mc-tools">{btn(isFav?"heartfill":"heart",isFav?"Liked":"Like",onToggleFav,!!isFav)}<button className={`abtn lockbtn${locked?" on":""}`} aria-label={locked?"Unlock meal":"Lock meal"} title={locked?"Unlock meal":"Lock meal"} aria-pressed={!!locked} onClick={e=>{e.stopPropagation();onToggleLock();}}>
-            <svg className="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path className="shackle" d="M9 11V7a3 3 0 016 0v4"/><path d="M6 11h12v10H6z"/></svg><span>Lock</span></button></span>
+            <svg className="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><svg x="0" y="0" width="24" height="12" viewBox="0 0 24 12" overflow="hidden"><path className="shackle" d="M8.5 12V8.5a3.5 3.5 0 017 0V18"/></svg><path d="M6 12h12v9H6z"/></svg><span>Lock</span></button></span>
       </div>
       <div className="mc-body">
       <button className="mc-main" onClick={e=>{if(!moving){e.stopPropagation();onView();}}}>
@@ -1337,12 +1337,12 @@ function MealCard({meal,type,dayIdx,weekOff,swapFirst,onView,onPick,onSwap,onTog
       {left&&locked&&statusNote&&<p className="mc-note">{statusNote}</p>}
       {left&&!locked&&<input className="mc-note" value={statusNote||""} onClick={e=>e.stopPropagation()} onChange={e=>onSetNote(e.target.value)} placeholder="Leftovers from…"/>}
       {moving ? <p className="mc-hint">{isSel?"Tap here again to cancel":"Tap to trade places"}</p> :
-      <div className={`mc-collapse${locked&&(!canEat||out)?" locked":""}`}><div>
+      <div className={`mc-collapse${locked?(canEat&&!out?" locked-phone":" locked"):""}`}><div>
       <div className="mc-actions">
         {canEat&&!out&&<button className={`abtn ate${isEaten?"":" pri"}`} onClick={onToggleEaten}><Icon n="check"/> {isEaten?"Eaten":"Ate it"}</button>}
         {out&&btn("undo","Undo",()=>onSetStatus(null))}
-        {!locked&&!out&&btn("repeat","Replace",onPick)}
-        {!locked&&<button className="abtn" aria-expanded={open} onClick={()=>setOpen(!open)}>{open?"Less":"Options"}</button>}
+        {!out&&btn("repeat","Replace",onPick)}
+        <button className="abtn" aria-expanded={open&&!locked} onClick={()=>setOpen(!open)}>{open&&!locked?"Less":"Options"}</button>
       </div>
       <div className={`mc-drop${open&&!locked?" open":""}`}><div><div className="mc-more">
         {btn("swap","Move day",onSwap)}
@@ -3090,15 +3090,15 @@ export default function App({ session }) {
                 <div style={{display:"flex",alignItems:"center",gap:5}}>
                   <span style={{fontFamily:"'Manrope',sans-serif",fontSize:15,fontWeight:800,color:"#fff",lineHeight:1.1}}>{dayLabels[selDay]}</span>
                   {sameDay(weekDates[selDay],today) && <span style={{fontSize:9,fontWeight:800,background:"var(--acc)",color:"#fff",padding:"1px 5px",borderRadius:3}}>TODAY</span>}
+                </div>
+                <div style={{display:"flex",alignItems:"center",gap:6,marginTop:1}}>
+                  <span style={{fontSize:10,color:"rgba(255,255,255,.4)"}}>{fmt(weekDates[selDay])}</span>
+                  <span className="m-cost">${weekTotal.toFixed(2)} week</span>
                   {!sameDay(weekDates[selDay],today) && (
                     <button className="m-today" onClick={()=>{setWeekOff(0);setSelDay(tIdx);}}>
                       <Icon n="undo"/> Today
                     </button>
                   )}
-                </div>
-                <div style={{display:"flex",alignItems:"center",gap:6,marginTop:1}}>
-                  <span style={{fontSize:10,color:"rgba(255,255,255,.4)"}}>{fmt(weekDates[selDay])}</span>
-                  <span className="m-cost">${weekTotal.toFixed(2)} week</span>
                 </div>
               </div>
             ) : (
@@ -3187,15 +3187,17 @@ export default function App({ session }) {
                       onSetNote={n=>setSlotNote(selDay,mt,n)}/>
                   ))}
                 </div>
+                <div className="plan-foot">
                 <div className="week-tools"><ConfirmBtn className="primary" onConfirm={()=>rebuildWeek(prefs)}>Build my week</ConfirmBtn><button className="abtn" onClick={planNext}>Plan next week</button></div>
                 <button className="abtn shop-on" onClick={addWeekToList}
-                  style={{width:"100%",marginTop:14,padding:"11px 0",justifyContent:"center",fontSize:13,fontWeight:700}}>
+                  style={{width:"100%",minHeight:48,justifyContent:"center",fontSize:13,fontWeight:700}}>
                   <Icon n="cart"/> Add Whole Week to List
                 </button>
                 <details className="week-fold" onToggle={e=>{const d=e.currentTarget; if(d.open) d.scrollIntoView({behavior:"smooth",block:"start"});}}>
                   <summary>Whole week · day ${dayCost(curDay,selDay).toFixed(2)}, week ${weekTotal.toFixed(2)}</summary>
                   {board(true)}
                 </details>
+                </div>
               </div>
             </div>
           ) : (
