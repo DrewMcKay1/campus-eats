@@ -1317,9 +1317,8 @@ function MealCard({meal,type,dayIdx,weekOff,swapFirst,onView,onPick,onSwap,onTog
   return (
     <div className={`meal-card${left?" card-leftover":""}${isSel?" swap-sel":""}`} data-type={type} onClick={moving?onSwap:undefined}>
       <div className="mc-top">
-        <MTag type={type}/><small><Icon n="clock"/> {meal.prepTime}</small>{meal.why&&<small style={{color:"var(--acc)",fontWeight:800}}>{meal.why==="new"?"New to try":"Wildcard"}</small>}<span className="mc-tools">{btn(isFav?"heartfill":"heart",isFav?"Liked":"Like",onToggleFav,!!isFav)}{locked
-          ? <button className="abtn lock-icon-only" aria-label="Unlock meal" title="Unlock meal" aria-pressed={true} onClick={e=>{e.stopPropagation();onToggleLock();}}><Icon n="lock"/></button>
-          : btn("unlock","Lock",onToggleLock,false)}</span>
+        <MTag type={type}/><small><Icon n="clock"/> {meal.prepTime}</small>{meal.why&&<small style={{color:"var(--acc)",fontWeight:800}}>{meal.why==="new"?"New to try":"Wildcard"}</small>}<span className="mc-tools">{btn(isFav?"heartfill":"heart",isFav?"Liked":"Like",onToggleFav,!!isFav)}<button className={`abtn lockbtn${locked?" on":""}`} aria-label={locked?"Unlock meal":"Lock meal"} title={locked?"Unlock meal":"Lock meal"} aria-pressed={!!locked} onClick={e=>{e.stopPropagation();onToggleLock();}}>
+            <svg className="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path className="shackle" d="M9 11V7a3 3 0 016 0v4"/><path d="M6 11h12v10H6z"/></svg><span>Lock</span></button></span>
       </div>
       <div className="mc-body">
       <button className="mc-main" onClick={e=>{if(!moving){e.stopPropagation();onView();}}}>
@@ -3089,17 +3088,15 @@ export default function App({ session }) {
                 <div style={{display:"flex",alignItems:"center",gap:5}}>
                   <span style={{fontFamily:"'Manrope',sans-serif",fontSize:15,fontWeight:800,color:"#fff",lineHeight:1.1}}>{dayLabels[selDay]}</span>
                   {sameDay(weekDates[selDay],today) && <span style={{fontSize:9,fontWeight:800,background:"var(--acc)",color:"#fff",padding:"1px 5px",borderRadius:3}}>TODAY</span>}
+                  {!sameDay(weekDates[selDay],today) && (
+                    <button className="m-today" onClick={()=>{setWeekOff(0);setSelDay(tIdx);}}>
+                      <Icon n="undo"/> Today
+                    </button>
+                  )}
                 </div>
                 <div style={{display:"flex",alignItems:"center",gap:6,marginTop:1}}>
                   <span style={{fontSize:10,color:"rgba(255,255,255,.4)"}}>{fmt(weekDates[selDay])}</span>
                   <span className="m-cost">${weekTotal.toFixed(2)} week</span>
-                  {!sameDay(weekDates[selDay],today) && (
-                    <button onClick={()=>{setWeekOff(0);setSelDay(tIdx);}}
-                      style={{border:"none",background:"var(--tint)",color:"var(--acc)",borderRadius:20,
-                        padding:"1px 6px",fontSize:9,fontWeight:700,cursor:"pointer",fontFamily:"'Manrope',sans-serif",lineHeight:1.5}}>
-                      <Icon n="undo"/> Today
-                    </button>
-                  )}
                 </div>
               </div>
             ) : (
