@@ -2857,8 +2857,8 @@ export default function App({ session }) {
       
       {view==="insights" && <InsightsView top={<TastePanel model={taste()} excluded={[...R,...customMeals].filter(r=>prefs.tasteExclude?.[r.id])} onToggle={toggleExclude}/>} allPlans={allPlans} prefs={prefs} dislikes={dislikes} owned={owned} customMeals={customMeals} mealStatus={mealStatus} eaten={eaten} weekOff={0} weekStart={prefs.weekStart}/>}
       {view==="settings" && <>
-        <Settings prefs={prefs} setPrefs={setPrefs} pages={NAV_ITEMS} opts={{DIETARY,CUISINES,BUDGETS,EFFORTS,DAYS:DOW_FULL}} onSave={c=>saveSettingsOnly({...prefs,...c})} onSignOut={()=>supabase.auth.signOut()}/>
-        <DailyMealNotificationsSettings prefs={prefs} userId={session?.user?.id} onSave={c=>saveSettingsOnly({...prefs,...c})}/>
+        <Settings prefs={prefs} setPrefs={setPrefs} pages={NAV_ITEMS} opts={{DIETARY,CUISINES,BUDGETS,EFFORTS,DAYS:DOW_FULL}} onSave={c=>saveSettingsOnly({...prefs,...c})} onSignOut={()=>supabase.auth.signOut()}
+          accountNotifications={<DailyMealNotificationsSettings prefs={prefs} userId={session?.user?.id} onSave={c=>saveSettingsOnly({...prefs,...c})}/>}/>
       </>}
       {view==="favs" && <FavoritesView favorites={favorites} dislikes={dislikes} owned={owned}
         customMeals={customMeals} ingOverrides={ingOverrides}
@@ -3049,7 +3049,7 @@ export default function App({ session }) {
 
         {/* Mobile Header */}
         <header className="m-header" style={{top: isStandalone
-          ? ((stripCollapsed && view==="plan") ? -56 : 60)
+          ? ((stripCollapsed && view==="plan") ? -56 : 88)
           : ((stripCollapsed && view==="plan") ? -56 : 0)}}>
           <div style={{display:"flex",alignItems:"center",gap:10}}>
             <div className="app-logo" style={{width:32,height:32,background:"var(--acc)",borderRadius:7,display:"flex",alignItems:"center",justifyContent:"center",fontSize:16,flexShrink:0}}><Icon n="utensils"/></div>
@@ -3102,7 +3102,7 @@ export default function App({ session }) {
         {/* Mobile Content */}
         <div className="m-content" ref={mContentRef}
           style={{top: isStandalone
-            ? ((stripCollapsed && view==="plan") ? 60 : 116)
+            ? ((stripCollapsed && view==="plan") ? 88 : 144)
             : ((stripCollapsed && view==="plan") ? 0 : 56)}}
           onTouchStart={view==="plan"?onTouchStart:undefined}
           onTouchEnd={view==="plan"?onTouchEnd:undefined}>
@@ -3178,8 +3178,8 @@ export default function App({ session }) {
               
       {view==="insights" && <InsightsView top={<TastePanel model={taste()} excluded={[...R,...customMeals].filter(r=>prefs.tasteExclude?.[r.id])} onToggle={toggleExclude}/>} allPlans={allPlans} prefs={prefs} dislikes={dislikes} owned={owned} customMeals={customMeals} mealStatus={mealStatus} eaten={eaten} weekOff={0} weekStart={prefs.weekStart}/>}
       {view==="settings" && <>
-        <Settings prefs={prefs} setPrefs={setPrefs} pages={NAV_ITEMS} opts={{DIETARY,CUISINES,BUDGETS,EFFORTS,DAYS:DOW_FULL}} onSave={c=>saveSettingsOnly({...prefs,...c})} onSignOut={()=>supabase.auth.signOut()}/>
-        <DailyMealNotificationsSettings prefs={prefs} userId={session?.user?.id} onSave={c=>saveSettingsOnly({...prefs,...c})}/>
+        <Settings prefs={prefs} setPrefs={setPrefs} pages={NAV_ITEMS} opts={{DIETARY,CUISINES,BUDGETS,EFFORTS,DAYS:DOW_FULL}} onSave={c=>saveSettingsOnly({...prefs,...c})} onSignOut={()=>supabase.auth.signOut()}
+          accountNotifications={<DailyMealNotificationsSettings prefs={prefs} userId={session?.user?.id} onSave={c=>saveSettingsOnly({...prefs,...c})}/>}/>
       </>}
               {view==="favs" && <FavoritesView favorites={favorites} dislikes={dislikes} owned={owned}
                 customMeals={customMeals} ingOverrides={ingOverrides}

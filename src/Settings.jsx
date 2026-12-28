@@ -22,7 +22,7 @@ const Seg = ({ options, isOn, onPick }) => (
 );
 const Switch = ({ label, on, onChange }) => <button role="switch" aria-checked={on} aria-label={label} className="st-sw" onClick={() => onChange(!on)} />;
 
-export default function Settings({ prefs, setPrefs, pages, opts, onSave, onSignOut }) {
+export default function Settings({ prefs, setPrefs, pages, opts, onSave, onSignOut, accountNotifications }) {
   const [tab, setTab] = useState('food');
   const [avoid, setAvoid] = useState('');
   const [sure, setSure] = useState(false);
@@ -111,6 +111,7 @@ export default function Settings({ prefs, setPrefs, pages, opts, onSave, onSignO
             <Row title="Reset appearance and layout" hint="Your meals and food choices stay"><button className="abtn" onClick={() => { if (sure) set(UI); setSure(!sure); }}>{sure ? 'Tap again to reset' : 'Reset'}</button></Row>
             <Row title="Sign out"><button className="abtn" onClick={onSignOut}>Sign out</button></Row>
           </Card>
+          {accountNotifications}
           <div className="st-keys"><Card title="Keyboard shortcuts">
             {[['← →', 'Change day'], ['T', 'Jump to today'], ['Z', 'Undo'], ['Esc', 'Close pop-ups']].map(([k, t]) => <Row key={k} title={t}><kbd>{k}</kbd></Row>)}
           </Card></div>
