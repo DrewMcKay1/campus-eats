@@ -1309,6 +1309,7 @@ function MealCard({meal,type,dayIdx,weekOff,swapFirst,onView,onPick,onSwap,onTog
   const cost = useCost(meal||{ings:[]});
   const [open,setOpen] = useState(false);
   const [tapped,setTapped] = useState(false); // animate only after a real tap, never on load
+  useEffect(()=>{ if(locked) setOpen(false); },[locked]);
   const moving = !!swapFirst, isSel = swapFirst?.dayIdx===dayIdx&&swapFirst?.weekOff===weekOff&&swapFirst?.type===type;
   const btn = (icon,label,fn,on) => <button className={icon.startsWith("heart")?"abtn like":"abtn"} aria-pressed={on} onClick={e=>{e.stopPropagation();fn();}}><Icon n={icon}/> {label}</button>;
   if (!meal) return <div className="meal-card"><MTag type={type}/><p>No recipe fits your settings. Loosen a filter or add your own.</p></div>;
@@ -1337,20 +1338,22 @@ function MealCard({meal,type,dayIdx,weekOff,swapFirst,onView,onPick,onSwap,onTog
       {left&&locked&&statusNote&&<p className="mc-note">{statusNote}</p>}
       {left&&!locked&&<input className="mc-note" value={statusNote||""} onClick={e=>e.stopPropagation()} onChange={e=>onSetNote(e.target.value)} placeholder="Leftovers from…"/>}
       {moving ? <p className="mc-hint">{isSel?"Tap here again to cancel":"Tap to trade places"}</p> :
+      <div className={`mc-collapse${locked&&!canEat||locked&&out?" locked":""}`}><div>
       <div className="mc-actions">
         {canEat&&!out&&<button className={`abtn ate${isEaten?"":" pri"}`} onClick={onToggleEaten}><Icon n="check"/> {isEaten?"Eaten":"Ate it"}</button>}
         {out&&btn("undo","Undo",()=>onSetStatus(null))}
         {!locked&&!out&&btn("repeat","Replace",onPick)}
         {!locked&&<button className="abtn" aria-expanded={open} onClick={()=>setOpen(!open)}>{open?"Less":"Options"}</button>}
-      </div>}
-      {!locked&&!moving&&<div className={`mc-drop${open?" open":""}`}><div><div className="mc-more">
+      </div>
+      <div className={`mc-drop${open&&!locked?" open":""}`}><div><div className="mc-more">
         {btn("swap","Move day",onSwap)}
         {!left&&!out&&btn("cart",isOnList?"On list":"Add to list",onToggleList,!!isOnList)}
         {btn("utensils","Eating out",()=>onSetStatus(out?null:"skip"),out)}
         {btn("can","Leftovers",()=>onSetStatus(left?null:"leftover"),left)}
         {btn("thumb","Not for me",onToggleDislike,!!isDisliked)}
         {btn("chart",isExcluded?"Not learning":"Don't learn this",onExclude,isExcluded)}
-      </div></div></div>}
+      </div></div></div>
+      </div></div>}
     </div>
   );
 }
@@ -3088,15 +3091,15 @@ export default function App({ session }) {
                 <div style={{display:"flex",alignItems:"center",gap:5}}>
                   <span style={{fontFamily:"'Manrope',sans-serif",fontSize:15,fontWeight:800,color:"#fff",lineHeight:1.1}}>{dayLabels[selDay]}</span>
                   {sameDay(weekDates[selDay],today) && <span style={{fontSize:9,fontWeight:800,background:"var(--acc)",color:"#fff",padding:"1px 5px",borderRadius:3}}>TODAY</span>}
+                </div>
+                <div style={{display:"flex",alignItems:"center",gap:6,marginTop:1}}>
+                  <span style={{fontSize:10,color:"rgba(255,255,255,.4)"}}>{fmt(weekDates[selDay])}</span>
+                  <span className="m-cost">${weekTotal.toFixed(2)} week</span>
                   {!sameDay(weekDates[selDay],today) && (
                     <button className="m-today" onClick={()=>{setWeekOff(0);setSelDay(tIdx);}}>
                       <Icon n="undo"/> Today
                     </button>
                   )}
-                </div>
-                <div style={{display:"flex",alignItems:"center",gap:6,marginTop:1}}>
-                  <span style={{fontSize:10,color:"rgba(255,255,255,.4)"}}>{fmt(weekDates[selDay])}</span>
-                  <span className="m-cost">${weekTotal.toFixed(2)} week</span>
                 </div>
               </div>
             ) : (
@@ -3185,15 +3188,17 @@ export default function App({ session }) {
                       onSetNote={n=>setSlotNote(selDay,mt,n)}/>
                   ))}
                 </div>
-                <div className="week-tools"><ConfirmBtn className="primary" onConfirm={()=>rebuildWeek(prefs)}>Build my week</ConfirmBtn><button className="abtn" onClick={planNext}>Plan next week</button></div>
-                <button className="abtn shop-on" onClick={addWeekToList}
-                  style={{width:"100%",marginTop:14,padding:"11px 0",justifyContent:"center",fontSize:13,fontWeight:700}}>
-                  <Icon n="cart"/> Add Whole Week to List
-                </button>
-                <details className="week-fold" onToggle={e=>{const d=e.currentTarget; if(d.open) d.scrollIntoView({behavior:"smooth",block:"start"});}}>
-                  <summary>Whole week · day ${dayCost(curDay,selDay).toFixed(2)}, week ${weekTotal.toFixed(2)}</summary>
-                  {board(true)}
-                </details>
+                <div className="week-actions">
+                  <div className="week-tools"><ConfirmBtn className="primary" onConfirm={()=>rebuildWeek(prefs)}>Build my week</ConfirmBtn><button className="abtn" onClick={planNext}>Plan next week</button></div>
+                  <button className="abtn shop-on" onClick={addWeekToList}
+                    style={{width:"100%",padding:"11px 0",justifyContent:"center",fontSize:13,fontWeight:700}}>
+                    <Icon n="cart"/> Add Whole Week to List
+                  </button>
+                  <details className="week-fold" onToggle={e=>{const d=e.currentTarget; if(d.open) d.scrollIntoView({behavior:"smooth",block:"start"});}}>
+                    <summary>Whole week · day ${dayCost(curDay,selDay).toFixed(2)}, week ${weekTotal.toFixed(2)}</summary>
+                    {board(true)}
+                  </details>
+                </div>
               </div>
             </div>
           ) : (
