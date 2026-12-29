@@ -474,9 +474,15 @@ html{-webkit-tap-highlight-color:transparent}
 .away{display:grid;justify-items:center;gap:8px;padding:36px 20px;margin-bottom:14px;text-align:center;border:2px dashed var(--line);border-radius:var(--r,18px);background:var(--card);color:var(--ink)}
 .away>.ico{width:48px;height:48px;color:var(--acc)}.away b{font-size:20px}.away p{color:var(--mut)}.away .abtn{padding:0 18px;min-height:40px}
 .cal-grid .cal-away{color:var(--acc)}.cal-grid .cal-away .ico{width:18px;height:18px}
-/* eaten: the dot becomes a filled check, at every screen size */
-.cal-grid .ate i,.cal-key .ate i{width:13px;height:13px;flex:none;display:grid;place-items:center;border-radius:50%;font:900 9px/1 sans-serif;font-style:normal;color:#fff}
-.cal-key .ate i{background:var(--mut)}
-/* heart-only like button */
-.mc-top .abtn.like{min-width:38px;justify-content:center}.mc-top .abtn.like .ico{width:18px;height:18px}
+/* calendar: solid dot = eaten, ring = not yet; same size either way so days never grow */
+.cal-grid .Breakfast{--dot:var(--cB,#d97706)}.cal-grid .Lunch{--dot:var(--cL,#0284c7)}.cal-grid .Dinner{--dot:var(--cD,#7c3aed)}
+.cal-grid span i{width:8px;height:8px;background:transparent!important;box-shadow:inset 0 0 0 1.5px var(--dot)}
+.cal-grid span.ate i{background:var(--dot)!important}
+.cal-key{flex-wrap:wrap}.cal-key .plan i{background:transparent;box-shadow:inset 0 0 0 1.5px var(--mut)}.cal-key .ate i{background:var(--mut)}
+/* narrow screens: the three dots sit in one row under the date */
+@media(max-width:1100px){.cal-grid button{display:grid;grid-template-columns:repeat(3,8px);justify-content:center;align-content:start;column-gap:3px;row-gap:6px}.cal-grid button>b,.cal-grid .today b,.cal-grid .cal-away{grid-column:1/-1;justify-self:center}}
+/* favorite: a quiet heart with no box, red once liked */
+:root .mc-top .abtn.like{min-width:28px;padding:0 4px;background:none!important;border:0!important;box-shadow:none!important}
+:root .mc-top .abtn.like[aria-pressed=false]{color:var(--mut);opacity:.6}
+.mc-top .abtn.like .ico{width:17px;height:17px}
 .board .board-away{border:0;padding-left:0;display:flex;align-items:center;gap:6px;color:var(--acc);font-weight:700}

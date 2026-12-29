@@ -1751,12 +1751,12 @@ function CalendarView({allPlans,mealStatus={},eatenMeals,currentWeekOff,weekStar
               {MT.every(mt=>mealStatus[`${key}|${di}|${mt}`]?.status==="away")
                 ? <span className="cal-away" role="img" aria-label="Out of town"><AwayIcon/><em>Out of town</em></span>
                 : day&&MT.map(mt=>{ if(!day[mt]) return null; const ate=!!eatenMeals[`${key}|${di}|${mt}`];
-                    return <span key={mt} className={ate?`${mt} ate`:mt}><i aria-label={ate?"Eaten":undefined}>{ate?"✓":""}</i><em>{day[mt].name}</em></span>; })}
+                    return <span key={mt} className={ate?`${mt} ate`:mt}><i aria-label={ate?"Eaten":undefined}/><em>{day[mt].name}</em></span>; })}
             </button>
           );
         })}
       </div>
-      <div className="cal-key">{MT.map(mt=><span key={mt} className={mt}><i/>{mt}</span>)}<span className="ate"><i>✓</i>Eaten</span><span><AwayIcon/>Away</span></div>
+      <div className="cal-key">{MT.map(mt=><span key={mt} className={mt}><i/>{mt}</span>)}<span className="plan"><i/>Not eaten</span><span className="ate"><i/>Eaten</span><span><AwayIcon/>Away</span></div>
       </div>
     </div>
   );
@@ -3021,7 +3021,7 @@ export default function App({ session }) {
           </div>
           {board(false)}
           <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(270px,1fr))",alignItems:"start",gap:14,marginBottom:14}}>
-            {isDayAway(selDay) ? <div style={{gridColumn:"1/-1"}}><AwayPanel week={weekAway} day={dayLabels[selDay]} onBack={()=>setAway(weekAway,false)}/></div> : (MT.map(mt=>(
+            {isDayAway(selDay) ? <div style={{gridColumn:"1/-1"}}><AwayPanel week={weekAway} day={sameDay(weekDates[selDay],new Date())?"today":dayLabels[selDay]} onBack={()=>setAway(weekAway,false)}/></div> : (MT.map(mt=>(
               <MealCard key={mt} meal={applyIngOverrides(curDay[mt],ingOverrides)} type={mt} dayIdx={selDay} weekOff={weekOff}
                 swapFirst={swapFirst} isEaten={!!eaten[listKey(weekOff,selDay,mt)]}
                 canEat={isPastOrToday(selDay)}
@@ -3259,7 +3259,7 @@ export default function App({ session }) {
               <div className="m-page" style={{paddingTop:14}}>
                 <div key={`${weekOff}-${selDay}`} className={slideDir==="right"?"slide-right":"slide-left"}
                   style={{display:"flex",flexDirection:"column",gap:12}}>
-                  {isDayAway(selDay) ? <div style={{gridColumn:"1/-1"}}><AwayPanel week={weekAway} day={dayLabels[selDay]} onBack={()=>setAway(weekAway,false)}/></div> : (MT.map(mt=>(
+                  {isDayAway(selDay) ? <div style={{gridColumn:"1/-1"}}><AwayPanel week={weekAway} day={sameDay(weekDates[selDay],new Date())?"today":dayLabels[selDay]} onBack={()=>setAway(weekAway,false)}/></div> : (MT.map(mt=>(
                     <MealCard key={mt} meal={applyIngOverrides(curDay[mt],ingOverrides)} type={mt} dayIdx={selDay} weekOff={weekOff}
                       swapFirst={swapFirst} isEaten={!!eaten[listKey(weekOff,selDay,mt)]}
                       canEat={isPastOrToday(selDay)}
