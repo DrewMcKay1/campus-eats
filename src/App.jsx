@@ -481,7 +481,12 @@ function MTag({type}) {
 // in both the desktop sidebar and the mobile "Weeks & Days" panel — both are
 // on a dark background, so this is styled for that context specifically.
 function AwayPanel({week,day,onBack}) {
-  return <div className="away"><AwayIcon/><b>Out of town</b><p>{week?"You're away all week.":`You're away ${day}.`} No meals planned.</p><button className="abtn" onClick={onBack}>I'm back in town</button></div>;
+  const [show,setShow] = useState(false); // tap the suitcase to reveal "I'm back"
+  return <div className="away"><div className="away-mid">
+    <button className="away-case" aria-label="Out of town options" aria-expanded={show} onClick={()=>setShow(v=>!v)}><AwayIcon/></button>
+    <b>Out of town</b><p>{week?"You're away all week.":`You're away ${day}.`} No meals planned.</p>
+    {show&&<button className="abtn away-back" onClick={onBack}>I'm back in town</button>}
+  </div></div>;
 }
 
 function WeekActionsMenu({onCopyPrevious,onRepeatDay,selDayLabel,
@@ -1723,6 +1728,10 @@ function FavoritesView({favorites,dislikes,owned,customMeals,ingOverrides,onTogg
 }
 
 /* ─── CALENDAR ─── */
+function CalDot({label}) {
+  return <i className="dot" aria-label={label}><svg viewBox="0 0 10 10"><circle cx="5" cy="5" r="4"/></svg></i>;
+}
+
 function CalendarView({allPlans,mealStatus={},eatenMeals,currentWeekOff,weekStart,onNav}) {
   const [v,setV] = useState(()=>getMon(0,weekStart));
   const today = new Date(), base = getMon(0,weekStart);
@@ -1751,12 +1760,12 @@ function CalendarView({allPlans,mealStatus={},eatenMeals,currentWeekOff,weekStar
               {MT.every(mt=>mealStatus[`${key}|${di}|${mt}`]?.status==="away")
                 ? <span className="cal-away" role="img" aria-label="Out of town"><AwayIcon/><em>Out of town</em></span>
                 : day&&MT.map(mt=>{ if(!day[mt]) return null; const ate=!!eatenMeals[`${key}|${di}|${mt}`];
-                    return <span key={mt} className={ate?`${mt} ate`:mt}><i aria-label={ate?"Eaten":undefined}/><em>{day[mt].name}</em></span>; })}
+                    return <span key={mt} className={ate?`${mt} ate`:mt}><CalDot label={ate?"Eaten":undefined}/><em>{day[mt].name}</em></span>; })}
             </button>
           );
         })}
       </div>
-      <div className="cal-key">{MT.map(mt=><span key={mt} className={mt}><i/>{mt}</span>)}<span className="plan"><i/>Not eaten</span><span className="ate"><i/>Eaten</span><span><AwayIcon/>Away</span></div>
+      <div className="cal-key">{MT.map(mt=><span key={mt} className={mt}><i/>{mt}</span>)}<span className="plan"><CalDot/>Not eaten</span><span className="ate"><CalDot/>Eaten</span><span><AwayIcon/>Away</span></div>
       </div>
     </div>
   );
@@ -3021,7 +3030,7 @@ export default function App({ session }) {
           </div>
           {board(false)}
           <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(270px,1fr))",alignItems:"start",gap:14,marginBottom:14}}>
-            {isDayAway(selDay) ? <div style={{gridColumn:"1/-1"}}><AwayPanel week={weekAway} day={sameDay(weekDates[selDay],new Date())?"today":dayLabels[selDay]} onBack={()=>setAway(weekAway,false)}/></div> : (MT.map(mt=>(
+            {isDayAway(selDay) ? <div style={{gridColumn:"1/-1"}}><AwayPanel key={`${weekOff}-${selDay}`} week={weekAway} day={sameDay(weekDates[selDay],new Date())?"today":dayLabels[selDay]} onBack={()=>setAway(weekAway,false)}/></div> : (MT.map(mt=>(
               <MealCard key={mt} meal={applyIngOverrides(curDay[mt],ingOverrides)} type={mt} dayIdx={selDay} weekOff={weekOff}
                 swapFirst={swapFirst} isEaten={!!eaten[listKey(weekOff,selDay,mt)]}
                 canEat={isPastOrToday(selDay)}
@@ -3259,7 +3268,7 @@ export default function App({ session }) {
               <div className="m-page" style={{paddingTop:14}}>
                 <div key={`${weekOff}-${selDay}`} className={slideDir==="right"?"slide-right":"slide-left"}
                   style={{display:"flex",flexDirection:"column",gap:12}}>
-                  {isDayAway(selDay) ? <div style={{gridColumn:"1/-1"}}><AwayPanel week={weekAway} day={sameDay(weekDates[selDay],new Date())?"today":dayLabels[selDay]} onBack={()=>setAway(weekAway,false)}/></div> : (MT.map(mt=>(
+                  {isDayAway(selDay) ? <div style={{gridColumn:"1/-1"}}><AwayPanel key={`${weekOff}-${selDay}`} week={weekAway} day={sameDay(weekDates[selDay],new Date())?"today":dayLabels[selDay]} onBack={()=>setAway(weekAway,false)}/></div> : (MT.map(mt=>(
                     <MealCard key={mt} meal={applyIngOverrides(curDay[mt],ingOverrides)} type={mt} dayIdx={selDay} weekOff={weekOff}
                       swapFirst={swapFirst} isEaten={!!eaten[listKey(weekOff,selDay,mt)]}
                       canEat={isPastOrToday(selDay)}
@@ -3283,6 +3292,7 @@ export default function App({ session }) {
                 </div>
                 <div className="plan-foot">
                 <div className="week-tools"><ConfirmBtn className="primary" onConfirm={()=>rebuildWeek(prefs)}>Build my week</ConfirmBtn><button className="abtn" onClick={planNext}>Plan next week</button></div>
+                {!weekAway&&<>
                 <button className="abtn shop-on" onClick={addWeekToList}
                   style={{width:"100%",minHeight:48,justifyContent:"center",fontSize:13,fontWeight:700}}>
                   <Icon n="cart"/> Add Whole Week to List
@@ -3294,6 +3304,7 @@ export default function App({ session }) {
                   }}><i aria-hidden="true">▶</i> Whole week · day ${dayCost(curDay,selDay).toFixed(2)}, week ${weekTotal.toFixed(2)}</button>
                   <Collapse open={weekOpen}>{board(true)}</Collapse>
                 </div>
+                </>}
                 </div>
               </div>
             </div>
