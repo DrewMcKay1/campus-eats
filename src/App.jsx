@@ -2187,12 +2187,15 @@ export default function App({ session }) {
       if(!b || e.button>0 || b.disabled || b.matches('.abtn,.primary,.mc-eat,.seg button,.toolbar>button')) return;
       if(window.matchMedia("(prefers-reduced-motion: reduce)").matches || !b.animate) return;
       // goes down on touch and holds there until the finger lifts
-      const down = b.animate([{scale:1},{scale:.86}],{duration:70,easing:"ease-out",fill:"forwards"});
+      // the big recipe area and the suitcase get a much gentler, slower press
+      const soft = b.matches('.mc-main,.away-case');
+      const depth = soft ? .98 : .86;
+      const down = b.animate([{scale:1},{scale:depth}],{duration:soft?260:70,easing:"ease-out",fill:"forwards"});
       const release = () => {
         ["pointerup","pointercancel","contextmenu"].forEach(n=>window.removeEventListener(n,release,true));
         down.finished.then(()=>{ // a quick tap still shows the full press
           down.cancel();
-          b.animate([{scale:.86},{scale:1}],{duration:180,easing:"cubic-bezier(.34,1.6,.64,1)"});
+          b.animate([{scale:depth},{scale:1}],{duration:soft?520:180,easing:soft?"ease-in-out":"cubic-bezier(.34,1.6,.64,1)"});
         });
       };
       ["pointerup","pointercancel","contextmenu"].forEach(n=>window.addEventListener(n,release,true));
