@@ -2189,13 +2189,13 @@ export default function App({ session }) {
       // goes down on touch and holds there until the finger lifts
       // the big recipe area and the suitcase get a much gentler, slower press
       const soft = b.matches('.mc-main,.away-case');
-      const depth = soft ? .98 : .86;
-      const down = b.animate([{scale:1},{scale:depth}],{duration:soft?260:70,easing:"ease-out",fill:"forwards"});
+      const depth = soft ? .99 : .86;
+      const down = b.animate([{scale:1},{scale:depth}],{duration:soft?180:70,easing:"ease-out",fill:"forwards"});
       const release = () => {
         ["pointerup","pointercancel","contextmenu"].forEach(n=>window.removeEventListener(n,release,true));
         down.finished.then(()=>{ // a quick tap still shows the full press
           down.cancel();
-          b.animate([{scale:depth},{scale:1}],{duration:soft?520:180,easing:soft?"ease-in-out":"cubic-bezier(.34,1.6,.64,1)"});
+          b.animate([{scale:depth},{scale:1}],{duration:soft?340:180,easing:soft?"ease-in-out":"cubic-bezier(.34,1.6,.64,1)"});
         });
       };
       ["pointerup","pointercancel","contextmenu"].forEach(n=>window.addEventListener(n,release,true));
