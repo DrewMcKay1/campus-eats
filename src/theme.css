@@ -501,3 +501,40 @@ html{-webkit-tap-highlight-color:transparent}
 /* "I'm back" springs out from the suitcase screen and shrinks away again */
 .away .away-back{opacity:0;visibility:hidden;scale:.5;translate:-50% -18px;transition:opacity .16s,scale .2s,translate .2s,visibility 0s .2s}
 .away .away-back.show{opacity:1;visibility:visible;scale:1;translate:-50% 0;transition:opacity .16s,scale .36s cubic-bezier(.34,1.7,.64,1),translate .36s cubic-bezier(.34,1.7,.64,1),transform .15s}
+
+/* ── Calm button motion ──
+   Press registers at once and eases back. No overshoot.
+   The big "eaten" button keeps its own animation. */
+@media(prefers-reduced-motion:no-preference){
+:root:not([data-motion=off]) button:not(.mc-eat,.lockbtn,.away-back,.st-sw){transition:opacity .3s ease,scale .3s ease,transform .25s ease,background-color .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease!important}
+:root:not([data-motion=off]) button:not(.mc-eat,.lockbtn,.away-back,.st-sw):active:not(:disabled){transition-duration:0s!important}
+/* small icon buttons: a slight dip */
+:root:not([data-motion=off]) :is(.m-header button,.close,.cal-head button,.mf-x,.icon-btn):active{scale:.95}
+:root:not([data-motion=off]) .m-tab-plan:active .m-tab-plan-circle{transform:none;scale:.96}
+/* arrows lean the way they take you */
+button .ico{transition:translate .3s ease,rotate .5s ease}
+:root:not([data-motion=off]) [aria-label^=Previous]:active .ico{translate:-3px 0;transition-duration:0s}
+:root:not([data-motion=off]) [aria-label^=Next]:active .ico{translate:3px 0;transition-duration:0s}
+/* the gear turns while Settings is open; the Insights chart grows in once */
+.m-gear[aria-current=page] .ico{rotate:60deg}
+.m-insights[aria-current=page] .ico{transform-origin:bottom;animation:chart-rise .4s ease-out}
+}
+@keyframes chart-rise{from{scale:1 .65}}
+/* default press: a soft dim */
+button:not(.mc-eat,.lockbtn,.away-back,.st-sw):active:not(:disabled),[role=button]:active{opacity:.7}
+/* cards and large rows dim even less */
+button:is(.step,.mc-main,.board button,.picks>button,.cal-grid button,.recipe-item-main,.away-case):active:not(:disabled){opacity:.85}
+.abtn:active,.seg button:active,.toolbar>button:active,.primary:active{transform:translateY(1px)}
+
+/* recipe steps: the number fills and the line crosses out gradually */
+.step i{transition:background-color .35s ease,color .35s ease}
+.step i .ico{animation:fadeIn .35s ease both}
+.step span{text-decoration:line-through;text-decoration-color:transparent;transition:color .35s ease,text-decoration-color .35s ease}
+.step[aria-pressed=true] span{text-decoration-color:currentColor}
+
+/* former springs, now plain glides */
+@media(max-width:767px){.m-bottom-nav::before{transition:transform .35s cubic-bezier(.25,.8,.25,1),opacity .2s}}
+.abtn.lockbtn::before{transition:opacity .3s ease,transform .3s ease}
+.lockbtn .shackle{transition:transform .3s ease}
+.away .away-back{scale:.96;translate:-50% -6px}
+.away .away-back.show{scale:1;translate:-50% 0;transition:opacity .25s ease,scale .3s ease,translate .3s ease,transform .25s ease}

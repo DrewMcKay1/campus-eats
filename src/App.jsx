@@ -2196,30 +2196,11 @@ export default function App({ session }) {
   // later the same day" (restore wherever the person left off) — see loadData below.
   const [lastOpenDate, setLastOpenDate] = useState(todayKey());
   const [owned, setOwned] = useState(initOwned);
-  // Tap feedback for buttons that have none of their own
+  // Lets iOS Safari show the :active press styles in theme.css
   useEffect(()=>{
-    const press = e => {
-      const b = e.target.closest?.('button,[role="button"]');
-      if(!b || e.button>0 || b.disabled || b.matches('.abtn,.primary,.mc-eat,.seg button,.toolbar>button')) return;
-      if(window.matchMedia("(prefers-reduced-motion: reduce)").matches || !b.animate) return;
-      // goes down on touch and holds there until the finger lifts
-      // the big recipe area and the suitcase get a much gentler, slower press
-      const soft = b.matches('.mc-main,.away-case');
-      const depth = soft ? .99 : .86;
-      const down = b.animate([{scale:1},{scale:depth}],{duration:soft?180:70,easing:"ease-out",fill:"forwards"});
-      const release = () => {
-        ["pointerup","pointercancel","contextmenu"].forEach(n=>window.removeEventListener(n,release,true));
-        down.finished.then(()=>{ // a quick tap still shows the full press
-          down.cancel();
-          b.animate([{scale:depth},{scale:1}],{duration:soft?340:180,easing:soft?"ease-in-out":"cubic-bezier(.34,1.6,.64,1)"});
-        });
-      };
-      ["pointerup","pointercancel","contextmenu"].forEach(n=>window.addEventListener(n,release,true));
-    };
-    const noop = () => {}; // lets iOS Safari show :active styles
-    document.addEventListener("pointerdown",press,true);
+    const noop = () => {};
     document.addEventListener("touchstart",noop,{passive:true});
-    return ()=>{ document.removeEventListener("pointerdown",press,true); document.removeEventListener("touchstart",noop); };
+    return ()=>document.removeEventListener("touchstart",noop);
   },[]);
   const [eaten, setEaten] = useState({});
   const [swapFirst, setSwapFirst] = useState(null);
@@ -3251,8 +3232,8 @@ export default function App({ session }) {
                 Days
               </button>
             )}
-            <button className="m-insights" aria-label="Insights" onClick={()=>setView("insights")}><Icon n="chart"/></button>
-          <button onClick={()=>setView("settings")}
+            <button className="m-insights" aria-label="Insights" aria-current={view==="insights"?"page":undefined} onClick={()=>setView("insights")}><Icon n="chart"/></button>
+          <button className="m-gear" aria-label="Settings" aria-current={view==="settings"?"page":undefined} onClick={()=>setView("settings")}
               style={{border:"none",background:"rgba(255,255,255,.1)",color:"rgba(255,255,255,.75)",borderRadius:7,
                 width:36,height:36,display:"flex",alignItems:"center",justifyContent:"center",fontSize:18,cursor:"pointer"}}>
               <Icon n="gear"/>
