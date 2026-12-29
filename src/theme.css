@@ -493,3 +493,6 @@ html{-webkit-tap-highlight-color:transparent}
 :root .mc-top .abtn.like[aria-pressed=false]{color:var(--mut);opacity:.6}
 .mc-top .abtn.like .ico{width:17px;height:17px}
 .board .board-away{border:0;padding-left:0;display:flex;align-items:center;gap:6px;color:var(--acc);font-weight:700}
+/* "I'm back" springs out from the suitcase screen and shrinks away again */
+.away .away-back{opacity:0;visibility:hidden;scale:.5;translate:-50% -18px;transition:opacity .16s,scale .2s,translate .2s,visibility 0s .2s}
+.away .away-back.show{opacity:1;visibility:visible;scale:1;translate:-50% 0;transition:opacity .16s,scale .36s cubic-bezier(.34,1.7,.64,1),translate .36s cubic-bezier(.34,1.7,.64,1),transform .15s}

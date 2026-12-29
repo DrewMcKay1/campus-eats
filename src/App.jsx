@@ -485,7 +485,7 @@ function AwayPanel({week,day,onBack}) {
   return <div className="away"><div className="away-mid">
     <button className="away-case" aria-label="Out of town options" aria-expanded={show} onClick={()=>setShow(v=>!v)}><AwayIcon/></button>
     <b>Out of town</b><p>{week?"You're away all week.":`You're away ${day}.`} No meals planned.</p>
-    {show&&<button className="abtn away-back" onClick={onBack}>I'm back in town</button>}
+    <button className={`abtn away-back${show?" show":""}`} onClick={onBack}>I'm back in town</button>
   </div></div>;
 }
 
@@ -2184,14 +2184,23 @@ export default function App({ session }) {
   useEffect(()=>{
     const press = e => {
       const b = e.target.closest?.('button,[role="button"]');
-      if(!b || b.disabled || b.matches('.abtn,.primary,.mc-eat,.seg button,.toolbar>button')) return;
-      if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      b.animate?.([{scale:1},{scale:.86,offset:.4},{scale:1}],{duration:240,easing:"ease-out"});
+      if(!b || e.button>0 || b.disabled || b.matches('.abtn,.primary,.mc-eat,.seg button,.toolbar>button')) return;
+      if(window.matchMedia("(prefers-reduced-motion: reduce)").matches || !b.animate) return;
+      // goes down on touch and holds there until the finger lifts
+      const down = b.animate([{scale:1},{scale:.86}],{duration:70,easing:"ease-out",fill:"forwards"});
+      const release = () => {
+        ["pointerup","pointercancel","contextmenu"].forEach(n=>window.removeEventListener(n,release,true));
+        down.finished.then(()=>{ // a quick tap still shows the full press
+          down.cancel();
+          b.animate([{scale:.86},{scale:1}],{duration:180,easing:"cubic-bezier(.34,1.6,.64,1)"});
+        });
+      };
+      ["pointerup","pointercancel","contextmenu"].forEach(n=>window.addEventListener(n,release,true));
     };
     const noop = () => {}; // lets iOS Safari show :active styles
-    document.addEventListener("click",press,true);
+    document.addEventListener("pointerdown",press,true);
     document.addEventListener("touchstart",noop,{passive:true});
-    return ()=>{ document.removeEventListener("click",press,true); document.removeEventListener("touchstart",noop); };
+    return ()=>{ document.removeEventListener("pointerdown",press,true); document.removeEventListener("touchstart",noop); };
   },[]);
   const [eaten, setEaten] = useState({});
   const [swapFirst, setSwapFirst] = useState(null);
