@@ -509,12 +509,9 @@ html{-webkit-tap-highlight-color:transparent}
 :root:not([data-motion=off]) button:not(.mc-eat,.lockbtn,.away-back,.st-sw){transition:opacity .3s ease,scale .3s ease,transform .25s ease,background-color .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease!important}
 :root:not([data-motion=off]) button:not(.mc-eat,.lockbtn,.away-back,.st-sw):active:not(:disabled){transition-duration:0s!important}
 /* small icon buttons: a slight dip */
-:root:not([data-motion=off]) :is(.m-header button,.close,.cal-head button,.mf-x,.icon-btn):active{scale:.95}
+:root:not([data-motion=off]) :is(.m-header button,.close,.mf-x,.icon-btn):active{scale:.95}
 :root:not([data-motion=off]) .m-tab-plan:active .m-tab-plan-circle{transform:none;scale:.96}
-/* arrows lean the way they take you */
-button .ico{transition:translate .3s ease,rotate .5s ease}
-:root:not([data-motion=off]) [aria-label^=Previous]:active .ico{translate:-3px 0;transition-duration:0s}
-:root:not([data-motion=off]) [aria-label^=Next]:active .ico{translate:3px 0;transition-duration:0s}
+button .ico{transition:rotate .5s ease}
 /* the gear turns while Settings is open; the Insights chart grows in once */
 .m-gear[aria-current=page] .ico{rotate:90deg}
 .m-insights[aria-current=page] .ico{transform-origin:bottom;animation:chart-rise .4s ease-out}
@@ -538,3 +535,7 @@ button:is(.step,.mc-main,.board button,.picks>button,.cal-grid button,.recipe-it
 .lockbtn .shackle{transition:transform .3s ease}
 .away .away-back{scale:.96;translate:-50% -6px}
 .away .away-back.show{scale:1;translate:-50% 0;transition:opacity .25s ease,scale .3s ease,translate .3s ease,transform .25s ease}
+
+/* previous and next arrows stay put: a soft circle shows the press, then fades */
+button:is([aria-label^=Previous],[aria-label^=Next]):active:not(:disabled){opacity:1;background:var(--tint)!important;border-radius:50%}
+.weeknav button,.m-day-arrow{border-radius:50%}
