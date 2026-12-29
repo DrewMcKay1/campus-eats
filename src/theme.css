@@ -536,11 +536,11 @@ button:is(.step,.mc-main,.board button,.picks>button,.cal-grid button,.recipe-it
 .away .away-back{scale:.96;translate:-50% -6px}
 .away .away-back.show{scale:1;translate:-50% 0;transition:opacity .25s ease,scale .3s ease,translate .3s ease,transform .25s ease}
 
-/* previous and next arrows stay put: a small, faint circle shows the press, then fades */
+/* previous and next arrows stay put: a feathered circle shows the press, then fades */
 button:is([aria-label^=Previous],[aria-label^=Next]){position:relative}
 button:is([aria-label^=Previous],[aria-label^=Next]):active:not(:disabled){opacity:1}
-button:is([aria-label^=Previous],[aria-label^=Next])::after{content:"";position:absolute;top:50%;left:50%;width:26px;height:26px;translate:-50% -50%;border-radius:50%;background:var(--acc);opacity:0;pointer-events:none;transition:opacity .35s ease}
-button:is([aria-label^=Previous],[aria-label^=Next]):active:not(:disabled)::after{opacity:.06;transition-duration:0s}
-:root[data-theme=dark] button:is([aria-label^=Previous],[aria-label^=Next]):active:not(:disabled)::after{opacity:.1}
+button:is([aria-label^=Previous],[aria-label^=Next])::after{content:"";position:absolute;top:50%;left:50%;width:42px;height:42px;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle closest-side,var(--acc) 55%,transparent);opacity:0;pointer-events:none;transition:opacity .35s ease}
+button:is([aria-label^=Previous],[aria-label^=Next]):active:not(:disabled)::after{opacity:.18;transition-duration:0s}
+:root[data-theme=dark] button:is([aria-label^=Previous],[aria-label^=Next]):active:not(:disabled)::after{opacity:.26}
 @media(prefers-reduced-motion:reduce){button[aria-label]::after{transition:none!important}}
 :root[data-motion=off] button[aria-label]::after{transition:none!important}
