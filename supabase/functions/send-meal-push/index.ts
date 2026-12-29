@@ -179,17 +179,55 @@ function enabledMealSlots(config: Record<string, unknown>) {
   });
 }
 
-async function sendMealNotification(subscription: PushSubscriptionRow, type: string, mealName: string, localDate: string): Promise<void> {
+const PLAN_REMINDERS = [
+  { kind: "plan", delay: 0, title: "Design your meal plan!", body: "Time to plan your week." },
+  { kind: "plan-check", delay: 60, title: "Did you design your meal plan yet?", body: "Open Campus Eats to check your week." },
+];
+
+// Which weekly reminders are due this minute. Works across midnight and week ends.
+function duePlanReminders(config: Record<string, unknown>, now: Date, timeZone: string) {
+  const weekly = (config.weekly ?? {}) as Record<string, unknown>;
+  const day = Number(weekly.day); // 0 = Sunday
+  const time = typeof weekly.time === "string" ? weekly.time : "";
+  if (weekly.enabled !== true || !Number.isInteger(day) || day < 0 || day > 6 ||
+    !/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) return [];
+  const local = localParts(now, timeZone);
+  const weekday = new Date(Date.UTC(Number(local.year), Number(local.month) - 1, Number(local.day))).getUTCDay();
+  const current = weekday * 1440 + Number(local.hour) * 60 + Number(local.minute);
+  const [hour, minute] = time.split(":").map(Number);
+  const scheduled = day * 1440 + hour * 60 + minute;
+  const week = 7 * 1440;
+  return PLAN_REMINDERS.flatMap(reminder => {
+    const late = (current - scheduled - reminder.delay + 2 * week) % week;
+    if (late > 2) return [];
+    // Date of the scheduled minute, so a window that spans midnight sends once.
+    const due = localParts(new Date(now.getTime() - late * 60000), timeZone);
+    return [{ ...reminder, localDate: `${due.year}-${due.month}-${due.day}` }];
+  });
+}
+
+// Returns true only the first time this device/date/reminder is recorded.
+async function claimPlanPush(subscriptionId: string, localDate: string, kind: string): Promise<boolean> {
+  const result = await supabaseRequest("plan_push_log?on_conflict=subscription_id,local_date,kind", {
+    method: "POST",
+    headers: { Prefer: "resolution=ignore-duplicates,return=representation" },
+    body: JSON.stringify({ subscription_id: String(subscriptionId), local_date: localDate, kind }),
+  });
+  if (!result.ok) throw new Error(`Could not claim planning reminder: ${result.text}`);
+  return Array.isArray(result.data) && result.data.length > 0;
+}
+
+async function sendPush(subscription: PushSubscriptionRow, message: { title: string; body: string; tag: string }): Promise<void> {
   const webSubscription = {
     endpoint: subscription.endpoint,
     keys: { p256dh: subscription.p256dh, auth: subscription.auth },
   };
   const payload = JSON.stringify({
-    title: type[0].toUpperCase() + type.slice(1),
-    body: `Today's meal: ${mealName}.`,
+    title: message.title,
+    body: message.body,
     icon: "/icons/campus-eats-192.png",
     badge: "/icons/campus-eats-192.png",
-    tag: `campus-eats-${localDate}-${type}`,
+    tag: message.tag,
     url: "/",
   });
   await webpush.sendNotification(webSubscription, payload, {
@@ -244,6 +282,30 @@ Deno.serve(async (req: Request) => {
 
       const currentMinute = Number(local.hour) * 60 + Number(local.minute);
       const localDate = `${local.year}-${local.month}-${local.day}`;
+      let gone = false;
+      for (const reminder of duePlanReminders(config, now, timeZone)) {
+        try {
+          if (!await claimPlanPush(subscription.id, reminder.localDate, reminder.kind)) continue;
+          await sendPush(subscription, {
+            title: reminder.title,
+            body: reminder.body,
+            tag: `campus-eats-${reminder.localDate}-${reminder.kind}`,
+          });
+          sent++;
+        } catch (error) {
+          const statusCode = Number((error as { statusCode?: number })?.statusCode ?? 0);
+          if (statusCode === 404 || statusCode === 410) {
+            await removeSubscription(subscription.id);
+            expired++;
+            gone = true;
+            break;
+          }
+          console.error("Planning reminder failed:", error);
+          failed++;
+        }
+      }
+      if (gone) continue;
+
       const slots = enabledMealSlots(config);
       for (const slot of slots) {
         const [hour, minute] = slot.time.split(":").map(Number);
@@ -258,7 +320,11 @@ Deno.serve(async (req: Request) => {
         if (!claimed) { skipped++; continue; }
         const mealName = getMealForDate(data, local, slot.label);
         try {
-          await sendMealNotification(subscription, slot.type, mealName, localDate);
+          await sendPush(subscription, {
+            title: slot.label,
+            body: mealName,
+            tag: `campus-eats-${localDate}-${slot.type}`,
+          });
           await updatePushLog(subscription.id, localDate, slot.type, {
             status: "sent",
             sent_at: new Date().toISOString(),
