@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import Icon from './Icon';
 const ACCENTS = ['#1f7a4d', '#2457d6', '#c2412d', '#7c3aed', '#b45309', '#0f766e'];
-export const UI = { accent: '#1f7a4d', cB: '#d97706', cL: '#0284c7', cD: '#7c3aed', density: 'roomy', radius: '18', zoom: '1', board: 'on', price: 'on', motion: 'on', start: 'plan', hidden: [] };
+export const UI = { accent: '#1f7a4d', cB: '#d97706', cL: '#0284c7', cD: '#7c3aed', density: 'roomy', radius: '18', zoom: '1', board: 'on', price: 'on', motion: 'on', start: 'plan', hidden: [], undoSecs: '3' };
 export function applyUI(ui, dark) {
   const r = document.documentElement, u = { ...UI, ...ui };
   r.style.setProperty('--acc', dark ? `color-mix(in srgb, ${u.accent} 55%, white)` : u.accent);
@@ -97,6 +97,9 @@ export default function Settings({ prefs, setPrefs, pages, opts, onSave, onSignO
             <Row title="Week overview" hint="All seven days under today's meals"><Switch label="Week overview" on={ui.board === 'on'} onChange={v => set({ board: v ? 'on' : 'off' })} /></Row>
             <Row title="Meal prices"><Switch label="Meal prices" on={ui.price === 'on'} onChange={v => set({ price: v ? 'on' : 'off' })} /></Row>
             <Row stack title="Week starts on"><div className="st-week">{one(prefs.weekStart, opts.DAYS.map((d, i) => [i, d.slice(0, 3)]), v => onSave({ weekStart: v }))}</div></Row>
+          </Card>
+          <Card title="Undo popup">
+            <Row title="Stays on screen">{one(ui.undoSecs, [['2', '2 sec'], ['3', '3 sec'], ['5', '5 sec'], ['8', '8 sec']], v => set({ undoSecs: v }))}</Row>
           </Card>
           <Card title="Navigation">
             <Row stack title="Pages in the menu" hint="Plan always stays">

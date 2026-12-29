@@ -465,5 +465,18 @@ html{-webkit-tap-highlight-color:transparent}
 .undo-toast.show{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .22s,transform .28s cubic-bezier(.25,.8,.25,1)}
 .undo-toast button{display:flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border:0;border-radius:99px;background:#fff;color:#172033;font-weight:800;font-size:13px}
 @media(max-width:767px){.undo-toast{bottom:calc(116px + env(safe-area-inset-bottom))}}
-.undo-card{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:920px;margin:0 auto 14px;padding:14px 18px}
-.undo-card b{display:block;font-size:14px}.undo-card small{display:block;color:var(--mut);font-size:12px}
+.undo-bar{position:absolute;left:22px;right:22px;bottom:2px;height:3px;border-radius:3px;background:#ffffffb0;transform-origin:left}
+/* the countdown is information, so it runs even with animations off */
+.undo-toast .undo-bar{animation:undo-drain var(--undo,3s) linear forwards!important}
+@keyframes undo-drain{to{transform:scaleX(0)}}
+
+/* out of town */
+.away{display:grid;justify-items:center;gap:8px;padding:36px 20px;margin-bottom:14px;text-align:center;border:2px dashed var(--line);border-radius:var(--r,18px);background:var(--card);color:var(--ink)}
+.away>.ico{width:48px;height:48px;color:var(--acc)}.away b{font-size:20px}.away p{color:var(--mut)}.away .abtn{padding:0 18px;min-height:40px}
+.cal-grid .cal-away{color:var(--acc)}.cal-grid .cal-away .ico{width:18px;height:18px}
+/* eaten: the dot becomes a filled check, at every screen size */
+.cal-grid .ate i,.cal-key .ate i{width:13px;height:13px;flex:none;display:grid;place-items:center;border-radius:50%;font:900 9px/1 sans-serif;font-style:normal;color:#fff}
+.cal-key .ate i{background:var(--mut)}
+/* heart-only like button */
+.mc-top .abtn.like{min-width:38px;justify-content:center}.mc-top .abtn.like .ico{width:18px;height:18px}
+.board .board-away{border:0;padding-left:0;display:flex;align-items:center;gap:6px;color:var(--acc);font-weight:700}

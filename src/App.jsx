@@ -5,7 +5,7 @@ import { supabase } from "./supabaseClient";
 import { createPortal } from "react-dom";
 import { learn, predictWeek, rankMeals } from "./predict";
 import TastePanel from "./TastePanel";
-import WeekBoard from "./WeekBoard";
+import WeekBoard, { AwayIcon } from "./WeekBoard";
 import MergeIngredients from "./MergeIngredients";
 
 const GLOBAL_CSS = `
@@ -480,9 +480,14 @@ function MTag({type}) {
 // Small dropdown for week-level actions (copy last week / repeat a day), used
 // in both the desktop sidebar and the mobile "Weeks & Days" panel — both are
 // on a dark background, so this is styled for that context specifically.
+function AwayPanel({week,day,onBack}) {
+  return <div className="away"><AwayIcon/><b>Out of town</b><p>{week?"You're away all week.":`You're away ${day}.`} No meals planned.</p><button className="abtn" onClick={onBack}>I'm back in town</button></div>;
+}
+
 function WeekActionsMenu({onCopyPrevious,onRepeatDay,selDayLabel,
                            onCopyDay,onPasteDay,canPaste,pasteLabel,
-                           onToggleLockDay,dayLocked,onToggleLockWeek,weekLocked}) {
+                           onToggleLockDay,dayLocked,onToggleLockWeek,weekLocked,
+                           dayAway,weekAway,onAway}) {
   const [open,setOpen] = useState(false);
   const box = useRef(null);
   useEffect(()=>{ if(!open) return;
@@ -522,6 +527,13 @@ function WeekActionsMenu({onCopyPrevious,onRepeatDay,selDayLabel,
             </button>
             <button onClick={()=>{onToggleLockWeek();setOpen(false);}}>
               <Icon n={weekLocked?"unlock":"lock"}/> {weekLocked ? "Unlock whole week" : "Lock whole week"}
+            </button>
+            <div className="wm-hr"/>
+            {!weekAway&&<button onClick={()=>{onAway(false,!dayAway);setOpen(false);}}>
+              <AwayIcon/> {dayAway ? `${selDayLabel}: back in town` : `Set ${selDayLabel} as out of town`}
+            </button>}
+            <button onClick={()=>{onAway(true,!weekAway);setOpen(false);}}>
+              <AwayIcon/> {weekAway ? "Week: back in town" : "Set whole week as out of town"}
             </button>
           </div>
         </>
@@ -1326,7 +1338,7 @@ function MealCard({meal,type,dayIdx,weekOff,swapFirst,onView,onPick,onSwap,onTog
   const [open,setOpen] = useState(false);
   const [tapped,setTapped] = useState(false); // animate only after a real tap, never on load
   const moving = !!swapFirst, isSel = swapFirst?.dayIdx===dayIdx&&swapFirst?.weekOff===weekOff&&swapFirst?.type===type;
-  const btn = (icon,label,fn,on) => <button className={icon.startsWith("heart")?"abtn like":"abtn"} aria-pressed={on} onClick={e=>{e.stopPropagation();fn();}}><Icon n={icon}/> {label}</button>;
+  const btn = (icon,label,fn,on) => <button className={icon.startsWith("heart")?"abtn like":"abtn"} aria-pressed={on} aria-label={icon.startsWith("heart")?(on?"Remove from favorites":"Add to favorites"):undefined} onClick={e=>{e.stopPropagation();fn();}}><Icon n={icon}/>{!icon.startsWith("heart")&&<> {label}</>}</button>;
   if (!meal) return <div className="meal-card"><MTag type={type}/><p>No recipe fits your settings. Loosen a filter or add your own.</p></div>;
   const price = meal.costEstimated?"~$"+(meal.ings||[]).reduce((s,i)=>s+i.pkgCost,0).toFixed(2)+" in packages":"$"+cost.toFixed(2)+" a serving";
   const out = status==="skip", left = status==="leftover";
@@ -1711,7 +1723,7 @@ function FavoritesView({favorites,dislikes,owned,customMeals,ingOverrides,onTogg
 }
 
 /* ─── CALENDAR ─── */
-function CalendarView({allPlans,eatenMeals,currentWeekOff,weekStart,onNav}) {
+function CalendarView({allPlans,mealStatus={},eatenMeals,currentWeekOff,weekStart,onNav}) {
   const [v,setV] = useState(()=>getMon(0,weekStart));
   const today = new Date(), base = getMon(0,weekStart);
   const start = new Date(v.getFullYear(),v.getMonth(),1);
@@ -1736,12 +1748,15 @@ function CalendarView({allPlans,eatenMeals,currentWeekOff,weekStart,onNav}) {
           return (
             <button key={i} onClick={()=>onNav(off,di)} className={[d.getMonth()!==v.getMonth()&&"dim",off===currentWeekOff&&"cur",sameDay(d,today)&&"today"].filter(Boolean).join(" ")}>
               <b>{d.getDate()}</b>
-              {day&&MT.map(mt=>day[mt]&&<span key={mt} className={mt}><i/><em>{eatenMeals[`${key}|${di}|${mt}`]?"✓ ":""}{day[mt].name}</em></span>)}
+              {MT.every(mt=>mealStatus[`${key}|${di}|${mt}`]?.status==="away")
+                ? <span className="cal-away" role="img" aria-label="Out of town"><AwayIcon/><em>Out of town</em></span>
+                : day&&MT.map(mt=>{ if(!day[mt]) return null; const ate=!!eatenMeals[`${key}|${di}|${mt}`];
+                    return <span key={mt} className={ate?`${mt} ate`:mt}><i aria-label={ate?"Eaten":undefined}>{ate?"✓":""}</i><em>{day[mt].name}</em></span>; })}
             </button>
           );
         })}
       </div>
-      <div className="cal-key">{MT.map(mt=><span key={mt} className={mt}><i/>{mt}</span>)}</div>
+      <div className="cal-key">{MT.map(mt=><span key={mt} className={mt}><i/>{mt}</span>)}<span className="ate"><i>✓</i>Eaten</span><span><AwayIcon/>Away</span></div>
       </div>
     </div>
   );
@@ -2156,15 +2171,30 @@ export default function App({ session }) {
   // later the same day" (restore wherever the person left off) — see loadData below.
   const [lastOpenDate, setLastOpenDate] = useState(todayKey());
   const [owned, setOwned] = useState(initOwned);
+  // Tap feedback for buttons that have none of their own
+  useEffect(()=>{
+    const press = e => {
+      const b = e.target.closest?.('button,[role="button"]');
+      if(!b || b.disabled || b.matches('.abtn,.primary,.mc-eat,.seg button,.toolbar>button')) return;
+      if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      b.animate?.([{scale:1},{scale:.86,offset:.4},{scale:1}],{duration:240,easing:"ease-out"});
+    };
+    const noop = () => {}; // lets iOS Safari show :active styles
+    document.addEventListener("click",press,true);
+    document.addEventListener("touchstart",noop,{passive:true});
+    return ()=>{ document.removeEventListener("click",press,true); document.removeEventListener("touchstart",noop); };
+  },[]);
   const [eaten, setEaten] = useState({});
   const [swapFirst, setSwapFirst] = useState(null);
   const [undoSnapshot, setUndoSnapshot] = useState(null); // single-level undo for plan/settings changes
   // After a change, offer Undo at the bottom of the screen for a few seconds.
-  const [toast, setToast] = useState({label:"",on:false});
+  const [toast, setToast] = useState({label:"",on:false,id:0,secs:3});
   useEffect(()=>{
-    if (!undoSnapshot) { setToast(t=>({...t,on:false})); return; }
-    setToast({label:undoSnapshot.label,on:true});
-    const t = setTimeout(()=>setToast(x=>({...x,on:false})),7000);
+    // Changes made on the Settings page never raise the popup
+    if (!undoSnapshot || view==="settings") { setToast(t=>({...t,on:false})); return; }
+    const secs = Number(prefs.ui?.undoSecs) || 3;
+    setToast(t=>({label:undoSnapshot.label,on:true,id:t.id+1,secs}));
+    const t = setTimeout(()=>setToast(x=>({...x,on:false})),secs*1000);
     return ()=>clearTimeout(t);
   },[undoSnapshot]);
   const [recModal, setRecModal] = useState(null);
@@ -2574,7 +2604,7 @@ export default function App({ session }) {
   // Rebuild Week — saves preferences AND regenerates the currently viewed
   // week's meals to match them. Any meal slot the person explicitly locked
   // is carried forward untouched instead of being re-rolled.
-  const board = (close) => <WeekBoard plan={weekPlan} labels={dayLabelsShort} dates={weekDates} selDay={selDay}
+  const board = (close) => weekAway ? null : <WeekBoard plan={weekPlan} labels={dayLabelsShort} dates={weekDates} selDay={selDay}
     status={(di,mt)=>mealStatus[listKey(weekOff,di,mt)]?.status} ate={(di,mt)=>eaten[listKey(weekOff,di,mt)]}
     onDay={(di,e)=>{setSelDay(di); if(close){setWeekOpen(false); mContentRef.current?.scrollTo({top:0,behavior:"smooth"});}}}/>;
 
@@ -2854,6 +2884,20 @@ export default function App({ session }) {
       return u;
     });
   }
+  // "Out of town" is a status on all three meals, so cost and shopping skip them automatically
+  const isDayAway = di => MT.every(mt=>mealStatus[listKey(weekOff,di,mt)]?.status==="away");
+  const weekAway = DAYS.every((_,di)=>isDayAway(di));
+  function setAway(wholeWeek, on) {
+    setMealStatus(p=>{
+      const u={...p};
+      (wholeWeek?DAYS.map((_,i)=>i):[selDay]).forEach(di=>MT.forEach(mt=>{
+        const k=listKey(weekOff,di,mt);
+        if(on) u[k]={status:"away"}; else if(u[k]?.status==="away") delete u[k];
+      }));
+      return u;
+    });
+    setSwapFirst(null);
+  }
   function isWeekLocked() {
     return DAYS.every((_,di)=>MT.every(mt=>lockedMeals[listKey(weekOff,di,mt)]));
   }
@@ -2926,23 +2970,15 @@ export default function App({ session }) {
   ];
   const PAGE_TITLE = {plan:"Meal Plan",shopping:"Shopping List",calendar:"Calendar",settings:"Settings", pantry:"My Pantry",favs:"Recipes",insights:"Insights"};
 
-  const undoCard = undoSnapshot && (
-    <div className="st-card undo-card">
-      <div><b>Undo last change</b><small>{undoSnapshot.label}</small></div>
-      <button className="abtn" onClick={undoLastChange}><Icon n="undo"/> Undo</button>
-    </div>
-  );
-
   // Shared view content (used by both mobile and desktop)
   const viewContent = (
     <>
       {view==="shopping" && <ShoppingList meals={shoppingMeals} owned={owned} onClearList={clearList} checked={shopChecked} setChecked={setShopChecked} hideOwned={shopHideOwned} setHideOwned={setShopHideOwned} removedMap={shopRemoved} qtyMap={shopQty} onRemoveItem={removeShopItem} onRestoreItem={restoreShopItem} onQtyUp={shopQtyUp} onQtyDown={shopQtyDown} extraItems={extraItems} onAddExtra={addExtraItem} onToggleExtra={toggleExtraItem} onRemoveExtra={removeExtraItem} onOpenSource={setShopSourcePopup} onOpenAddPantry={setShopAddPantryItems} onRemoveFromPantry={item=>toggleOwned(item,false)}/>}
-      {view==="calendar" && <CalendarView allPlans={allPlans} eatenMeals={eaten} currentWeekOff={weekOff} weekStart={prefs.weekStart} onNav={navWeek}/>}
+      {view==="calendar" && <CalendarView allPlans={allPlans} mealStatus={mealStatus} eatenMeals={eaten} currentWeekOff={weekOff} weekStart={prefs.weekStart} onNav={navWeek}/>}
       {view==="pantry" && <PantryView merger={<MergeIngredients names={ingredientBankList.map(i=>i.item)} merges={prefs.merges||{}} onMerge={mergeIngredients} onUnmerge={unmergeIngredient}/>} owned={owned} onToggle={toggleOwned} onSetAll={setAllOwned} ownedQty={ownedQty} onQtyChange={changeOwnedQty} bank={ingredientBankList} onAddToShoppingList={addExtraItem} showLowStock={prefs.showLowStock}/>}
       
       {view==="insights" && <InsightsView top={<TastePanel model={taste()} excluded={[...R,...customMeals].filter(r=>prefs.tasteExclude?.[r.id])} onToggle={toggleExclude}/>} allPlans={allPlans} prefs={prefs} dislikes={dislikes} owned={owned} customMeals={customMeals} mealStatus={mealStatus} eaten={eaten} weekOff={0} weekStart={prefs.weekStart}/>}
       {view==="settings" && <>
-        {undoCard}
         <Settings prefs={prefs} setPrefs={setPrefs} pages={NAV_ITEMS} opts={{DIETARY,CUISINES,BUDGETS,EFFORTS,DAYS:DOW_FULL}} onSave={c=>saveSettingsOnly({...prefs,...c})} onSignOut={()=>supabase.auth.signOut()}
           accountNotifications={<DailyMealNotificationsSettings prefs={prefs} userId={session?.user?.id} onSave={c=>saveSettingsOnly({...prefs,...c})}/>}/>
       </>}
@@ -2964,7 +3000,7 @@ export default function App({ session }) {
             <span className="grow"/>
             <div className="wa"><WeekActionsMenu onCopyPrevious={copyPreviousWeek} onRepeatDay={()=>repeatDayAllWeek(selDay)} selDayLabel={dayLabels[selDay]}
               onCopyDay={()=>copyDay(selDay)} onPasteDay={()=>pasteDay(selDay)} canPaste={!!dayClipboard} pasteLabel={dayClipboard?.label}
-              onToggleLockDay={()=>toggleLockDay(selDay)} dayLocked={isDayLocked(selDay)} onToggleLockWeek={toggleLockWeek} weekLocked={isWeekLocked()}/></div>
+              onToggleLockDay={()=>toggleLockDay(selDay)} dayLocked={isDayLocked(selDay)} onToggleLockWeek={toggleLockWeek} weekLocked={isWeekLocked()} dayAway={isDayAway(selDay)} weekAway={weekAway} onAway={setAway}/></div>
             <button onClick={addWeekToList}><Icon n="cart"/> Add week to list</button>
             {weekOff===0 && <button onClick={planNext}>Plan next week</button>}
             <ConfirmBtn className="primary" onConfirm={()=>rebuildWeek(prefs)}>Build my week</ConfirmBtn>
@@ -2985,7 +3021,7 @@ export default function App({ session }) {
           </div>
           {board(false)}
           <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(270px,1fr))",alignItems:"start",gap:14,marginBottom:14}}>
-            {MT.map(mt=>(
+            {isDayAway(selDay) ? <div style={{gridColumn:"1/-1"}}><AwayPanel week={weekAway} day={dayLabels[selDay]} onBack={()=>setAway(weekAway,false)}/></div> : (MT.map(mt=>(
               <MealCard key={mt} meal={applyIngOverrides(curDay[mt],ingOverrides)} type={mt} dayIdx={selDay} weekOff={weekOff}
                 swapFirst={swapFirst} isEaten={!!eaten[listKey(weekOff,selDay,mt)]}
                 canEat={isPastOrToday(selDay)}
@@ -3005,7 +3041,7 @@ export default function App({ session }) {
                 statusNote={mealStatus[listKey(weekOff,selDay,mt)]?.note}
                 onSetStatus={s=>setSlotStatus(selDay,mt,s)}
                 onSetNote={n=>setSlotNote(selDay,mt,n)}/>
-            ))}
+            )))}
           </div>
         </div>
       )}
@@ -3018,6 +3054,7 @@ export default function App({ session }) {
       <div className={`undo-toast${toast.on&&!swapFirst&&view!=="settings"?" show":""}`} role="status">
         <span>{toast.label}</span>
         <button onClick={undoLastChange}><Icon n="undo"/> Undo</button>
+        <i key={toast.id} className="undo-bar" style={{"--undo":`${toast.secs}s`}} aria-hidden="true"/>
       </div>
       {recModal && <RecipeModal meal={recModal.meal} type={recModal.type} owned={owned}
         overrides={ingOverrides[recModal.meal.id]} bank={ingredientBankList}
@@ -3222,7 +3259,7 @@ export default function App({ session }) {
               <div className="m-page" style={{paddingTop:14}}>
                 <div key={`${weekOff}-${selDay}`} className={slideDir==="right"?"slide-right":"slide-left"}
                   style={{display:"flex",flexDirection:"column",gap:12}}>
-                  {MT.map(mt=>(
+                  {isDayAway(selDay) ? <div style={{gridColumn:"1/-1"}}><AwayPanel week={weekAway} day={dayLabels[selDay]} onBack={()=>setAway(weekAway,false)}/></div> : (MT.map(mt=>(
                     <MealCard key={mt} meal={applyIngOverrides(curDay[mt],ingOverrides)} type={mt} dayIdx={selDay} weekOff={weekOff}
                       swapFirst={swapFirst} isEaten={!!eaten[listKey(weekOff,selDay,mt)]}
                       canEat={isPastOrToday(selDay)}
@@ -3242,7 +3279,7 @@ export default function App({ session }) {
                       statusNote={mealStatus[listKey(weekOff,selDay,mt)]?.note}
                       onSetStatus={s=>setSlotStatus(selDay,mt,s)}
                       onSetNote={n=>setSlotNote(selDay,mt,n)}/>
-                  ))}
+                  )))}
                 </div>
                 <div className="plan-foot">
                 <div className="week-tools"><ConfirmBtn className="primary" onConfirm={()=>rebuildWeek(prefs)}>Build my week</ConfirmBtn><button className="abtn" onClick={planNext}>Plan next week</button></div>
@@ -3263,12 +3300,11 @@ export default function App({ session }) {
           ) : (
             <div className="m-page">
               {view==="shopping" && <ShoppingList meals={shoppingMeals} owned={owned} onClearList={clearList} checked={shopChecked} setChecked={setShopChecked} hideOwned={shopHideOwned} setHideOwned={setShopHideOwned} removedMap={shopRemoved} qtyMap={shopQty} onRemoveItem={removeShopItem} onRestoreItem={restoreShopItem} onQtyUp={shopQtyUp} onQtyDown={shopQtyDown} extraItems={extraItems} onAddExtra={addExtraItem} onToggleExtra={toggleExtraItem} onRemoveExtra={removeExtraItem} onOpenSource={setShopSourcePopup} onOpenAddPantry={setShopAddPantryItems} onRemoveFromPantry={item=>toggleOwned(item,false)}/>}
-              {view==="calendar" && <CalendarView allPlans={allPlans} eatenMeals={eaten} currentWeekOff={weekOff} weekStart={prefs.weekStart} onNav={(off,dayI)=>{navWeek(off,dayI);setMDayPanel(false);}}/>}
+              {view==="calendar" && <CalendarView allPlans={allPlans} mealStatus={mealStatus} eatenMeals={eaten} currentWeekOff={weekOff} weekStart={prefs.weekStart} onNav={(off,dayI)=>{navWeek(off,dayI);setMDayPanel(false);}}/>}
               {view==="pantry" && <PantryView merger={<MergeIngredients names={ingredientBankList.map(i=>i.item)} merges={prefs.merges||{}} onMerge={mergeIngredients} onUnmerge={unmergeIngredient}/>} owned={owned} onToggle={toggleOwned} onSetAll={setAllOwned} ownedQty={ownedQty} onQtyChange={changeOwnedQty} bank={ingredientBankList} onAddToShoppingList={addExtraItem} showLowStock={prefs.showLowStock}/>}
               
       {view==="insights" && <InsightsView top={<TastePanel model={taste()} excluded={[...R,...customMeals].filter(r=>prefs.tasteExclude?.[r.id])} onToggle={toggleExclude}/>} allPlans={allPlans} prefs={prefs} dislikes={dislikes} owned={owned} customMeals={customMeals} mealStatus={mealStatus} eaten={eaten} weekOff={0} weekStart={prefs.weekStart}/>}
       {view==="settings" && <>
-        {undoCard}
         <Settings prefs={prefs} setPrefs={setPrefs} pages={NAV_ITEMS} opts={{DIETARY,CUISINES,BUDGETS,EFFORTS,DAYS:DOW_FULL}} onSave={c=>saveSettingsOnly({...prefs,...c})} onSignOut={()=>supabase.auth.signOut()}
           accountNotifications={<DailyMealNotificationsSettings prefs={prefs} userId={session?.user?.id} onSave={c=>saveSettingsOnly({...prefs,...c})}/>}/>
       </>}
@@ -3357,7 +3393,7 @@ export default function App({ session }) {
             <WeekActionsMenu onCopyPrevious={copyPreviousWeek} onRepeatDay={()=>repeatDayAllWeek(selDay)} selDayLabel={dayLabels[selDay]}
               onCopyDay={()=>copyDay(selDay)} onPasteDay={()=>pasteDay(selDay)} canPaste={!!dayClipboard} pasteLabel={dayClipboard?.label}
               onToggleLockDay={()=>toggleLockDay(selDay)} dayLocked={isDayLocked(selDay)}
-              onToggleLockWeek={toggleLockWeek} weekLocked={isWeekLocked()}/>
+              onToggleLockWeek={toggleLockWeek} weekLocked={isWeekLocked()} dayAway={isDayAway(selDay)} weekAway={weekAway} onAway={setAway}/>
           </div>
           {/* Day list */}
           <div style={{flex:1,overflow:"auto",padding:"6px 8px"}}>
