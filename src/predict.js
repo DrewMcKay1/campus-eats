@@ -2,8 +2,10 @@
 const DAY = 864e5, TYPES = ['Breakfast', 'Lunch', 'Dinner'], CUISINE = ['American', 'Italian', 'Mexican', 'Asian', 'Mediterranean'];
 const bump = (o, k, v) => (o[k] = (o[k] || 0) + v);
 const clamp = x => Math.max(-1.5, Math.min(1.5, x));
+const mean = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : 0;
 const ingsOf = r => (r.ings || []).map(i => i.item.toLowerCase());
 const feats = r => [...(r.tags || []).map(t => 't:' + t), ...ingsOf(r).map(i => 'i:' + i), 'e:' + r.effort, 'b:' + r.budget];
+const REGULAR = 0.6; // this much evidence makes a meal one of your regulars
 const fade = age => 0.5 ** (Math.max(0, age) / (70 * DAY)); // half as much weight every 10 weeks
 
 export function learn({ allPlans, eaten, mealStatus, favorites, dislikes = {}, lockedMeals = {}, swaps = [], catalog, weekStart, dateOf, exclude }) {
@@ -52,13 +54,13 @@ export function learn({ allPlans, eaten, mealStatus, favorites, dislikes = {}, l
   return m;
 }
 
-export function predictWeek({ model: m, pool, owned, pantry, weekStart, weekKey, history = {}, locked = () => null }) {
+// How well a meal matches what the model has learned about you.
+function scorer(m, owned, pantry) {
   const idf = i => Math.log(1 + 1 / (m.base['i:' + i] || 1 / m.size));
   const aff = f => {
     const b = m.base[f] || 1 / m.size, lift = (n, t) => Math.log(((n || 0) + 8 * b) / ((t + 8) * b));
     return clamp(lift(m.up[f], m.upT) - lift(m.down[f], m.downT));
   };
-  const mean = a => a.length ? a.reduce((s, x) => s + x, 0) / a.length : 0;
   const fit = r => {
     const ings = ingsOf(r), tags = r.tags || [];
     return 1.2 * mean(tags.filter(t => CUISINE.includes(t)).map(t => aff('t:' + t))) +
@@ -67,6 +69,17 @@ export function predictWeek({ model: m, pool, owned, pantry, weekStart, weekKey,
       0.5 * aff('e:' + r.effort) + 0.3 * aff('b:' + r.budget) +
       (pantry ? ings.filter(i => owned[i]).length / (ings.length || 1) : 0);
   };
+  return { idf, fit };
+}
+
+// Each meal's standing against the others of its type: mean 0, spread 1.
+function standing(all, fit) {
+  const scores = all.map(fit), mu = mean(scores), sd = Math.sqrt(mean(scores.map(x => (x - mu) ** 2))) || 1;
+  return new Map(all.map((r, i) => [r, (scores[i] - mu) / sd]));
+}
+
+export function predictWeek({ model: m, pool, owned, pantry, weekStart, weekKey, history = {}, locked = () => null }) {
+  const { idf, fit } = scorer(m, owned, pantry);
   const sim = (a, b) => { // ingredient overlap, rare ingredients count more
     if (!a || !b) return 0;
     const A = new Set(ingsOf(a)), B = new Set(ingsOf(b));
@@ -89,11 +102,10 @@ export function predictWeek({ model: m, pool, owned, pantry, weekStart, weekKey,
     const open = week.map((d, i) => d[mt] ? -1 : i).filter(i => i >= 0);
     const all = pool(mt);
     if (!open.length || !all.length) continue;
-    const scores = all.map(fit), mu = mean(scores), sd = Math.sqrt(mean(scores.map(x => (x - mu) ** 2))) || 1;
-    const z = new Map(all.map((r, i) => [r, (scores[i] - mu) / sd]));
+    const z = standing(all, fit);
     const net = r => m.net[r.id] || 0;
-    const familiar = all.filter(r => net(r) >= 0.6);
-    const unseen = all.filter(r => Math.abs(net(r)) < 0.6 && !(r.id in gap));
+    const familiar = all.filter(r => net(r) >= REGULAR);
+    const unseen = all.filter(r => Math.abs(net(r)) < REGULAR && !(r.id in gap));
     const inLiked = unseen.filter(r => !liked.length || (r.tags || []).some(t => liked.includes(t)));
     const fresh = [...(inLiked.length >= 10 ? inLiked : unseen)].sort((a, b) => z.get(b) - z.get(a));
     const picks = [];
@@ -139,4 +151,18 @@ export function predictWeek({ model: m, pool, owned, pantry, weekStart, weekKey,
     open.forEach((di, i) => (week[di][mt] = bestOrder[i]));
   }
   return week;
+}
+
+// How likely you are to pick each meal, for ordering the Replace list. Same taste score as
+// predictWeek, without its randomness and variety rules. picked > 0 only for your regulars.
+export function rankMeals({ model: m, meals, owned, pantry }) {
+  const { fit } = scorer(m, owned, pantry), out = {};
+  TYPES.forEach(mt => {
+    const all = meals.filter(r => r.type === mt), z = standing(all, fit);
+    all.forEach(r => {
+      const net = m.net[r.id] || 0;
+      out[r.id] = { picked: net >= REGULAR ? net : 0, score: z.get(r) + 1.5 * Math.tanh(net / 4) };
+    });
+  });
+  return out;
 }

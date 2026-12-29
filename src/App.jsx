@@ -3,7 +3,7 @@ import Settings, { applyUI } from "./Settings";
 import { useState, useEffect, useMemo, useCallback, useRef, useLayoutEffect } from "react";
 import { supabase } from "./supabaseClient";
 import { createPortal } from "react-dom";
-import { learn, predictWeek } from "./predict";
+import { learn, predictWeek, rankMeals } from "./predict";
 import TastePanel from "./TastePanel";
 import WeekBoard from "./WeekBoard";
 import MergeIngredients from "./MergeIngredients";
@@ -703,7 +703,7 @@ function RecipeModal({meal,type,owned,overrides,bank,note,onSaveNote,onToggleHid
   );
 }
 
-function RecipePicker({mealType,prefs,currentId,dislikes,customMeals,ingOverrides,favorites,onSelect,onClose}) {
+function RecipePicker({mealType,prefs,currentId,dislikes,customMeals,ingOverrides,favorites,ranks={},onSelect,onClose}) {
   const [viewType,setViewType]=useState(mealType), [search,setSearch]=useState(""), [favOnly,setFavOnly]=useState(false), [open,setOpen]=useState(false), [sort,setSort]=useState("");
   const [lp,setLp]=useState(dc(prefs));
   const tog=(k,v)=>setLp(p=>({...p,[k]:p[k].includes(v)?p[k].filter(x=>x!==v):[...p[k],v]}));
@@ -711,7 +711,13 @@ function RecipePicker({mealType,prefs,currentId,dislikes,customMeals,ingOverride
   const q=search.trim().toLowerCase();
   const own=(customMeals||[]).filter(r=>r.type===viewType);
   let pool=[...own,...matchRecipes(viewType,lp,dislikes)].filter(r=>(!q||r.name.toLowerCase().includes(q)||(r.tags||[]).some(t=>t.toLowerCase().includes(q)))&&(!favOnly||favorites?.[r.id]));
-  if(sort) pool=[...pool].sort((a,b)=>sort==="cheap"?price(a)-price(b):a.effort-b.effort);
+  // Favorites first, then your regulars (most picked first), then the rest by predicted taste.
+  // Cheapest and Quickest reorder everything below and among the favorites, which stay on top.
+  const fav=r=>favorites?.[r.id]?1:0, picked=r=>fav(r)?0:ranks[r.id]?.picked||0, score=r=>ranks[r.id]?.score||0;
+  pool.sort((a,b)=>fav(b)-fav(a) || (sort==="cheap"?price(a)-price(b):sort==="quick"?a.effort-b.effort:0) || picked(b)-picked(a) || score(b)-score(a));
+  const active=lp.dietary.length+lp.cuisine.length+(lp.maxBudget<3)+(lp.maxEffort<3);
+  const checks=(key,list)=><div className="filter-checks">{list.map(v=><button key={v} role="checkbox" aria-checked={lp[key].includes(v)} onClick={()=>tog(key,v)}><i>{lp[key].includes(v)&&<Icon n="check"/>}</i>{v}</button>)}</div>;
+  const levels=(key,list)=><div className="filter-levels" role="radiogroup">{list.map(o=><button key={o.v} role="radio" aria-checked={lp[key]===o.v} onClick={()=>setLp(p=>({...p,[key]:o.v}))}>{o.l}<small>{o.s}</small></button>)}</div>;
   const chip=(label,on,fn)=><button key={label} aria-pressed={on} onClick={fn}>{label}</button>;
   return (
     <Modal onClose={onClose} width={860}>
@@ -722,20 +728,16 @@ function RecipePicker({mealType,prefs,currentId,dislikes,customMeals,ingOverride
       <div className="meal-tabs" role="tablist">{MT.map(t=><button key={t} role="tab" aria-selected={viewType===t} className={t} onClick={()=>setViewType(t)}>{t}</button>)}</div>
       <div className="pick-bar">
         <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search by name or tag"/>
-        
-        <div className="seg">
+        <div className="seg pick-tools">
           {chip("Favorites",favOnly,()=>setFavOnly(!favOnly))}
           {chip("Cheapest",sort==="cheap",()=>setSort(sort==="cheap"?"":"cheap"))}
           {chip("Quickest",sort==="quick",()=>setSort(sort==="quick"?"":"quick"))}
-          {chip("Filters",open,()=>setOpen(!open))}
+          <button className="filter-btn" aria-expanded={open} aria-controls="filter-menu" onClick={()=>setOpen(!open)}>
+            Filters{active>0&&<b>{active}</b>}<i aria-hidden="true">▾</i>
+          </button>
         </div>
       </div>
-      <Collapse open={open}><div className="filters pick-filters">
-          <div className="seg">{DIETARY.map(d=>chip(d,lp.dietary.includes(d),()=>tog("dietary",d)))}</div>
-          <div className="seg">{CUISINES.map(c=>chip(c,lp.cuisine.includes(c),()=>tog("cuisine",c)))}</div>
-          <div className="seg">{BUDGETS.map(b=>chip(b.l,lp.maxBudget===b.v,()=>setLp(p=>({...p,maxBudget:b.v}))))}</div>
-          <div className="seg">{EFFORTS.map(e=>chip(e.l,lp.maxEffort===e.v,()=>setLp(p=>({...p,maxEffort:e.v}))))}</div>
-      </div></Collapse>
+      <div className="pick-stage">
       <div className="pop-body picks">
         {!pool.length&&<p>No recipes match. Try fewer filters.</p>}
         {pool.map(r=>(
@@ -745,6 +747,20 @@ function RecipePicker({mealType,prefs,currentId,dislikes,customMeals,ingOverride
             <span><em><Icon n="clock"/> {r.prepTime}</em><strong>{r.costEstimated?"~":""}${price(r).toFixed(2)}</strong></span>
           </button>
         ))}
+      </div>
+        <div className={`pick-scrim${open?" open":""}`} onClick={()=>setOpen(false)}/>
+        <div id="filter-menu" className={`filter-menu${open?" open":""}`} role="group" aria-label="Filters">
+          <div className="filter-scroll">
+            <h4>Dietary</h4>{checks("dietary",DIETARY)}
+            <h4>Cuisine</h4>{checks("cuisine",CUISINES)}
+            <h4>Price</h4>{levels("maxBudget",BUDGETS)}
+            <h4>Prep time</h4>{levels("maxEffort",EFFORTS)}
+          </div>
+          <div className="filter-foot">
+            <button className="abtn" onClick={()=>setLp(dc(prefs))}>Reset</button>
+            <button className="abtn pri" onClick={()=>setOpen(false)}>Show {pool.length} recipe{pool.length===1?"":"s"}</button>
+          </div>
+        </div>
       </div>
     </Modal>
   );
@@ -2143,6 +2159,14 @@ export default function App({ session }) {
   const [eaten, setEaten] = useState({});
   const [swapFirst, setSwapFirst] = useState(null);
   const [undoSnapshot, setUndoSnapshot] = useState(null); // single-level undo for plan/settings changes
+  // After a change, offer Undo at the bottom of the screen for a few seconds.
+  const [toast, setToast] = useState({label:"",on:false});
+  useEffect(()=>{
+    if (!undoSnapshot) { setToast(t=>({...t,on:false})); return; }
+    setToast({label:undoSnapshot.label,on:true});
+    const t = setTimeout(()=>setToast(x=>({...x,on:false})),7000);
+    return ()=>clearTimeout(t);
+  },[undoSnapshot]);
   const [recModal, setRecModal] = useState(null);
   const [picker, setPicker] = useState(null);
   const [showPrefs, setShowPrefs] = useState(false);
@@ -2449,9 +2473,12 @@ export default function App({ session }) {
   // converted to the fixed storage key before touching allPlans, so the
   // data itself never drifts even though `off` does.
   const taste = () => learn({allPlans,eaten,mealStatus,favorites,dislikes,lockedMeals,swaps:prefs.swaps,catalog:[...R,...customMeals],weekStart:prefs.weekStart,dateOf:getWeekDatesForAbsKey,exclude:prefs.tasteExclude});
+  // Pantry items, counting merged ingredient names, for the taste model
+  const ownedMerged = () => ({...owned,...Object.fromEntries(Object.entries(MERGES).map(([a,b])=>[a,!!owned[b.toLowerCase()]]))});
+  const pickRanks = () => rankMeals({model:taste(),meals:[...R,...customMeals],owned:ownedMerged(),pantry:prefs.pantryPriority});
   function smartWeek(np, locked, key=weekAbsKey(weekOff,prefs.weekStart)) {
     const all=[...R,...customMeals];
-    return predictWeek({model:taste(),owned:{...owned,...Object.fromEntries(Object.entries(MERGES).map(([a,b])=>[a,!!owned[b.toLowerCase()]]))},pantry:np.pantryPriority,weekStart:np.weekStart,locked,history:allPlans,weekKey:key,pool:mt=>{
+    return predictWeek({model:taste(),owned:ownedMerged(),pantry:np.pantryPriority,weekStart:np.weekStart,locked,history:allPlans,weekKey:key,pool:mt=>{
       const p=matchRecipes(mt,np,dislikes,customMeals);
       return p.length?p:all.filter(r=>r.type===mt&&!dislikes[r.id]);
     }});
@@ -2496,7 +2523,10 @@ export default function App({ session }) {
 
   function undoLastChange() {
     if (!undoSnapshot) return;
-    setPrefs(undoSnapshot.prefs);
+    const {swaps,weekStart} = undoSnapshot.prefs;
+    setPrefs(p=>({...p,swaps,weekStart}));
+    const slots = undoSnapshot.slots;
+    if (slots) { setEaten(slots.eaten); setLockedMeals(slots.lockedMeals); setMealStatus(slots.mealStatus); setAddedToList(slots.addedToList); }
     setAllPlans(undoSnapshot.allPlans);
     setWeekOff(undoSnapshot.weekOff);
     setSelDay(undoSnapshot.selDay);
@@ -2516,6 +2546,7 @@ export default function App({ session }) {
     setUndoSnapshot({
       prefs:dc(prefs), allPlans:dc(allPlans), weekOff, selDay,
       label: "Changed week-start day",
+      slots: {eaten, lockedMeals, mealStatus, addedToList},
     });
 
     const viewedDate = weekDates[selDay];
@@ -2895,6 +2926,13 @@ export default function App({ session }) {
   ];
   const PAGE_TITLE = {plan:"Meal Plan",shopping:"Shopping List",calendar:"Calendar",settings:"Settings", pantry:"My Pantry",favs:"Recipes",insights:"Insights"};
 
+  const undoCard = undoSnapshot && (
+    <div className="st-card undo-card">
+      <div><b>Undo last change</b><small>{undoSnapshot.label}</small></div>
+      <button className="abtn" onClick={undoLastChange}><Icon n="undo"/> Undo</button>
+    </div>
+  );
+
   // Shared view content (used by both mobile and desktop)
   const viewContent = (
     <>
@@ -2904,6 +2942,7 @@ export default function App({ session }) {
       
       {view==="insights" && <InsightsView top={<TastePanel model={taste()} excluded={[...R,...customMeals].filter(r=>prefs.tasteExclude?.[r.id])} onToggle={toggleExclude}/>} allPlans={allPlans} prefs={prefs} dislikes={dislikes} owned={owned} customMeals={customMeals} mealStatus={mealStatus} eaten={eaten} weekOff={0} weekStart={prefs.weekStart}/>}
       {view==="settings" && <>
+        {undoCard}
         <Settings prefs={prefs} setPrefs={setPrefs} pages={NAV_ITEMS} opts={{DIETARY,CUISINES,BUDGETS,EFFORTS,DAYS:DOW_FULL}} onSave={c=>saveSettingsOnly({...prefs,...c})} onSignOut={()=>supabase.auth.signOut()}
           accountNotifications={<DailyMealNotificationsSettings prefs={prefs} userId={session?.user?.id} onSave={c=>saveSettingsOnly({...prefs,...c})}/>}/>
       </>}
@@ -2923,7 +2962,6 @@ export default function App({ session }) {
             <button onClick={()=>setWeekOff(w=>w+1)} aria-label="Next week"><Icon n="right"/></button></div>
             {weekOff!==0 && <button onClick={()=>{setWeekOff(0);setSelDay(tIdx);}}>Today</button>}
             <span className="grow"/>
-            {undoSnapshot && <button onClick={undoLastChange}><Icon n="undo"/> Undo</button>}
             <div className="wa"><WeekActionsMenu onCopyPrevious={copyPreviousWeek} onRepeatDay={()=>repeatDayAllWeek(selDay)} selDayLabel={dayLabels[selDay]}
               onCopyDay={()=>copyDay(selDay)} onPasteDay={()=>pasteDay(selDay)} canPaste={!!dayClipboard} pasteLabel={dayClipboard?.label}
               onToggleLockDay={()=>toggleLockDay(selDay)} dayLocked={isDayLocked(selDay)} onToggleLockWeek={toggleLockWeek} weekLocked={isWeekLocked()}/></div>
@@ -2977,6 +3015,10 @@ export default function App({ session }) {
   // Shared modals
   const sharedModals = (
     <>
+      <div className={`undo-toast${toast.on&&!swapFirst&&view!=="settings"?" show":""}`} role="status">
+        <span>{toast.label}</span>
+        <button onClick={undoLastChange}><Icon n="undo"/> Undo</button>
+      </div>
       {recModal && <RecipeModal meal={recModal.meal} type={recModal.type} owned={owned}
         overrides={ingOverrides[recModal.meal.id]} bank={ingredientBankList}
         note={mealNotes[recModal.meal.id]} onSaveNote={text=>saveMealNote(recModal.meal.id,text)}
@@ -2985,7 +3027,7 @@ export default function App({ session }) {
         onRemoveAddedIngredient={idx=>removeOverrideIngredient(recModal.meal.id,idx)}
         onClose={()=>setRecModal(null)}/>}
       {picker && (
-        <RecipePicker mealType={picker.type} prefs={prefs} currentId={picker.curId} dislikes={dislikes} customMeals={customMeals} ingOverrides={ingOverrides} favorites={favorites}
+        <RecipePicker mealType={picker.type} prefs={prefs} currentId={picker.curId} dislikes={dislikes} customMeals={customMeals} ingOverrides={ingOverrides} favorites={favorites} ranks={pickRanks()}
           onSelect={r=>{
             setUndoSnapshot({prefs:dc(prefs), allPlans:dc(allPlans), weekOff, selDay, label:"Replaced a meal"});
             const curAbsKey = weekAbsKey(weekOff, prefs.weekStart);
@@ -3124,7 +3166,7 @@ export default function App({ session }) {
                 </div>
               </div>
             ) : (
-              <div style={{fontFamily:"'Manrope',sans-serif",fontSize:16,fontWeight:800,color:"#fff"}}>{PAGE_TITLE[view]}</div>
+              <div style={{fontFamily:"'Manrope',sans-serif",fontSize:22,fontWeight:800,color:"#fff"}}>{PAGE_TITLE[view]}</div>
             )}
           </div>
           <div style={{display:"flex",alignItems:"center",gap:8}}>
@@ -3133,13 +3175,6 @@ export default function App({ session }) {
                 style={{border:"none",background:"rgba(255,255,255,.1)",color:"#fff",borderRadius:7,width:36,height:36,
                   display:"flex",alignItems:"center",justifyContent:"center",fontSize:18,cursor:"pointer"}}>
                 Days
-              </button>
-            )}
-            {undoSnapshot && (
-              <button onClick={undoLastChange} title={`Undo: ${undoSnapshot.label}`}
-                style={{border:"none",background:"rgba(217,119,6,.25)",color:"#FCD34D",borderRadius:7,width:36,height:36,
-                  display:"flex",alignItems:"center",justifyContent:"center",fontSize:16,cursor:"pointer"}}>
-                <Icon n="undo"/>
               </button>
             )}
             <button className="m-insights" aria-label="Insights" onClick={()=>setView("insights")}><Icon n="chart"/></button>
@@ -3233,6 +3268,7 @@ export default function App({ session }) {
               
       {view==="insights" && <InsightsView top={<TastePanel model={taste()} excluded={[...R,...customMeals].filter(r=>prefs.tasteExclude?.[r.id])} onToggle={toggleExclude}/>} allPlans={allPlans} prefs={prefs} dislikes={dislikes} owned={owned} customMeals={customMeals} mealStatus={mealStatus} eaten={eaten} weekOff={0} weekStart={prefs.weekStart}/>}
       {view==="settings" && <>
+        {undoCard}
         <Settings prefs={prefs} setPrefs={setPrefs} pages={NAV_ITEMS} opts={{DIETARY,CUISINES,BUDGETS,EFFORTS,DAYS:DOW_FULL}} onSave={c=>saveSettingsOnly({...prefs,...c})} onSignOut={()=>supabase.auth.signOut()}
           accountNotifications={<DailyMealNotificationsSettings prefs={prefs} userId={session?.user?.id} onSave={c=>saveSettingsOnly({...prefs,...c})}/>}/>
       </>}
