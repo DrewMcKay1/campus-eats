@@ -3462,7 +3462,7 @@ export default function App({ session }) {
           <div className="logo"><span className="app-logo"><Icon n="utensils"/></span> Campus Eats</div>
           {NAV_ITEMS.filter(n=>!prefs.ui?.hidden?.includes(n.v)).map(({v,icon,label})=>(<button key={v} className={view===v?"on":""} onClick={()=>setView(v)}>{icon} {label}</button>))}
           <span className="grow"/>
-          <button className={view==="settings"?"on":""} onClick={()=>setView("settings")}><Icon n="gear"/> Settings</button>
+          <button className={`m-gear${view==="settings"?" on":""}`} aria-current={view==="settings"?"page":undefined} onClick={()=>setView("settings")}><Icon n="gear"/> Settings</button>
           <button onClick={()=>supabase.auth.signOut()}><Icon n="undo"/> Sign out</button>
         </nav>
 

@@ -516,7 +516,7 @@ button .ico{transition:translate .3s ease,rotate .5s ease}
 :root:not([data-motion=off]) [aria-label^=Previous]:active .ico{translate:-3px 0;transition-duration:0s}
 :root:not([data-motion=off]) [aria-label^=Next]:active .ico{translate:3px 0;transition-duration:0s}
 /* the gear turns while Settings is open; the Insights chart grows in once */
-.m-gear[aria-current=page] .ico{rotate:60deg}
+.m-gear[aria-current=page] .ico{rotate:90deg}
 .m-insights[aria-current=page] .ico{transform-origin:bottom;animation:chart-rise .4s ease-out}
 }
 @keyframes chart-rise{from{scale:1 .65}}
