@@ -20,10 +20,12 @@ export default function TastePanel({ model: m }) {
       {open && createPortal(<div className="stat-bg" onClick={() => setOpen(false)}>
         <div className="stat-box" role="dialog" aria-label="Meal statistics" onClick={e => e.stopPropagation()}>
           <h3>Meal statistics</h3>
+          <div className="stat-scroll">
           <table><thead><tr><th>Meal</th><th>Eaten</th><th>Share</th><th>Last</th></tr></thead>
             <tbody>{meals.map(([id, n]) => <tr key={id}><td>{m.names[id]}</td><td>{n}×</td><td>{Math.round(n / m.logged * 100)}%</td><td>{m.last[id].toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</td></tr>)}</tbody></table>
           {!meals.length && <p>No meals marked as eaten yet.</p>}
-          <button className="abtn" autoFocus onClick={() => setOpen(false)}>Close</button>
+          </div>
+          <button className="abtn" ref={el => el?.focus({ preventScroll: true })} onClick={() => setOpen(false)}>Close</button>
         </div>
       </div>, document.body)}
       <div className="bars">{'SMTWTFS'.split('').map((d, i) => <div key={i}><i style={{ height: 4 + 48 * m.byDow[i] / max }} />{d}</div>)}</div>

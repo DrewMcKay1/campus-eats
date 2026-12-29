@@ -170,7 +170,12 @@ input:not([type=checkbox]):not([type=color]),textarea,select{border-radius:12px!
 .set-in{min-height:36px;width:150px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .q{width:24px;height:24px;margin-left:8px;border-radius:50%;border:1px solid var(--line);background:var(--tint);color:var(--ink);font-weight:800;cursor:pointer}
 .stat-bg{position:fixed;inset:0;z-index:900;display:grid;place-items:center;padding:16px;background:#0007;animation:fadeIn .2s ease both}
-.stat-box{width:min(460px,100%);max-height:80dvh;overflow:auto;padding:18px;border-radius:18px;background:var(--card);color:var(--ink);animation:drop .2s ease}
+.stat-box{display:flex;flex-direction:column;width:min(460px,100%);max-height:80dvh;padding:18px;border-radius:18px;background:var(--card);color:var(--ink)}
+/* no transform animation here: iOS Safari can miss the first swipe on a scroller that is still moving */
+.stat-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.stat-box>.abtn{flex:none;min-height:42px}
+/* keep the page behind from grabbing the swipe */
+:root:has(.stat-bg) .m-content,:root:has(.stat-bg) body{overflow:hidden!important}
 .stat-box table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}.stat-box td,.stat-box th{padding:8px 4px;text-align:left;border-bottom:1px solid var(--line)}
 .taste .cols{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.learned span{flex:none}
 .meal-card.card-leftover{background-color:color-mix(in srgb,#a16207 7%,var(--card))!important;background-image:linear-gradient(#b8925a,#b8925a)!important;background-size:100% 4px!important;background-repeat:no-repeat!important;opacity:1}
