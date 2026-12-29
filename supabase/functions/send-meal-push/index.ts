@@ -179,9 +179,11 @@ function enabledMealSlots(config: Record<string, unknown>) {
   });
 }
 
+const MEAL_EMOJI: Record<string, string> = { breakfast: "🍳", lunch: "🥪", dinner: "🍽️" };
+
 const PLAN_REMINDERS = [
-  { kind: "plan", delay: 0, title: "Design your meal plan!", body: "Time to plan your week." },
-  { kind: "plan-check", delay: 60, title: "Did you design your meal plan yet?", body: "Open Campus Eats to check your week." },
+  { kind: "plan", delay: 0, title: "🗓️ Design your meal plan!", body: "Time to plan your week." },
+  { kind: "plan-check", delay: 60, title: "📝 Did you design your meal plan yet?", body: "Open Campus Eats to check your week." },
 ];
 
 // Which weekly reminders are due this minute. Works across midnight and week ends.
@@ -321,7 +323,7 @@ Deno.serve(async (req: Request) => {
         const mealName = getMealForDate(data, local, slot.label);
         try {
           await sendPush(subscription, {
-            title: slot.label,
+            title: `${MEAL_EMOJI[slot.type]} ${slot.label}`,
             body: mealName,
             tag: `campus-eats-${localDate}-${slot.type}`,
           });
