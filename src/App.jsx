@@ -133,7 +133,8 @@ const DEFAULT_PREFS = {
     timeZone:getLocalTimeZone(),
     breakfast:{enabled:true,time:"07:30"},
     lunch:{enabled:true,time:"11:30"},
-    dinner:{enabled:true,time:"17:30"}
+    dinner:{enabled:true,time:"17:30"},
+    weekly:{enabled:false,day:0,time:"17:00"}
   }
 };
 
@@ -1913,6 +1914,7 @@ const MEAL_NOTIFICATION_DEFAULTS = {
   breakfast: { enabled: true, time: "07:30" },
   lunch: { enabled: true, time: "11:30" },
   dinner: { enabled: true, time: "17:30" },
+  weekly: { enabled: false, day: 0, time: "17:00" },
 };
 
 const VAPID_PUBLIC_KEY = import.meta.env?.VITE_VAPID_PUBLIC_KEY || "";
@@ -1942,6 +1944,7 @@ function DailyMealNotificationsSettings({prefs,onSave,userId}) {
     breakfast: {...MEAL_NOTIFICATION_DEFAULTS.breakfast,...(saved.breakfast||{})},
     lunch: {...MEAL_NOTIFICATION_DEFAULTS.lunch,...(saved.lunch||{})},
     dinner: {...MEAL_NOTIFICATION_DEFAULTS.dinner,...(saved.dinner||{})},
+    weekly: {...MEAL_NOTIFICATION_DEFAULTS.weekly,...(saved.weekly||{})},
   };
   const [pushState,setPushState] = useState("checking");
   const [notice,setNotice] = useState("");
@@ -2095,6 +2098,19 @@ function DailyMealNotificationsSettings({prefs,onSave,userId}) {
             style={{width:"100%",minHeight:40,padding:"7px 9px",border:"1px solid var(--border-strong)",borderRadius:9,background:"var(--surface)",color:"var(--text-primary)"}}/>
         </div>
       ))}
+      <div style={{display:"grid",gridTemplateColumns:"minmax(0,1fr) minmax(0,1fr)",gap:10,padding:"10px 0",borderTop:"1px solid var(--border)"}}>
+        <label style={{gridColumn:"1/-1",display:"flex",alignItems:"center",gap:9,fontSize:13,fontWeight:700,color:"var(--text-primary)"}}>
+          <input type="checkbox" checked={!!config.weekly.enabled} onChange={e=>updateMeal("weekly",{enabled:e.target.checked})} style={{width:17,height:17,accentColor:"var(--acc)"}}/>
+          Weekly planning reminder
+        </label>
+        <select aria-label="Planning reminder day" value={config.weekly.day} onChange={e=>updateMeal("weekly",{day:Number(e.target.value)})}
+          style={{width:"100%",minWidth:0,minHeight:40,padding:"7px 9px",border:"1px solid var(--border-strong)",borderRadius:9,background:"var(--surface)",color:"var(--text-primary)"}}>
+          {DOW_FULL.map((d,i)=><option key={d} value={i}>{d}</option>)}
+        </select>
+        <input aria-label="Planning reminder time" type="time" value={config.weekly.time} onChange={e=>updateMeal("weekly",{time:e.target.value})}
+          style={{width:"100%",minHeight:40,padding:"7px 9px",border:"1px solid var(--border-strong)",borderRadius:9,background:"var(--surface)",color:"var(--text-primary)"}}/>
+        <small style={{gridColumn:"1/-1",fontSize:11.5,color:"var(--text-muted)"}}>A follow-up asks if you've planned, 1 hour later.</small>
+      </div>
       <p style={{fontSize:11.5,color:"var(--text-muted)",marginTop:-8}}>
         Times use your device's time zone: {config.timeZone || getLocalTimeZone()}.
       </p>
