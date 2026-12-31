@@ -970,7 +970,7 @@ function PrefsPanel({inline,prefs,onSave,onRebuild,onClose,isFirstTime=false,onS
 /* ─── PANTRY VIEW ─── */
 function PantryView({merger,owned,onToggle,onSetAll,ownedQty,onQtyChange,bank,onAddToShoppingList,showLowStock}) {
   const [search,setSearch] = useState("");
-  const [lowOnly,setLowOnly] = useState(false), [mine,setMine] = useState(false), [shut,setShut] = useState({});
+  const [lowOnly,setLowOnly] = useState(false), [mine,setMine] = useState(false), [shut,setShut] = useSaved("pantryAisles", {});
   const allItems = bank;
   const lowStockItems = showLowStock ? allItems.filter(i=>owned[i.item.toLowerCase()]&&ownedQty[i.item.toLowerCase()]<=1) : [];
   const filtered = allItems
@@ -1092,7 +1092,7 @@ function ShoppingList({meals,owned,onClearList,checked,setChecked,hideOwned,setH
                        removedMap,qtyMap,onRemoveItem,onRestoreItem,onQtyUp,onQtyDown,
                        extraItems,onAddExtra,onToggleExtra,onRemoveExtra,
                        onAddToPantry,onNavToMeal,onOpenSource,onOpenAddPantry,onRemoveFromPantry}) {
-  const [showRemoved,setShowRemoved] = useState(false);
+  const [showRemoved,setShowRemoved] = useSaved("shopRemoved", false);
   const [copied,setCopied] = useState(false);
   const hasMeals = meals.length>0;
 
@@ -1338,10 +1338,24 @@ function ShoppingList({meals,owned,onClearList,checked,setChecked,hideOwned,setH
   );
 }
 
+// Like useState, but remembered on this device. Used for open/closed sections.
+function useSaved(id, initial) {
+  const key = `campusEats.fold.${id}`;
+  const read = () => { try { const v = localStorage.getItem(key); return v===null ? initial : JSON.parse(v); } catch { return initial; } };
+  const [box,setBox] = useState(()=>({key,value:read()}));
+  const value = box.key===key ? box.value : read();
+  const set = next => {
+    const v = typeof next==="function" ? next(value) : next;
+    try { localStorage.setItem(key, JSON.stringify(v)); } catch { /* storage blocked: still works for this visit */ }
+    setBox({key,value:v});
+  };
+  return [value,set];
+}
+
 /* ─── MEAL CARD ─── */
 function MealCard({meal,type,dayIdx,weekOff,swapFirst,onView,onPick,onSwap,onToggleEaten,isEaten,canEat,isFav,isDisliked,onToggleFav,onToggleDislike,isExcluded,onExclude,isOnList,onToggleList,locked,onToggleLock,status,statusNote,onSetStatus,onSetNote}) {
   const cost = useCost(meal||{ings:[]});
-  const [open,setOpen] = useState(false);
+  const [open,setOpen] = useSaved(`meal.${dayIdx}.${type}`, false);
   const [tapped,setTapped] = useState(false); // animate only after a real tap, never on load
   const moving = !!swapFirst, isSel = swapFirst?.dayIdx===dayIdx&&swapFirst?.weekOff===weekOff&&swapFirst?.type===type;
   const btn = (icon,label,fn,on) => <button className={icon.startsWith("heart")?"abtn like":"abtn"} aria-pressed={on} aria-label={icon.startsWith("heart")?(on?"Remove from favorites":"Add to favorites"):undefined} onClick={e=>{e.stopPropagation();fn();}}><Icon n={icon}/>{!icon.startsWith("heart")&&<> {label}</>}</button>;
@@ -1398,7 +1412,7 @@ function ConfirmBtn({onConfirm,className,children}) {
 }
 
 function RecipeBrowser({meals,favorites,onFav,onView}) {
-  const [open,setOpen] = useState(true);
+  const [open,setOpen] = useSaved("allRecipes", true);
   const [q,setQ] = useState(""), [type,setType] = useState("Breakfast");
   const list = meals.filter(r=>r.type===type&&r.name.toLowerCase().includes(q.toLowerCase()));
   return (
@@ -1642,7 +1656,7 @@ function CustomMealForm({onSave,onClose,existing=null,bank}) {
 function FavoritesView({favorites,dislikes,owned,customMeals,ingOverrides,onToggleFav,onToggleDislike,onViewRecipe,onCreateCustom,onEditCustom,onDeleteCustom}) {
   const favRecipes = [...R,...customMeals].filter(r=>favorites[r.id]);
   const dislikedRecipes = R.filter(r=>dislikes[r.id]);
-  const [shut,setShut] = useState({});
+  const [shut,setShut] = useSaved("recipeSections", {});
   const fold = k => <button className="fold" onClick={()=>setShut(s=>({...s,[k]:!s[k]}))}>{shut[k]?"Show":"Hide"}</button>;
 
   function MealRow({r:rRaw,isFavSection,isCustomSection}) {
@@ -2238,7 +2252,7 @@ export default function App({ session }) {
   const [shopSourcePopup, setShopSourcePopup] = useState(null);
   const [shopAddPantryItems, setShopAddPantryItems] = useState(null);
   const [mDayPanel, setMDayPanel] = useState(false);
-  const [weekOpen, setWeekOpen] = useState(false);
+  const [weekOpen, setWeekOpen] = useSaved("week", false);
   const weekFold = useRef(null);
   const [slideDir, setSlideDir] = useState("right");
   const touchStartX = useRef(null);
@@ -2251,7 +2265,6 @@ export default function App({ session }) {
   // Reset header/strip when switching tabs
   useEffect(()=>{
     setStripCollapsed(false);
-    setWeekOpen(false);
     if (mContentRef.current) mContentRef.current.scrollTop = 0;
     lastScrollY.current = 0;
   }, [view]);
